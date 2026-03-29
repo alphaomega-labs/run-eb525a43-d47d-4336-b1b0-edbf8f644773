@@ -1,0 +1,10 @@
+obligation,status,detail
+C1-O1,fail,simplex/subgradient symbolic form
+C1-O2,pass,regret decomposition non-negativity
+C1-O3,pass,V_T=0 boundary -> sqrt(T)*sqrt(log(K))
+C2-O1,pass,class inclusion F0 subset F1
+C2-O2,pass,Gamma derivation consistency
+C2-O3,pass,regularization monotonicity
+C3-O1,pass,predicate rearrangement
+C3-O2,fail,monotonicity in n and delta
+C3-O3,pass,boundary samples finite

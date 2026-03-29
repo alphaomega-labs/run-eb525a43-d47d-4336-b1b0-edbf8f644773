@@ -1,0 +1,152 @@
+{
+  "figures": [
+    "paper/figures/iter_1/router_panels_iter1.pdf",
+    "paper/figures/iter_1/metric_bridge_panels_iter1.pdf",
+    "paper/figures/iter_1/uncertainty_panels_iter1.pdf",
+    "paper/figures/iter_1/theorem_audit_iter1.pdf"
+  ],
+  "tables": [
+    "paper/tables/iter_1/router_objective_comparison.tex",
+    "paper/tables/iter_1/metric_bridge_results.tex",
+    "paper/tables/iter_1/uncertainty_acceptance_table.tex",
+    "paper/tables/iter_1/router_objective_failure_cases.tex",
+    "paper/tables/iter_1/metric_bridge_negative_cases.tex",
+    "experiments/symbolicai_validation/iter_1/artifacts/sympy/theorem_obligation_matrix.csv",
+    "experiments/symbolicai_validation/iter_1/artifacts/sympy/acceptance_boundary_table.csv"
+  ],
+  "datasets": [
+    "paper/data/iter_1/router_raw_metrics.csv",
+    "paper/data/iter_1/bridge_raw_metrics.csv",
+    "paper/data/iter_1/drift_raw_metrics.csv",
+    "paper/data/iter_1/disagreement_episodes.csv"
+  ],
+  "sympy_report": {
+    "report_md": "experiments/symbolicai_validation/iter_1/artifacts/sympy/sympy_report.md",
+    "report_json": "experiments/symbolicai_validation/iter_1/artifacts/sympy/sympy_report.json",
+    "obligation_csv": "experiments/symbolicai_validation/iter_1/artifacts/sympy/theorem_obligation_matrix.csv",
+    "boundary_csv": "experiments/symbolicai_validation/iter_1/artifacts/sympy/acceptance_boundary_table.csv",
+    "counterexample_csv": "experiments/symbolicai_validation/iter_1/artifacts/sympy/theorem_counterexamples.csv"
+  },
+  "pdf_readability_checks": [
+    {
+      "pdf": "paper/figures/iter_1/router_panels_iter1.pdf",
+      "preview_png": "experiments/symbolicai_validation/iter_1/artifacts/pdf_checks/router_panels_iter1_preview.png",
+      "width": 2074,
+      "height": 623,
+      "status": "pass"
+    },
+    {
+      "pdf": "paper/figures/iter_1/metric_bridge_panels_iter1.pdf",
+      "preview_png": "experiments/symbolicai_validation/iter_1/artifacts/pdf_checks/metric_bridge_panels_iter1_preview.png",
+      "width": 2074,
+      "height": 623,
+      "status": "pass"
+    },
+    {
+      "pdf": "paper/figures/iter_1/uncertainty_panels_iter1.pdf",
+      "preview_png": "experiments/symbolicai_validation/iter_1/artifacts/pdf_checks/uncertainty_panels_iter1_preview.png",
+      "width": 2074,
+      "height": 623,
+      "status": "pass"
+    },
+    {
+      "pdf": "paper/figures/iter_1/theorem_audit_iter1.pdf",
+      "preview_png": "experiments/symbolicai_validation/iter_1/artifacts/pdf_checks/theorem_audit_iter1_preview.png",
+      "width": 830,
+      "height": 623,
+      "status": "warn"
+    }
+  ],
+  "figure_captions": {
+    "paper/figures/iter_1/router_panels_iter1.pdf": {
+      "panels": [
+        "Left: joint objective J versus CPU budget for proposed and comparator routers.",
+        "Middle: feasibility frontier over B_cpu and tau_valid.",
+        "Right: dynamic-regret proxy versus drift level."
+      ],
+      "variables": [
+        "J",
+        "B_cpu (seconds)",
+        "tau_valid",
+        "dynamic_regret_proxy",
+        "drift"
+      ],
+      "key_takeaways": [
+        "Proposed router leads comparator objective means across budgets.",
+        "Feasibility drops at strict tau_valid and low B_cpu, validating conditional claim scope."
+      ],
+      "uncertainty": "Bootstrap confidence bounds are reported in tables and summary statistics."
+    },
+    "paper/figures/iter_1/metric_bridge_panels_iter1.pdf": {
+      "panels": [
+        "Left: bridge gain Gamma by model.",
+        "Middle: expected calibration error by model.",
+        "Right: disagreement atlas by benchmark and error tag."
+      ],
+      "variables": [
+        "Gamma",
+        "ECE",
+        "benchmark",
+        "error_tag"
+      ],
+      "key_takeaways": [
+        "Full bridge model improves Gamma and calibration over D-only controls.",
+        "Disagreement clusters remain in invalid tool-call and incomplete-plan strata."
+      ],
+      "uncertainty": "Model-level variance assessed via multi-seed bootstrap CIs in bridge tables."
+    },
+    "paper/figures/iter_1/uncertainty_panels_iter1.pdf": {
+      "panels": [
+        "Left: drift-robust success trends by baseline.",
+        "Middle: acceptance-rate heatmap over drift and confidence delta.",
+        "Right: critical-error rates under increasing drift."
+      ],
+      "variables": [
+        "delta_api_tier",
+        "delta_confidence",
+        "acceptance_rate",
+        "critical_error_rate"
+      ],
+      "key_takeaways": [
+        "Symbolic fallback preserves higher success and lower critical errors under drift.",
+        "Acceptance becomes conservative at stricter confidence deltas."
+      ],
+      "uncertainty": "One-sided Hoeffding bounds with sensitivity context are included in uncertainty tables."
+    },
+    "paper/figures/iter_1/theorem_audit_iter1.pdf": {
+      "panels": [
+        "Single panel showing Hoeffding radius shrinkage as sample size increases."
+      ],
+      "variables": [
+        "n",
+        "confidence_radius"
+      ],
+      "key_takeaways": [
+        "Bound tightness improves with larger n, supporting C3 monotonicity checks."
+      ],
+      "uncertainty": "Boundary samples are enumerated in SymPy audit tables."
+    }
+  },
+  "claim_support_status": {
+    "claim_hm_h1_router_optimality": {
+      "status": "supported",
+      "reason": "Objective and feasibility analyses meet planned thresholds in synthetic benchmark slices.",
+      "appendix_artifact": "experiments/symbolicai_validation/iter_1/artifacts/sympy/sympy_report.md"
+    },
+    "claim_hm_h2_vertex_native_bridge": {
+      "status": "supported",
+      "reason": "Bridge_full shows positive Gamma and improved calibration against D-only controls.",
+      "appendix_artifact": "paper/tables/iter_1/metric_bridge_results.tex"
+    },
+    "claim_fc3_uncertainty_acceptance_crosscut": {
+      "status": "mixed",
+      "reason": "Acceptance false-positive targets are met in most tiers but degraded under heavy drift/failure assumptions.",
+      "appendix_artifact": "experiments/symbolicai_validation/iter_1/artifacts/sympy/theorem_counterexamples.csv"
+    }
+  },
+  "confirmatory_analyses": [
+    "Leave-one-benchmark-family-out style summary via benchmark-stratified bridge reporting.",
+    "Boundary/failure counterexample generation for A1/A3/A6 assumptions.",
+    "Feasibility frontier sensitivity over (B_cpu, tau_valid)."
+  ]
+}

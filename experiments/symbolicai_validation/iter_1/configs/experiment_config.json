@@ -1,0 +1,33 @@
+{
+  "experiment_id": "symbolicai_validation",
+  "iteration_index": 1,
+  "seeds": [11, 23, 37, 73, 101],
+  "baselines": [
+    "SymbolicAI_fixed_route",
+    "OR_Toolformer",
+    "ReAct",
+    "Tree_of_Thoughts",
+    "Graph_of_Thoughts",
+    "LATS",
+    "VERTEX_distance_only",
+    "Native_only",
+    "Bridge_no_I_valid",
+    "Bridge_no_C_complete",
+    "Isotonic_D_only",
+    "Platt_D_only",
+    "Symbolic_fallback",
+    "No_fallback",
+    "Toolformer_static",
+    "Gorilla_refresh",
+    "ReAct_tools"
+  ],
+  "sweeps": {
+    "B_cpu_seconds_per_episode": ["60", "120", "240"],
+    "tau_valid": ["0.80", "0.90", "0.95"],
+    "delta_api_tier": ["0.00", "0.05", "0.10", "0.20"],
+    "delta_confidence": ["0.10", "0.05", "0.01"],
+    "kappa_C": ["0.00", "0.02", "0.05"],
+    "n": ["20", "50", "200"],
+    "delta": ["0.10", "0.05", "0.01"]
+  }
+}

@@ -1,0 +1,4 @@
+assumption,scenario,detected,detail
+A1,empty_feasible_set,True,No policy satisfies B_cpu/tau_valid.
+A3,drift_exceeds_envelope,True,Delta_api exceeds epsilon_drift in stress tier.
+A6,heavy_tailed_gains,True,Hoeffding preconditions invalid; empirical-Bernstein required.

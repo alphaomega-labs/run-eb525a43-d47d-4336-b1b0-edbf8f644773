@@ -1,0 +1,67 @@
+{
+  "obligations": [
+    {
+      "obligation": "C1-O1",
+      "status": "fail",
+      "detail": "simplex/subgradient symbolic form"
+    },
+    {
+      "obligation": "C1-O2",
+      "status": "pass",
+      "detail": "regret decomposition non-negativity"
+    },
+    {
+      "obligation": "C1-O3",
+      "status": "pass",
+      "detail": "V_T=0 boundary -> sqrt(T)*sqrt(log(K))"
+    },
+    {
+      "obligation": "C2-O1",
+      "status": "pass",
+      "detail": "class inclusion F0 subset F1"
+    },
+    {
+      "obligation": "C2-O2",
+      "status": "pass",
+      "detail": "Gamma derivation consistency"
+    },
+    {
+      "obligation": "C2-O3",
+      "status": "pass",
+      "detail": "regularization monotonicity"
+    },
+    {
+      "obligation": "C3-O1",
+      "status": "pass",
+      "detail": "predicate rearrangement"
+    },
+    {
+      "obligation": "C3-O2",
+      "status": "fail",
+      "detail": "monotonicity in n and delta"
+    },
+    {
+      "obligation": "C3-O3",
+      "status": "pass",
+      "detail": "boundary samples finite"
+    }
+  ],
+  "boundary_samples": [
+    {
+      "n": 1,
+      "delta": 0.5,
+      "radius": 0.5887050112577373
+    },
+    {
+      "n": 20,
+      "delta": 0.1,
+      "radius": 0.23992629560940407
+    },
+    {
+      "n": 200,
+      "delta": 0.01,
+      "radius": 0.10729830131446737
+    }
+  ],
+  "counterexamples_path": "experiments/symbolicai_validation/iter_1/artifacts/sympy/theorem_counterexamples.csv"
+}

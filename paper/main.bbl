@@ -1,0 +1,294 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Amugongo et~al.(2025)Amugongo, Mascheroni, Brooks, Doering, and
+  Seidel]{src_bf6ff4aab9fe}
+Lameck~Mbangula Amugongo, Pietro Mascheroni, Steven~E. Brooks, Stefan Doering,
+  and Jan Seidel.
+\newblock Retrieval augmented generation for large language models in
+  healthcare: A systematic review.
+\newblock paper, 2025.
+\newblock URL \url{https://doi.org/10.1371/journal.pdig.0000877}.
+
+\bibitem[Azimi et~al.(2025)Azimi, Qi, Li, Rahmani, and Li]{src_840da66ba21c}
+Iman Azimi, Meng Qi, Wang Li, Amir~M. Rahmani, and Youlin Li.
+\newblock Evaluation of llms accuracy and consistency in the registered
+  dietitian exam through prompt engineering and knowledge retrieval.
+\newblock paper, 2025.
+\newblock URL \url{https://doi.org/10.1038/s41598-024-85003-w}.
+
+\bibitem[Besta et~al.(2023)Besta, Blach, Kubicek, Gerstenberger, Podstawski,
+  Gianinazzi, Gajda, Lehmann, Niewiadomski, Nyczyk, and
+  Hoefler]{src_3f9105492cf9}
+Maciej Besta, Nils Blach, Ales Kubicek, Robert Gerstenberger, Michal
+  Podstawski, Lukas Gianinazzi, Joanna Gajda, Tomasz Lehmann, Hubert
+  Niewiadomski, Piotr Nyczyk, and Torsten Hoefler.
+\newblock Graph of thoughts: Solving elaborate problems with large language
+  models.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2308.09687}.
+
+\bibitem[Dinu et~al.(2024)Dinu, Leoveanu-Condrei, Holzleitner, Zellinger, and
+  Hochreiter]{src_b2199aad751f}
+Marius-Constantin Dinu, Claudiu Leoveanu-Condrei, Markus Holzleitner, Werner
+  Zellinger, and Sepp Hochreiter.
+\newblock Symbolicai: A framework for logic-based approaches combining
+  generative models and solvers.
+\newblock paper, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.00854}.
+
+\bibitem[ExtensityAI(2026{\natexlab{a}})]{src_182ca0e3292b}
+ExtensityAI.
+\newblock Extensityai/symbolicai.
+\newblock code, 2026{\natexlab{a}}.
+\newblock URL \url{https://github.com/ExtensityAI/symbolicai}.
+
+\bibitem[ExtensityAI(2026{\natexlab{b}})]{src_2d30e7648342}
+ExtensityAI.
+\newblock Extensityai/benchmark.
+\newblock code, 2026{\natexlab{b}}.
+\newblock URL \url{https://github.com/ExtensityAI/benchmark}.
+
+\bibitem[Feng et~al.(2024)Feng, Feng, Zhao, Yang, and Qin]{src_745c8e50b70a}
+Zhangyin Feng, Xiaocheng Feng, Dezhi Zhao, Maojin Yang, and Bing Qin.
+\newblock Retrieval-generation synergy augmented large language models.
+\newblock paper, 2024.
+\newblock URL \url{https://doi.org/10.1109/icassp48485.2024.10448015}.
+
+\bibitem[Gao et~al.(2022)Gao, Madaan, Zhou, Alon, Liu, Yang, Callan, and
+  Neubig]{src_b7887b2b5ae2}
+Luyu Gao, Aman Madaan, Shuyan Zhou, Uri Alon, Pengfei Liu, Yiming Yang, Jamie
+  Callan, and Graham Neubig.
+\newblock Pal: Program-aided language models.
+\newblock arXiv, 2022.
+\newblock URL \url{https://arxiv.org/abs/2211.10435}.
+
+\bibitem[Jiang et~al.(2025{\natexlab{a}})Jiang, Black, Geng, Park, Zou, Ng, and
+  Chen]{src_5636f52395f6}
+Yixing Jiang, Kameron~Collin Black, Gloria Geng, Dae-Gyun Park, James Zou,
+  Andrew~Y. Ng, and Jonathan~H. Chen.
+\newblock Medagentbench: A virtual ehr environment to benchmark medical llm
+  agents.
+\newblock paper, 2025{\natexlab{a}}.
+\newblock URL \url{https://doi.org/10.1056/aidbp2500144}.
+
+\bibitem[Jiang et~al.(2025{\natexlab{b}})Jiang, Black, Geng, Park, Zou, Ng, and
+  Chen]{src_139ff817eb0e}
+Yixing Jiang, Kameron~Collin Black, Gloria Geng, Daniel~J. Park, James Zou,
+  Andrew~Y. Ng, and Jonathan Chen.
+\newblock Medagentbench: A realistic virtual ehr environment to benchmark
+  medical llm agents.
+\newblock paper, 2025{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2501.14654}.
+
+\bibitem[Jimenez et~al.(2023)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{src_e0cb42ccf284}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock Swe-bench: Can language models resolve real-world github issues?
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.06770}.
+
+\bibitem[Kamali et~al.(2025)Kamali, Barezi, and Kordjamshidi]{src_db5eb4358891}
+Danial Kamali, Elham~J. Barezi, and Parisa Kordjamshidi.
+\newblock Nesycoco: A neuro-symbolic concept composer for compositional
+  generalization.
+\newblock paper, 2025.
+\newblock URL \url{https://doi.org/10.1609/aaai.v39i4.32439}.
+
+\bibitem[Khattab et~al.(2023)Khattab, Singhvi, Maheshwari, Zhang, Santhanam,
+  Vardhamanan, Haq, Sharma, Joshi, Moazam, Miller, Zaharia, and
+  Potts]{src_23021c8a5f6c}
+Omar Khattab, Arnav Singhvi, Paridhi Maheshwari, Zhiyuan Zhang, Keshav
+  Santhanam, Sri Vardhamanan, Saiful Haq, Ashutosh Sharma, Thomas~T. Joshi,
+  Hanna Moazam, Heather Miller, Matei Zaharia, and Christopher Potts.
+\newblock Dspy: Compiling declarative language model calls into self-improving
+  pipelines.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.03714}.
+
+\bibitem[Liu et~al.(2023{\natexlab{a}})Liu, Jiang, Zhang, Liu, Zhang, Biswas,
+  and Stone]{src_fab8a7e15294}
+Bo~Liu, Yuqian Jiang, Xiaohan Zhang, Qiang Liu, Shiqi Zhang, Joydeep Biswas,
+  and Peter Stone.
+\newblock Llm+p: Empowering large language models with optimal planning
+  proficiency.
+\newblock arXiv, 2023{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2304.11477}.
+
+\bibitem[Liu et~al.(2025{\natexlab{a}})Liu, Fu, Ding, Ning, Zhang, Liu, and
+  Zhang]{src_865b0aa37ef4}
+Hanmeng Liu, Zhizhang Fu, Mengru Ding, Ruoxi Ning, Chaoli Zhang, Xiaozhang Liu,
+  and Yue Zhang.
+\newblock Logical reasoning in large language models: A survey.
+\newblock paper, 2025{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2502.09100}.
+
+\bibitem[Liu et~al.(2025{\natexlab{b}})Liu, Wang, Wang, and
+  Liu]{src_5b90080b5321}
+Jialin Liu, Changyu Wang, Changyu Wang, and Siru Liu.
+\newblock Prompt engineering in clinical practice: Tutorial for clinicians.
+\newblock paper, 2025{\natexlab{b}}.
+\newblock URL \url{https://doi.org/10.2196/72644}.
+
+\bibitem[Liu et~al.(2025{\natexlab{c}})Liu, McCoy, and
+  Wright]{src_d784c0f0951e}
+Siru Liu, Allison~B. McCoy, and Adam Wright.
+\newblock Improving large language model applications in biomedicine with
+  retrieval-augmented generation: a systematic review, meta-analysis, and
+  clinical development guidelines.
+\newblock paper, 2025{\natexlab{c}}.
+\newblock URL \url{https://doi.org/10.1093/jamia/ocaf008}.
+
+\bibitem[Liu et~al.(2023{\natexlab{b}})Liu, Yu, Zhang, Xu, Lei, Lai, Gu, Ding,
+  Men, Yang, Zhang, Deng, Zeng, Du, Zhang, Shen, Zhang, Su, Sun, Huang, Dong,
+  and Tang]{src_1bb96f4eca55}
+Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu Lei, Hanyu Lai, Yu~Gu,
+  Hangliang Ding, Kaiwen Men, Kejuan Yang, Shudan Zhang, Xiang Deng, Aohan
+  Zeng, Zhengxiao Du, Chenhui Zhang, Sheng Shen, Tianjun Zhang, Yu~Su, Huan
+  Sun, Minlie Huang, Yuxiao Dong, and Jie Tang.
+\newblock Agentbench: Evaluating llms as agents.
+\newblock arXiv, 2023{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2308.03688}.
+
+\bibitem[Ma et~al.(2024)Ma, Huang, Zhang, Gupta, and Krishna]{src_4483461cffa2}
+Zixian Ma, Weikai Huang, Jieyu Zhang, Tanmay Gupta, and Ranjay Krishna.
+\newblock m\&m's: A benchmark to evaluate tool-use for multi-step multi-modal
+  tasks.
+\newblock paper, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.11085}.
+
+\bibitem[Muludi et~al.(2024)Muludi, Fitria, Triloka, and
+  Sutedi]{src_5e2fa6bd5e8f}
+Kurnia Muludi, Kaira~Milani Fitria, Joko Triloka, and Sutedi Sutedi.
+\newblock Retrieval-augmented generation approach: Document question answering
+  using large language model.
+\newblock paper, 2024.
+\newblock URL \url{https://doi.org/10.14569/ijacsa.2024.0150379}.
+
+\bibitem[Ong et~al.(2024)Ong, Obey, Zheng, Cohan, and
+  Schneider]{src_888b1eb13315}
+Chin~Siang Ong, Nicholas~T. Obey, Yanan Zheng, Arman Cohan, and Eric~B.
+  Schneider.
+\newblock Surgeryllm: a retrieval-augmented generation large language model
+  framework for surgical decision support and workflow enhancement.
+\newblock paper, 2024.
+\newblock URL \url{https://doi.org/10.1038/s41746-024-01391-3}.
+
+\bibitem[Patil et~al.(2023)Patil, Zhang, Wang, and Gonzalez]{src_11400d800724}
+Shishir~G. Patil, Tianjun Zhang, Xin Wang, and Joseph~E. Gonzalez.
+\newblock Gorilla: Large language model connected with massive apis.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.15334}.
+
+\bibitem[Pham et~al.(2026)Pham, Tanikanti, and Keceli]{src_d695132510c4}
+Thang~D. Pham, Aditya Tanikanti, and Murat Keceli.
+\newblock Chemgraph as an agentic framework for computational chemistry
+  workflows.
+\newblock paper, 2026.
+\newblock URL \url{https://doi.org/10.1038/s42004-025-01776-9}.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dessi, Raileanu, Lomeli,
+  Zettlemoyer, Cancedda, and Scialom]{src_e2afe39a9d1b}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dessi, Roberta Raileanu, Maria Lomeli,
+  Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.04761}.
+
+\bibitem[Shen et~al.(2024)Shen, Li, Chen, Yan, Quan, Chen, Zhang, and
+  Huang]{src_82d98f4e68f9}
+Weizhou Shen, Chenliang Li, Hongzhan Chen, Ming Yan, Xiaojun Quan, Hehong Chen,
+  Ji~Zhang, and Fei Huang.
+\newblock Small llms are weak tool learners: A multi-llm agent.
+\newblock paper, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.07324}.
+
+\bibitem[Shen et~al.(2023)Shen, Song, Tan, Li, Lu, and
+  Zhuang]{src_57a6127f412a}
+Yongliang Shen, Kaitao Song, Xu~Tan, Dongsheng Li, Weiming Lu, and Yueting
+  Zhuang.
+\newblock Hugginggpt: Solving ai tasks with chatgpt and its friends in hugging
+  face.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2303.17580}.
+
+\bibitem[Wu et~al.(2023)Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang,
+  Liu, Awadallah, White, Burger, and Wang]{src_7be0501cb1dc}
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu,
+  Li~Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed~Hassan Awadallah,
+  Ryen~W White, Doug Burger, and Chi Wang.
+\newblock Autogen: Enabling next-gen llm applications via multi-agent
+  conversation.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2308.08155}.
+
+\bibitem[Xie et~al.(2024)Xie, Zhang, Chen, Zhu, Lou, Tian, Xiao, and
+  Su]{src_01fdaa0fb2ad}
+Jian Xie, Kai Zhang, Jiangjie Chen, Tinghui Zhu, Renze Lou, Yuandong Tian,
+  Yanghua Xiao, and Yu~Su.
+\newblock Travelplanner: A benchmark for real-world planning with language
+  agents.
+\newblock paper, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.01622}.
+
+\bibitem[Xu et~al.(2025)Xu, Huang, Gao, and Shang]{src_a572df70e757}
+Weikai Xu, Chengrui Huang, Shen Gao, and Shuo Shang.
+\newblock Llm-based agents for tool learning: A survey.
+\newblock paper, 2025.
+\newblock URL \url{https://doi.org/10.1007/s41019-025-00296-9}.
+
+\bibitem[Yang et~al.(2025)Yang, Shao, Guo, Zhang, Zhou, Jia, Dai, and
+  Li]{src_69018508daf9}
+Xin Yang, Jie-Jing Shao, Lan-Zhe Guo, B.~Zhang, Zhi Zhou, Lin-Han Jia,
+  Wang-Zhou Dai, and Yu-Feng Li.
+\newblock Neuro-symbolic artificial intelligence: Towards improving the
+  reasoning abilities of large language models.
+\newblock paper, 2025.
+\newblock URL \url{https://doi.org/10.24963/ijcai.2025/1195}.
+
+\bibitem[Yao et~al.(2022)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao]{src_0baffed4a75c}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+  and Yuan Cao.
+\newblock React: Synergizing reasoning and acting in language models.
+\newblock arXiv, 2022.
+\newblock URL \url{https://arxiv.org/abs/2210.03629}.
+
+\bibitem[Yao et~al.(2023)Yao, Yu, Zhao, Shafran, Griffiths, Cao, and
+  Narasimhan]{src_d2c123e2329d}
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas~L. Griffiths, Yuan
+  Cao, and Karthik Narasimhan.
+\newblock Tree of thoughts: Deliberate problem solving with large language
+  models.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.10601}.
+
+\bibitem[Yehudai et~al.(2025)Yehudai, Eden, Li, Uziel, Zhao, Bar-Haim, Cohan,
+  and Shmueli-Scheuer]{src_2dddcffecec1}
+Asaf Yehudai, Lilach Eden, Alan Li, Guy Uziel, Yilun Zhao, Roy Bar-Haim, Arman
+  Cohan, and Michal Shmueli-Scheuer.
+\newblock Survey on evaluation of llm-based agents.
+\newblock paper, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.16416}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Zhou, and Liu]{src_4a4f020dcb77}
+Jindong Zhang, Jialong Zhou, and Chuang Liu.
+\newblock Or-toolformer: Modeling and solving operations research problems with
+  tool augmented large language models.
+\newblock paper, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.01253}.
+
+\bibitem[Zhou et~al.(2023)Zhou, Yan, Shlapentokh-Rothman, Wang, and
+  Wang]{src_a8ab719bfa87}
+Andy Zhou, Kai Yan, Michal Shlapentokh-Rothman, Haohan Wang, and Yu-Xiong Wang.
+\newblock Language agent tree search unifies reasoning acting and planning in
+  language models.
+\newblock arXiv, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.04406}.
+
+\end{thebibliography}

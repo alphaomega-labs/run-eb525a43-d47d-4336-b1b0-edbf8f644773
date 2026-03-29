@@ -1,0 +1,40 @@
+{
+  "artifacts": [],
+  "code": [
+    "code/run_experiments.py",
+    "code/simulate.py",
+    "code/plotting.py",
+    "code/sympy_audit.py"
+  ],
+  "created_at": "2026-03-29T16:25:25.799031+00:00",
+  "paper": {
+    "bibtex": "paper/references.bib",
+    "latex": "paper/main.tex",
+    "pdf": "paper/main.pdf",
+    "thumbnail": "paper/thumbnail.png"
+  },
+  "phases": [
+    "derive_math_methodology",
+    "experiment_design",
+    "hypothesis_methodology",
+    "insights_refinement",
+    "knowledge_acquisition",
+    "knowledge_distillation",
+    "literature_review",
+    "review_feedback",
+    "revision",
+    "user_input",
+    "user_presentation",
+    "validation_simulation",
+    "writing_presentation"
+  ],
+  "session_id": "eb525a43-d47d-4336-b1b0-edbf8f644773",
+  "sources": "sources/sources.json",
+  "workspace": {
+    "experiments": "experiments",
+    "knowledge": "knowledge",
+    "paper_data": "paper/data",
+    "paper_figures": "paper/figures",
+    "paper_tables": "paper/tables"
+  }
+}

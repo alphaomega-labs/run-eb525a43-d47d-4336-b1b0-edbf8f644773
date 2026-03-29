@@ -1,0 +1,1310 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>[2304.11477] LLM+P: Empowering Large Language Models with Optimal Planning Proficiency</title><meta property="og:description" content="Large language models (LLMs) have demonstrated remarkable zero-shot generalization abilities: state-of-the-art chatbots can provide plausible answers to many common questions that arise in daily life.
+However, so far, …">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM+P: Empowering Large Language Models with Optimal Planning Proficiency">
+<meta name="twitter:image:src" content="https://ar5iv.labs.arxiv.org/assets/ar5iv_card.png">
+<meta name="twitter:image:alt" content="ar5iv logo">
+<meta property="og:title" content="LLM+P: Empowering Large Language Models with Optimal Planning Proficiency">
+<meta property="og:site_name" content="ar5iv">
+<meta property="og:image" content="https://ar5iv.labs.arxiv.org/assets/ar5iv_card.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ar5iv.labs.arxiv.org/html/2304.11477">
+<link rel="canonical" target="_blank" href="https://ar5iv.labs.arxiv.org/html/2304.11477">
+
+<!--Generated on Thu Feb 29 12:28:51 2024 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<script>
+  function detectColorScheme(){
+    var theme="light";
+    var current_theme = localStorage.getItem("ar5iv_theme");
+    if(current_theme){
+      if(current_theme == "dark"){
+        theme = "dark";
+      } }
+    else if(!window.matchMedia) { return false; }
+    else if(window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      theme = "dark"; }
+    if (theme=="dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light"); } }
+
+  detectColorScheme();
+
+  function toggleColorScheme(){
+    var current_theme = localStorage.getItem("ar5iv_theme");
+    if (current_theme) {
+      if (current_theme == "light") {
+        localStorage.setItem("ar5iv_theme", "dark"); }
+      else {
+        localStorage.setItem("ar5iv_theme", "light"); } }
+    else {
+        localStorage.setItem("ar5iv_theme", "dark"); }
+    detectColorScheme(); }
+</script>
+<link media="all" rel="stylesheet" href="/assets/ar5iv-fonts.0.8.4.css"><link media="all" rel="stylesheet" href="/assets/ar5iv.0.8.4.css"><link media="all" rel="stylesheet" href="/assets/ar5iv-site.0.2.2.css">
+</head>
+<body>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line">
+<h1 class="ltx_title ltx_font_bold ltx_title_document" style="font-size:173%;">
+<span id="id11.id1" class="ltx_text ltx_font_medium ltx_font_smallcaps">LLM+P</span>: Empowering Large Language Models 
+<br class="ltx_break">with Optimal Planning Proficiency</h1>
+<div class="ltx_authors">
+<span class="ltx_creator ltx_role_author">
+<span class="ltx_personname">
+Bo Liu<sup id="id12.11.id1" class="ltx_sup"><span id="id12.11.id1.1" class="ltx_text ltx_font_italic">∗†</span></sup>, Yuqian Jiang<sup id="id13.12.id2" class="ltx_sup"><span id="id13.12.id2.1" class="ltx_text ltx_font_italic">∗†</span></sup>, Xiaohan Zhang<sup id="id14.13.id3" class="ltx_sup"><span id="id14.13.id3.1" class="ltx_text ltx_font_italic">‡</span></sup>, Qiang Liu<sup id="id15.14.id4" class="ltx_sup"><span id="id15.14.id4.1" class="ltx_text ltx_font_italic">†</span></sup>, Shiqi Zhang<sup id="id16.15.id5" class="ltx_sup"><span id="id16.15.id5.1" class="ltx_text ltx_font_italic">‡</span></sup>, Joydeep Biswas<sup id="id17.16.id6" class="ltx_sup"><span id="id17.16.id6.1" class="ltx_text ltx_font_italic">†</span></sup>, Peter Stone<sup id="id18.17.id7" class="ltx_sup"><span id="id18.17.id7.1" class="ltx_text ltx_font_italic">†§</span></sup>
+</span><span class="ltx_author_notes">*Equal contribution.<sup id="id19.18.id1" class="ltx_sup">†</sup>Department of Computer Science, The University of Texas at Austin <span id="id20.19.id2" class="ltx_text ltx_font_typewriter">{bliu, lqiang, joydeep, pstone}@cs.utexas.edu, jiangyuqian@utexas.edu</span><sup id="id21.20.id1" class="ltx_sup">‡</sup>Department of Computer Science, State University of New York at Binghamton <span id="id22.21.id2" class="ltx_text ltx_font_typewriter">{xzhan244,zhangs}@binghamton.edu </span><sup id="id23.22.id1" class="ltx_sup">§</sup>Sony AI</span></span>
+</div>
+
+<div class="ltx_abstract">
+<h6 class="ltx_title ltx_title_abstract">Abstract</h6>
+<p id="id24.id1" class="ltx_p">Large language models (LLMs) have demonstrated remarkable zero-shot generalization abilities: state-of-the-art chatbots can provide plausible answers to many common questions that arise in daily life.
+However, so far, LLMs cannot reliably solve long-horizon robot planning problems.
+By contrast, classical planners, once a problem is given in a formatted way, can use efficient search algorithms to quickly identify correct, or even optimal, plans.
+In an effort to get the best of both worlds, this paper introduces <span id="id24.id1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span>, the first framework that incorporates the strengths of classical planners into LLMs. <span id="id24.id1.2" class="ltx_text ltx_font_smallcaps">LLM+P</span> takes in a natural language description of a planning problem, then returns a correct (or optimal) plan for solving that problem in natural language. <span id="id24.id1.3" class="ltx_text ltx_font_smallcaps">LLM+P</span> does so by first converting the language description into a file written in the planning domain definition language (PDDL), then leveraging classical planners to quickly find a solution, and then translating the found solution back into natural language. Along with <span id="id24.id1.4" class="ltx_text ltx_font_smallcaps">LLM+P</span>, we define a diverse set of different benchmark problems taken from robot planning scenarios.
+Via a comprehensive set of experiments on these benchmark problems, we find that <span id="id24.id1.5" class="ltx_text ltx_font_smallcaps">LLM+P</span> is able to provide <em id="id24.id1.6" class="ltx_emph ltx_font_italic">optimal</em> solutions for most problems, while LLMs fail to provide even feasible plans for most problems.
+We also show <span id="id24.id1.7" class="ltx_text ltx_font_smallcaps">LLM+P</span> enables a home robot to solve a complex manipulation task that is specified by the user in natural language.
+<span id="footnote1" class="ltx_note ltx_role_footnote"><sup class="ltx_note_mark">1</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">1</sup><span class="ltx_tag ltx_tag_note">1</span>The code and results are publicly available at <a target="_blank" href="https://github.com/Cranial-XIX/llm-pddl.git" title="" class="ltx_ref ltx_url ltx_font_typewriter">https://github.com/Cranial-XIX/llm-pddl.git</a>.</span></span></span></p>
+</div>
+<section id="S1" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">I </span><span id="S1.1.1" class="ltx_text ltx_font_smallcaps">Introduction</span>
+</h2>
+
+<div id="S1.p1" class="ltx_para">
+<p id="S1.p1.1" class="ltx_p">Ever since the birth of the field, AI researchers have sought to create programs that can converse in natural language with the same grace and flexibility as people. While even relatively simple models, such as Eliza from 1966 <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib1" title="" class="ltx_ref">1</a>]</cite>, can generate responses to some prompts that seem reasonable, it has always been relatively easy to generate prompts that expose their weaknesses compared to people — their lack of true “understanding.”</p>
+</div>
+<div id="S1.p2" class="ltx_para">
+<p id="S1.p2.1" class="ltx_p">While large language models (LLMs) such as GPT-4 <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib2" title="" class="ltx_ref">2</a>]</cite> and ChatGPT <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib3" title="" class="ltx_ref">3</a>]</cite> have far surpassed expectations of just a few years ago, they are no different in this respect. Indeed the internet is now awash with examples of people reveling in getting ChatGPT to generate output that even a 5-year-old human child would know to be ill-advised.</p>
+</div>
+<figure id="S1.F1" class="ltx_figure"><img src="/html/2304.11477/assets/x1.png" id="S1.F1.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="368" height="240" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S1.F1.4.1.1" class="ltx_text" style="font-size:90%;">Figure 1</span>: </span><span id="S1.F1.5.2" class="ltx_text ltx_font_smallcaps" style="font-size:90%;">LLM+P<span id="S1.F1.5.2.1" class="ltx_text ltx_font_upright"> makes use of a large language model (LLM) to produce the PDDL description of the given problem, then leverages a classical planner for finding an <em id="S1.F1.5.2.1.1" class="ltx_emph ltx_font_italic">optimal</em> plan, then translates the raw plan back to natural language using the LLM again.</span></span></figcaption>
+</figure>
+<div id="S1.p3" class="ltx_para">
+<p id="S1.p3.1" class="ltx_p">Given how LLMs are designed and trained, this phenomenon should come as no surprise.
+They are not specifically built to demonstrate understanding. They are trained to generate sequences of words that <em id="S1.p3.1.1" class="ltx_emph ltx_font_italic">might be plausible to a human</em> given a prior context.
+In the terms of Mahowald et al. <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib4" title="" class="ltx_ref">4</a>]</cite> LLMs have become amazingly proficient at <em id="S1.p3.1.2" class="ltx_emph ltx_font_italic">linguistic competence</em> — knowing <em id="S1.p3.1.3" class="ltx_emph ltx_font_italic">how</em> to say things;
+but they are not nearly as good at <em id="S1.p3.1.4" class="ltx_emph ltx_font_italic">functional competence</em> —
+knowing <em id="S1.p3.1.5" class="ltx_emph ltx_font_italic">what</em> to say. Specifically, they can be (relatively) easily fooled by, for example, asking for the result of a straightforward arithmetic problem that does not appear in their training corpus
+or by asking for the solution to a novel planning problem that requires knowledge about how the world works.</p>
+</div>
+<div id="S1.p4" class="ltx_para ltx_noindent">
+<svg id="S1.p4.pic1" class="ltx_picture" height="391.35" overflow="visible" version="1.1" width="600"><g transform="translate(0,391.35) matrix(1 0 0 -1 0 0)" fill="#000000" stroke="#000000" stroke-width="0.4pt"><g fill-rule="evenodd" fill="#404040" fill-opacity="1.0"><path d="M 0 5.91 L 0 385.44 C 0 388.71 2.64 391.35 5.91 391.35 L 594.09 391.35 C 597.36 391.35 600 388.71 600 385.44 L 600 5.91 C 600 2.64 597.36 0 594.09 0 L 5.91 0 C 2.64 0 0 2.64 0 5.91 Z M 1.97 5.91 L 1.97 367.24 L 598.03 367.24 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill="#F2F2F2" fill-opacity="0"><path d="M 1.97 5.91 L 1.97 367.24 L 598.03 367.24 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 373.14)"><foreignObject width="556.69" height="12.3" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#FFFFFF">
+<span id="S1.p4.pic1.3.3.3.1.1" class="ltx_inline-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S1.p4.pic1.3.3.3.1.1.1" class="ltx_p">A Failure Example of GPT-4 in Planning</span>
+</span></foreignObject></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 13.78)"><foreignObject width="556.69" height="341.65" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#000000"><span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1" class="ltx_inline-logical-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1" class="ltx_para">
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.1" class="ltx_p"><span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.1.1" class="ltx_text ltx_font_bold">Problem (P1):</span> You have 5 blocks. One cannot place more than one block on another block.
+b5 is on top of b3.
+b4 is on top of b2.
+b2 is on top of b1.
+b3 is on top of b4.
+b1 is on the table.
+b5 is clear.
+Your arm is empty.</span>
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.2" class="ltx_p">Your goal is to move the blocks.</span>
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.3" class="ltx_p">b1 should be on top of b2.</span>
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.4" class="ltx_p">b3 should be on top of b5.</span>
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.5" class="ltx_p">b4 should be on top of b1.</span>
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.6" class="ltx_p"><span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.6.1" class="ltx_text ltx_font_bold">GPT-4:</span></span>
+<span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.7" class="ltx_p"><span id="S1.p4.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.p1.7.1" class="ltx_text ltx_font_typewriter">1. Move b5 from b3 to the table. 
+<br class="ltx_break">2. Move b3 from b4 to b5. 
+<br class="ltx_break">3. Move b4 from b2 to the table. 
+<br class="ltx_break">4. Move b2 from b1 to b5. 
+<br class="ltx_break">5. Move b1 from the table to b2. 
+<br class="ltx_break">6. Move b4 from the table to b1.</span></span>
+</span>
+<span id="S1.p4.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1" class="ltx_figure ltx_align_floatright"><img src="/html/2304.11477/assets/figures/blocksworld-intro.png" id="S1.p4.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.g1" class="ltx_graphics ltx_img_landscape" width="210" height="159" alt="[Uncaptioned image]">
+</span></span></foreignObject></g></g></svg>
+</div>
+<div id="S1.p5" class="ltx_para">
+<p id="S1.p5.1" class="ltx_p">Does that mean that we should increase efforts to include all arithmetic and planning problems in their training corpus? Clearly, that is a fool’s errand. On the other hand, why should it be necessary? We already have calculators and general-purpose symbolic planners that are guaranteed to produce correct answers. Thus a natural alternative approach, and one that we are admittedly not the first to explore, is to connect LLMs to such tools.</p>
+</div>
+<div id="S1.p6" class="ltx_para">
+<p id="S1.p6.1" class="ltx_p">With this motivation in mind, the objective of the research reported in this paper is, for the first time, to enable LLMs to solve planning problems <em id="S1.p6.1.1" class="ltx_emph ltx_font_italic">correctly</em>. We aim to do so without altering the LLMs themselves, even with finetuning <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib5" title="" class="ltx_ref">5</a>, <a href="#bib.bib6" title="" class="ltx_ref">6</a>]</cite>. Rather, we introduce a methodology, called <span id="S1.p6.1.2" class="ltx_text ltx_font_smallcaps">LLM+P</span> by which, when posed a natural language description of a planning problem, the LLM:</p>
+<ol id="S1.I1" class="ltx_enumerate">
+<li id="S1.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="S1.I1.i1.p1" class="ltx_para">
+<p id="S1.I1.i1.p1.1" class="ltx_p">outputs a problem description suitable as input to a general-purpose planner;</p>
+</div>
+</li>
+<li id="S1.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="S1.I1.i2.p1" class="ltx_para">
+<p id="S1.I1.i2.p1.1" class="ltx_p">solves the problem using the general-purpose planner; and</p>
+</div>
+</li>
+<li id="S1.I1.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">3.</span> 
+<div id="S1.I1.i3.p1" class="ltx_para">
+<p id="S1.I1.i3.p1.1" class="ltx_p">converts the output of the planner back to natural language (or connects to action executors of a robot).</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="S1.p7" class="ltx_para">
+<p id="S1.p7.1" class="ltx_p">Our extensive empirical evaluations indicate that <span id="S1.p7.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> is able to generate correct solutions to many more planning problems than are LLMs on their own. While demonstrated in this paper on planning problems, this general methodology can be applied to any class of problems for which we have a sound and complete solver, such as arithmetic problems (by leveraging calculators).</p>
+</div>
+<div id="S1.p8" class="ltx_para ltx_noindent">
+<p id="S1.p8.1" class="ltx_p"><span id="S1.p8.1.1" class="ltx_text ltx_font_bold">Limitation:</span> In this paper, we do not
+ask the LLM to <em id="S1.p8.1.2" class="ltx_emph ltx_font_italic">recognize</em> that it has been posed a prompt that is
+suitable for processing using the proposed <span id="S1.p8.1.3" class="ltx_text ltx_font_smallcaps">LLM+P</span> pipeline. A valuable future research direction will be to consider recognizing when a prompt should be processed by LLM+P.</p>
+</div>
+</section>
+<section id="S2" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">II </span><span id="S2.1.1" class="ltx_text ltx_font_smallcaps">Background</span>
+</h2>
+
+<div id="S2.p1" class="ltx_para">
+<p id="S2.p1.1" class="ltx_p">This section introduces the notation we use for representing a planning problem to be solved by LLMs, and recaps the standard representation of classical planners.</p>
+</div>
+<section id="S2.SS1" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S2.SS1.5.1.1" class="ltx_text">II-A</span> </span><span id="S2.SS1.6.2" class="ltx_text ltx_font_italic">The Classical Planning Problem</span>
+</h3>
+
+<div id="S2.SS1.p1" class="ltx_para">
+<p id="S2.SS1.p1.2" class="ltx_p">Formally, the input of a planning problem <math id="S2.SS1.p1.1.m1.1" class="ltx_Math" alttext="P" display="inline"><semantics id="S2.SS1.p1.1.m1.1a"><mi id="S2.SS1.p1.1.m1.1.1" xref="S2.SS1.p1.1.m1.1.1.cmml">P</mi><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.1.m1.1b"><ci id="S2.SS1.p1.1.m1.1.1.cmml" xref="S2.SS1.p1.1.m1.1.1">𝑃</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.1.m1.1c">P</annotation></semantics></math> is defined by a tuple <math id="S2.SS1.p1.2.m2.5" class="ltx_Math" alttext="\langle\mathcal{S},s^{init},\mathcal{S}^{G},\mathcal{A},f\rangle" display="inline"><semantics id="S2.SS1.p1.2.m2.5a"><mrow id="S2.SS1.p1.2.m2.5.5.2" xref="S2.SS1.p1.2.m2.5.5.3.cmml"><mo stretchy="false" id="S2.SS1.p1.2.m2.5.5.2.3" xref="S2.SS1.p1.2.m2.5.5.3.cmml">⟨</mo><mi class="ltx_font_mathcaligraphic" id="S2.SS1.p1.2.m2.1.1" xref="S2.SS1.p1.2.m2.1.1.cmml">𝒮</mi><mo id="S2.SS1.p1.2.m2.5.5.2.4" xref="S2.SS1.p1.2.m2.5.5.3.cmml">,</mo><msup id="S2.SS1.p1.2.m2.4.4.1.1" xref="S2.SS1.p1.2.m2.4.4.1.1.cmml"><mi id="S2.SS1.p1.2.m2.4.4.1.1.2" xref="S2.SS1.p1.2.m2.4.4.1.1.2.cmml">s</mi><mrow id="S2.SS1.p1.2.m2.4.4.1.1.3" xref="S2.SS1.p1.2.m2.4.4.1.1.3.cmml"><mi id="S2.SS1.p1.2.m2.4.4.1.1.3.2" xref="S2.SS1.p1.2.m2.4.4.1.1.3.2.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS1.p1.2.m2.4.4.1.1.3.1" xref="S2.SS1.p1.2.m2.4.4.1.1.3.1.cmml">​</mo><mi id="S2.SS1.p1.2.m2.4.4.1.1.3.3" xref="S2.SS1.p1.2.m2.4.4.1.1.3.3.cmml">n</mi><mo lspace="0em" rspace="0em" id="S2.SS1.p1.2.m2.4.4.1.1.3.1a" xref="S2.SS1.p1.2.m2.4.4.1.1.3.1.cmml">​</mo><mi id="S2.SS1.p1.2.m2.4.4.1.1.3.4" xref="S2.SS1.p1.2.m2.4.4.1.1.3.4.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS1.p1.2.m2.4.4.1.1.3.1b" xref="S2.SS1.p1.2.m2.4.4.1.1.3.1.cmml">​</mo><mi id="S2.SS1.p1.2.m2.4.4.1.1.3.5" xref="S2.SS1.p1.2.m2.4.4.1.1.3.5.cmml">t</mi></mrow></msup><mo id="S2.SS1.p1.2.m2.5.5.2.5" xref="S2.SS1.p1.2.m2.5.5.3.cmml">,</mo><msup id="S2.SS1.p1.2.m2.5.5.2.2" xref="S2.SS1.p1.2.m2.5.5.2.2.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.SS1.p1.2.m2.5.5.2.2.2" xref="S2.SS1.p1.2.m2.5.5.2.2.2.cmml">𝒮</mi><mi id="S2.SS1.p1.2.m2.5.5.2.2.3" xref="S2.SS1.p1.2.m2.5.5.2.2.3.cmml">G</mi></msup><mo id="S2.SS1.p1.2.m2.5.5.2.6" xref="S2.SS1.p1.2.m2.5.5.3.cmml">,</mo><mi class="ltx_font_mathcaligraphic" id="S2.SS1.p1.2.m2.2.2" xref="S2.SS1.p1.2.m2.2.2.cmml">𝒜</mi><mo id="S2.SS1.p1.2.m2.5.5.2.7" xref="S2.SS1.p1.2.m2.5.5.3.cmml">,</mo><mi id="S2.SS1.p1.2.m2.3.3" xref="S2.SS1.p1.2.m2.3.3.cmml">f</mi><mo stretchy="false" id="S2.SS1.p1.2.m2.5.5.2.8" xref="S2.SS1.p1.2.m2.5.5.3.cmml">⟩</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.2.m2.5b"><list id="S2.SS1.p1.2.m2.5.5.3.cmml" xref="S2.SS1.p1.2.m2.5.5.2"><ci id="S2.SS1.p1.2.m2.1.1.cmml" xref="S2.SS1.p1.2.m2.1.1">𝒮</ci><apply id="S2.SS1.p1.2.m2.4.4.1.1.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1"><csymbol cd="ambiguous" id="S2.SS1.p1.2.m2.4.4.1.1.1.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1">superscript</csymbol><ci id="S2.SS1.p1.2.m2.4.4.1.1.2.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1.2">𝑠</ci><apply id="S2.SS1.p1.2.m2.4.4.1.1.3.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1.3"><times id="S2.SS1.p1.2.m2.4.4.1.1.3.1.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1.3.1"></times><ci id="S2.SS1.p1.2.m2.4.4.1.1.3.2.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1.3.2">𝑖</ci><ci id="S2.SS1.p1.2.m2.4.4.1.1.3.3.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1.3.3">𝑛</ci><ci id="S2.SS1.p1.2.m2.4.4.1.1.3.4.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1.3.4">𝑖</ci><ci id="S2.SS1.p1.2.m2.4.4.1.1.3.5.cmml" xref="S2.SS1.p1.2.m2.4.4.1.1.3.5">𝑡</ci></apply></apply><apply id="S2.SS1.p1.2.m2.5.5.2.2.cmml" xref="S2.SS1.p1.2.m2.5.5.2.2"><csymbol cd="ambiguous" id="S2.SS1.p1.2.m2.5.5.2.2.1.cmml" xref="S2.SS1.p1.2.m2.5.5.2.2">superscript</csymbol><ci id="S2.SS1.p1.2.m2.5.5.2.2.2.cmml" xref="S2.SS1.p1.2.m2.5.5.2.2.2">𝒮</ci><ci id="S2.SS1.p1.2.m2.5.5.2.2.3.cmml" xref="S2.SS1.p1.2.m2.5.5.2.2.3">𝐺</ci></apply><ci id="S2.SS1.p1.2.m2.2.2.cmml" xref="S2.SS1.p1.2.m2.2.2">𝒜</ci><ci id="S2.SS1.p1.2.m2.3.3.cmml" xref="S2.SS1.p1.2.m2.3.3">𝑓</ci></list></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.2.m2.5c">\langle\mathcal{S},s^{init},\mathcal{S}^{G},\mathcal{A},f\rangle</annotation></semantics></math>:</p>
+<ul id="S2.I1" class="ltx_itemize">
+<li id="S2.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="S2.I1.i1.p1" class="ltx_para">
+<p id="S2.I1.i1.p1.2" class="ltx_p"><math id="S2.I1.i1.p1.1.m1.1" class="ltx_Math" alttext="\mathcal{S}" display="inline"><semantics id="S2.I1.i1.p1.1.m1.1a"><mi class="ltx_font_mathcaligraphic" id="S2.I1.i1.p1.1.m1.1.1" xref="S2.I1.i1.p1.1.m1.1.1.cmml">𝒮</mi><annotation-xml encoding="MathML-Content" id="S2.I1.i1.p1.1.m1.1b"><ci id="S2.I1.i1.p1.1.m1.1.1.cmml" xref="S2.I1.i1.p1.1.m1.1.1">𝒮</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i1.p1.1.m1.1c">\mathcal{S}</annotation></semantics></math> is a finite and discrete set of states used to describe the world’s state (i.e., state space).
+We assume a factored state space such that each state <math id="S2.I1.i1.p1.2.m2.1" class="ltx_Math" alttext="s\in\mathcal{S}" display="inline"><semantics id="S2.I1.i1.p1.2.m2.1a"><mrow id="S2.I1.i1.p1.2.m2.1.1" xref="S2.I1.i1.p1.2.m2.1.1.cmml"><mi id="S2.I1.i1.p1.2.m2.1.1.2" xref="S2.I1.i1.p1.2.m2.1.1.2.cmml">s</mi><mo id="S2.I1.i1.p1.2.m2.1.1.1" xref="S2.I1.i1.p1.2.m2.1.1.1.cmml">∈</mo><mi class="ltx_font_mathcaligraphic" id="S2.I1.i1.p1.2.m2.1.1.3" xref="S2.I1.i1.p1.2.m2.1.1.3.cmml">𝒮</mi></mrow><annotation-xml encoding="MathML-Content" id="S2.I1.i1.p1.2.m2.1b"><apply id="S2.I1.i1.p1.2.m2.1.1.cmml" xref="S2.I1.i1.p1.2.m2.1.1"><in id="S2.I1.i1.p1.2.m2.1.1.1.cmml" xref="S2.I1.i1.p1.2.m2.1.1.1"></in><ci id="S2.I1.i1.p1.2.m2.1.1.2.cmml" xref="S2.I1.i1.p1.2.m2.1.1.2">𝑠</ci><ci id="S2.I1.i1.p1.2.m2.1.1.3.cmml" xref="S2.I1.i1.p1.2.m2.1.1.3">𝒮</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i1.p1.2.m2.1c">s\in\mathcal{S}</annotation></semantics></math> is defined by the values of a fixed set of variables.</p>
+</div>
+</li>
+<li id="S2.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="S2.I1.i2.p1" class="ltx_para">
+<p id="S2.I1.i2.p1.1" class="ltx_p"><math id="S2.I1.i2.p1.1.m1.1" class="ltx_Math" alttext="s^{init}\in\mathcal{S}" display="inline"><semantics id="S2.I1.i2.p1.1.m1.1a"><mrow id="S2.I1.i2.p1.1.m1.1.1" xref="S2.I1.i2.p1.1.m1.1.1.cmml"><msup id="S2.I1.i2.p1.1.m1.1.1.2" xref="S2.I1.i2.p1.1.m1.1.1.2.cmml"><mi id="S2.I1.i2.p1.1.m1.1.1.2.2" xref="S2.I1.i2.p1.1.m1.1.1.2.2.cmml">s</mi><mrow id="S2.I1.i2.p1.1.m1.1.1.2.3" xref="S2.I1.i2.p1.1.m1.1.1.2.3.cmml"><mi id="S2.I1.i2.p1.1.m1.1.1.2.3.2" xref="S2.I1.i2.p1.1.m1.1.1.2.3.2.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.I1.i2.p1.1.m1.1.1.2.3.1" xref="S2.I1.i2.p1.1.m1.1.1.2.3.1.cmml">​</mo><mi id="S2.I1.i2.p1.1.m1.1.1.2.3.3" xref="S2.I1.i2.p1.1.m1.1.1.2.3.3.cmml">n</mi><mo lspace="0em" rspace="0em" id="S2.I1.i2.p1.1.m1.1.1.2.3.1a" xref="S2.I1.i2.p1.1.m1.1.1.2.3.1.cmml">​</mo><mi id="S2.I1.i2.p1.1.m1.1.1.2.3.4" xref="S2.I1.i2.p1.1.m1.1.1.2.3.4.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.I1.i2.p1.1.m1.1.1.2.3.1b" xref="S2.I1.i2.p1.1.m1.1.1.2.3.1.cmml">​</mo><mi id="S2.I1.i2.p1.1.m1.1.1.2.3.5" xref="S2.I1.i2.p1.1.m1.1.1.2.3.5.cmml">t</mi></mrow></msup><mo id="S2.I1.i2.p1.1.m1.1.1.1" xref="S2.I1.i2.p1.1.m1.1.1.1.cmml">∈</mo><mi class="ltx_font_mathcaligraphic" id="S2.I1.i2.p1.1.m1.1.1.3" xref="S2.I1.i2.p1.1.m1.1.1.3.cmml">𝒮</mi></mrow><annotation-xml encoding="MathML-Content" id="S2.I1.i2.p1.1.m1.1b"><apply id="S2.I1.i2.p1.1.m1.1.1.cmml" xref="S2.I1.i2.p1.1.m1.1.1"><in id="S2.I1.i2.p1.1.m1.1.1.1.cmml" xref="S2.I1.i2.p1.1.m1.1.1.1"></in><apply id="S2.I1.i2.p1.1.m1.1.1.2.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2"><csymbol cd="ambiguous" id="S2.I1.i2.p1.1.m1.1.1.2.1.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2">superscript</csymbol><ci id="S2.I1.i2.p1.1.m1.1.1.2.2.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2.2">𝑠</ci><apply id="S2.I1.i2.p1.1.m1.1.1.2.3.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2.3"><times id="S2.I1.i2.p1.1.m1.1.1.2.3.1.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2.3.1"></times><ci id="S2.I1.i2.p1.1.m1.1.1.2.3.2.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2.3.2">𝑖</ci><ci id="S2.I1.i2.p1.1.m1.1.1.2.3.3.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2.3.3">𝑛</ci><ci id="S2.I1.i2.p1.1.m1.1.1.2.3.4.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2.3.4">𝑖</ci><ci id="S2.I1.i2.p1.1.m1.1.1.2.3.5.cmml" xref="S2.I1.i2.p1.1.m1.1.1.2.3.5">𝑡</ci></apply></apply><ci id="S2.I1.i2.p1.1.m1.1.1.3.cmml" xref="S2.I1.i2.p1.1.m1.1.1.3">𝒮</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i2.p1.1.m1.1c">s^{init}\in\mathcal{S}</annotation></semantics></math> is an initial world state.</p>
+</div>
+</li>
+<li id="S2.I1.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="S2.I1.i3.p1" class="ltx_para">
+<p id="S2.I1.i3.p1.2" class="ltx_p"><math id="S2.I1.i3.p1.1.m1.1" class="ltx_Math" alttext="\mathcal{S}^{G}\subset\mathcal{S}" display="inline"><semantics id="S2.I1.i3.p1.1.m1.1a"><mrow id="S2.I1.i3.p1.1.m1.1.1" xref="S2.I1.i3.p1.1.m1.1.1.cmml"><msup id="S2.I1.i3.p1.1.m1.1.1.2" xref="S2.I1.i3.p1.1.m1.1.1.2.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.I1.i3.p1.1.m1.1.1.2.2" xref="S2.I1.i3.p1.1.m1.1.1.2.2.cmml">𝒮</mi><mi id="S2.I1.i3.p1.1.m1.1.1.2.3" xref="S2.I1.i3.p1.1.m1.1.1.2.3.cmml">G</mi></msup><mo id="S2.I1.i3.p1.1.m1.1.1.1" xref="S2.I1.i3.p1.1.m1.1.1.1.cmml">⊂</mo><mi class="ltx_font_mathcaligraphic" id="S2.I1.i3.p1.1.m1.1.1.3" xref="S2.I1.i3.p1.1.m1.1.1.3.cmml">𝒮</mi></mrow><annotation-xml encoding="MathML-Content" id="S2.I1.i3.p1.1.m1.1b"><apply id="S2.I1.i3.p1.1.m1.1.1.cmml" xref="S2.I1.i3.p1.1.m1.1.1"><subset id="S2.I1.i3.p1.1.m1.1.1.1.cmml" xref="S2.I1.i3.p1.1.m1.1.1.1"></subset><apply id="S2.I1.i3.p1.1.m1.1.1.2.cmml" xref="S2.I1.i3.p1.1.m1.1.1.2"><csymbol cd="ambiguous" id="S2.I1.i3.p1.1.m1.1.1.2.1.cmml" xref="S2.I1.i3.p1.1.m1.1.1.2">superscript</csymbol><ci id="S2.I1.i3.p1.1.m1.1.1.2.2.cmml" xref="S2.I1.i3.p1.1.m1.1.1.2.2">𝒮</ci><ci id="S2.I1.i3.p1.1.m1.1.1.2.3.cmml" xref="S2.I1.i3.p1.1.m1.1.1.2.3">𝐺</ci></apply><ci id="S2.I1.i3.p1.1.m1.1.1.3.cmml" xref="S2.I1.i3.p1.1.m1.1.1.3">𝒮</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i3.p1.1.m1.1c">\mathcal{S}^{G}\subset\mathcal{S}</annotation></semantics></math> is a set of goal states. <math id="S2.I1.i3.p1.2.m2.1" class="ltx_Math" alttext="\mathcal{S}^{G}" display="inline"><semantics id="S2.I1.i3.p1.2.m2.1a"><msup id="S2.I1.i3.p1.2.m2.1.1" xref="S2.I1.i3.p1.2.m2.1.1.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.I1.i3.p1.2.m2.1.1.2" xref="S2.I1.i3.p1.2.m2.1.1.2.cmml">𝒮</mi><mi id="S2.I1.i3.p1.2.m2.1.1.3" xref="S2.I1.i3.p1.2.m2.1.1.3.cmml">G</mi></msup><annotation-xml encoding="MathML-Content" id="S2.I1.i3.p1.2.m2.1b"><apply id="S2.I1.i3.p1.2.m2.1.1.cmml" xref="S2.I1.i3.p1.2.m2.1.1"><csymbol cd="ambiguous" id="S2.I1.i3.p1.2.m2.1.1.1.cmml" xref="S2.I1.i3.p1.2.m2.1.1">superscript</csymbol><ci id="S2.I1.i3.p1.2.m2.1.1.2.cmml" xref="S2.I1.i3.p1.2.m2.1.1.2">𝒮</ci><ci id="S2.I1.i3.p1.2.m2.1.1.3.cmml" xref="S2.I1.i3.p1.2.m2.1.1.3">𝐺</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i3.p1.2.m2.1c">\mathcal{S}^{G}</annotation></semantics></math> are usually specified as a list of <em id="S2.I1.i3.p1.2.1" class="ltx_emph ltx_font_italic">goal conditions</em>, all of which must hold in a goal state.</p>
+</div>
+</li>
+<li id="S2.I1.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="S2.I1.i4.p1" class="ltx_para">
+<p id="S2.I1.i4.p1.1" class="ltx_p"><math id="S2.I1.i4.p1.1.m1.1" class="ltx_Math" alttext="\mathcal{A}" display="inline"><semantics id="S2.I1.i4.p1.1.m1.1a"><mi class="ltx_font_mathcaligraphic" id="S2.I1.i4.p1.1.m1.1.1" xref="S2.I1.i4.p1.1.m1.1.1.cmml">𝒜</mi><annotation-xml encoding="MathML-Content" id="S2.I1.i4.p1.1.m1.1b"><ci id="S2.I1.i4.p1.1.m1.1.1.cmml" xref="S2.I1.i4.p1.1.m1.1.1">𝒜</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i4.p1.1.m1.1c">\mathcal{A}</annotation></semantics></math> is a set of symbolic actions.</p>
+</div>
+</li>
+<li id="S2.I1.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="S2.I1.i5.p1" class="ltx_para">
+<p id="S2.I1.i5.p1.2" class="ltx_p"><math id="S2.I1.i5.p1.1.m1.1" class="ltx_Math" alttext="f" display="inline"><semantics id="S2.I1.i5.p1.1.m1.1a"><mi id="S2.I1.i5.p1.1.m1.1.1" xref="S2.I1.i5.p1.1.m1.1.1.cmml">f</mi><annotation-xml encoding="MathML-Content" id="S2.I1.i5.p1.1.m1.1b"><ci id="S2.I1.i5.p1.1.m1.1.1.cmml" xref="S2.I1.i5.p1.1.m1.1.1">𝑓</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i5.p1.1.m1.1c">f</annotation></semantics></math> is the underlying state transition function. <math id="S2.I1.i5.p1.2.m2.1" class="ltx_Math" alttext="f" display="inline"><semantics id="S2.I1.i5.p1.2.m2.1a"><mi id="S2.I1.i5.p1.2.m2.1.1" xref="S2.I1.i5.p1.2.m2.1.1.cmml">f</mi><annotation-xml encoding="MathML-Content" id="S2.I1.i5.p1.2.m2.1b"><ci id="S2.I1.i5.p1.2.m2.1.1.cmml" xref="S2.I1.i5.p1.2.m2.1.1">𝑓</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.I1.i5.p1.2.m2.1c">f</annotation></semantics></math> takes the current state and an action as input and outputs the corresponding next state.</p>
+</div>
+</li>
+</ul>
+<p id="S2.SS1.p1.10" class="ltx_p">A solution to a planning problem <math id="S2.SS1.p1.3.m1.1" class="ltx_Math" alttext="P" display="inline"><semantics id="S2.SS1.p1.3.m1.1a"><mi id="S2.SS1.p1.3.m1.1.1" xref="S2.SS1.p1.3.m1.1.1.cmml">P</mi><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.3.m1.1b"><ci id="S2.SS1.p1.3.m1.1.1.cmml" xref="S2.SS1.p1.3.m1.1.1">𝑃</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.3.m1.1c">P</annotation></semantics></math> is a symbolic plan <math id="S2.SS1.p1.4.m2.1" class="ltx_Math" alttext="\pi" display="inline"><semantics id="S2.SS1.p1.4.m2.1a"><mi id="S2.SS1.p1.4.m2.1.1" xref="S2.SS1.p1.4.m2.1.1.cmml">π</mi><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.4.m2.1b"><ci id="S2.SS1.p1.4.m2.1.1.cmml" xref="S2.SS1.p1.4.m2.1.1">𝜋</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.4.m2.1c">\pi</annotation></semantics></math> in the form of <math id="S2.SS1.p1.5.m3.4" class="ltx_Math" alttext="\langle a_{1},a_{2},\dots,a_{N}\rangle" display="inline"><semantics id="S2.SS1.p1.5.m3.4a"><mrow id="S2.SS1.p1.5.m3.4.4.3" xref="S2.SS1.p1.5.m3.4.4.4.cmml"><mo stretchy="false" id="S2.SS1.p1.5.m3.4.4.3.4" xref="S2.SS1.p1.5.m3.4.4.4.cmml">⟨</mo><msub id="S2.SS1.p1.5.m3.2.2.1.1" xref="S2.SS1.p1.5.m3.2.2.1.1.cmml"><mi id="S2.SS1.p1.5.m3.2.2.1.1.2" xref="S2.SS1.p1.5.m3.2.2.1.1.2.cmml">a</mi><mn id="S2.SS1.p1.5.m3.2.2.1.1.3" xref="S2.SS1.p1.5.m3.2.2.1.1.3.cmml">1</mn></msub><mo id="S2.SS1.p1.5.m3.4.4.3.5" xref="S2.SS1.p1.5.m3.4.4.4.cmml">,</mo><msub id="S2.SS1.p1.5.m3.3.3.2.2" xref="S2.SS1.p1.5.m3.3.3.2.2.cmml"><mi id="S2.SS1.p1.5.m3.3.3.2.2.2" xref="S2.SS1.p1.5.m3.3.3.2.2.2.cmml">a</mi><mn id="S2.SS1.p1.5.m3.3.3.2.2.3" xref="S2.SS1.p1.5.m3.3.3.2.2.3.cmml">2</mn></msub><mo id="S2.SS1.p1.5.m3.4.4.3.6" xref="S2.SS1.p1.5.m3.4.4.4.cmml">,</mo><mi mathvariant="normal" id="S2.SS1.p1.5.m3.1.1" xref="S2.SS1.p1.5.m3.1.1.cmml">…</mi><mo id="S2.SS1.p1.5.m3.4.4.3.7" xref="S2.SS1.p1.5.m3.4.4.4.cmml">,</mo><msub id="S2.SS1.p1.5.m3.4.4.3.3" xref="S2.SS1.p1.5.m3.4.4.3.3.cmml"><mi id="S2.SS1.p1.5.m3.4.4.3.3.2" xref="S2.SS1.p1.5.m3.4.4.3.3.2.cmml">a</mi><mi id="S2.SS1.p1.5.m3.4.4.3.3.3" xref="S2.SS1.p1.5.m3.4.4.3.3.3.cmml">N</mi></msub><mo stretchy="false" id="S2.SS1.p1.5.m3.4.4.3.8" xref="S2.SS1.p1.5.m3.4.4.4.cmml">⟩</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.5.m3.4b"><list id="S2.SS1.p1.5.m3.4.4.4.cmml" xref="S2.SS1.p1.5.m3.4.4.3"><apply id="S2.SS1.p1.5.m3.2.2.1.1.cmml" xref="S2.SS1.p1.5.m3.2.2.1.1"><csymbol cd="ambiguous" id="S2.SS1.p1.5.m3.2.2.1.1.1.cmml" xref="S2.SS1.p1.5.m3.2.2.1.1">subscript</csymbol><ci id="S2.SS1.p1.5.m3.2.2.1.1.2.cmml" xref="S2.SS1.p1.5.m3.2.2.1.1.2">𝑎</ci><cn type="integer" id="S2.SS1.p1.5.m3.2.2.1.1.3.cmml" xref="S2.SS1.p1.5.m3.2.2.1.1.3">1</cn></apply><apply id="S2.SS1.p1.5.m3.3.3.2.2.cmml" xref="S2.SS1.p1.5.m3.3.3.2.2"><csymbol cd="ambiguous" id="S2.SS1.p1.5.m3.3.3.2.2.1.cmml" xref="S2.SS1.p1.5.m3.3.3.2.2">subscript</csymbol><ci id="S2.SS1.p1.5.m3.3.3.2.2.2.cmml" xref="S2.SS1.p1.5.m3.3.3.2.2.2">𝑎</ci><cn type="integer" id="S2.SS1.p1.5.m3.3.3.2.2.3.cmml" xref="S2.SS1.p1.5.m3.3.3.2.2.3">2</cn></apply><ci id="S2.SS1.p1.5.m3.1.1.cmml" xref="S2.SS1.p1.5.m3.1.1">…</ci><apply id="S2.SS1.p1.5.m3.4.4.3.3.cmml" xref="S2.SS1.p1.5.m3.4.4.3.3"><csymbol cd="ambiguous" id="S2.SS1.p1.5.m3.4.4.3.3.1.cmml" xref="S2.SS1.p1.5.m3.4.4.3.3">subscript</csymbol><ci id="S2.SS1.p1.5.m3.4.4.3.3.2.cmml" xref="S2.SS1.p1.5.m3.4.4.3.3.2">𝑎</ci><ci id="S2.SS1.p1.5.m3.4.4.3.3.3.cmml" xref="S2.SS1.p1.5.m3.4.4.3.3.3">𝑁</ci></apply></list></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.5.m3.4c">\langle a_{1},a_{2},\dots,a_{N}\rangle</annotation></semantics></math>, such that the preconditions of <math id="S2.SS1.p1.6.m4.1" class="ltx_Math" alttext="a_{1}" display="inline"><semantics id="S2.SS1.p1.6.m4.1a"><msub id="S2.SS1.p1.6.m4.1.1" xref="S2.SS1.p1.6.m4.1.1.cmml"><mi id="S2.SS1.p1.6.m4.1.1.2" xref="S2.SS1.p1.6.m4.1.1.2.cmml">a</mi><mn id="S2.SS1.p1.6.m4.1.1.3" xref="S2.SS1.p1.6.m4.1.1.3.cmml">1</mn></msub><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.6.m4.1b"><apply id="S2.SS1.p1.6.m4.1.1.cmml" xref="S2.SS1.p1.6.m4.1.1"><csymbol cd="ambiguous" id="S2.SS1.p1.6.m4.1.1.1.cmml" xref="S2.SS1.p1.6.m4.1.1">subscript</csymbol><ci id="S2.SS1.p1.6.m4.1.1.2.cmml" xref="S2.SS1.p1.6.m4.1.1.2">𝑎</ci><cn type="integer" id="S2.SS1.p1.6.m4.1.1.3.cmml" xref="S2.SS1.p1.6.m4.1.1.3">1</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.6.m4.1c">a_{1}</annotation></semantics></math> hold in <math id="S2.SS1.p1.7.m5.1" class="ltx_Math" alttext="s^{init}" display="inline"><semantics id="S2.SS1.p1.7.m5.1a"><msup id="S2.SS1.p1.7.m5.1.1" xref="S2.SS1.p1.7.m5.1.1.cmml"><mi id="S2.SS1.p1.7.m5.1.1.2" xref="S2.SS1.p1.7.m5.1.1.2.cmml">s</mi><mrow id="S2.SS1.p1.7.m5.1.1.3" xref="S2.SS1.p1.7.m5.1.1.3.cmml"><mi id="S2.SS1.p1.7.m5.1.1.3.2" xref="S2.SS1.p1.7.m5.1.1.3.2.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS1.p1.7.m5.1.1.3.1" xref="S2.SS1.p1.7.m5.1.1.3.1.cmml">​</mo><mi id="S2.SS1.p1.7.m5.1.1.3.3" xref="S2.SS1.p1.7.m5.1.1.3.3.cmml">n</mi><mo lspace="0em" rspace="0em" id="S2.SS1.p1.7.m5.1.1.3.1a" xref="S2.SS1.p1.7.m5.1.1.3.1.cmml">​</mo><mi id="S2.SS1.p1.7.m5.1.1.3.4" xref="S2.SS1.p1.7.m5.1.1.3.4.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS1.p1.7.m5.1.1.3.1b" xref="S2.SS1.p1.7.m5.1.1.3.1.cmml">​</mo><mi id="S2.SS1.p1.7.m5.1.1.3.5" xref="S2.SS1.p1.7.m5.1.1.3.5.cmml">t</mi></mrow></msup><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.7.m5.1b"><apply id="S2.SS1.p1.7.m5.1.1.cmml" xref="S2.SS1.p1.7.m5.1.1"><csymbol cd="ambiguous" id="S2.SS1.p1.7.m5.1.1.1.cmml" xref="S2.SS1.p1.7.m5.1.1">superscript</csymbol><ci id="S2.SS1.p1.7.m5.1.1.2.cmml" xref="S2.SS1.p1.7.m5.1.1.2">𝑠</ci><apply id="S2.SS1.p1.7.m5.1.1.3.cmml" xref="S2.SS1.p1.7.m5.1.1.3"><times id="S2.SS1.p1.7.m5.1.1.3.1.cmml" xref="S2.SS1.p1.7.m5.1.1.3.1"></times><ci id="S2.SS1.p1.7.m5.1.1.3.2.cmml" xref="S2.SS1.p1.7.m5.1.1.3.2">𝑖</ci><ci id="S2.SS1.p1.7.m5.1.1.3.3.cmml" xref="S2.SS1.p1.7.m5.1.1.3.3">𝑛</ci><ci id="S2.SS1.p1.7.m5.1.1.3.4.cmml" xref="S2.SS1.p1.7.m5.1.1.3.4">𝑖</ci><ci id="S2.SS1.p1.7.m5.1.1.3.5.cmml" xref="S2.SS1.p1.7.m5.1.1.3.5">𝑡</ci></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.7.m5.1c">s^{init}</annotation></semantics></math>, the preconditions of <math id="S2.SS1.p1.8.m6.1" class="ltx_Math" alttext="a_{2}" display="inline"><semantics id="S2.SS1.p1.8.m6.1a"><msub id="S2.SS1.p1.8.m6.1.1" xref="S2.SS1.p1.8.m6.1.1.cmml"><mi id="S2.SS1.p1.8.m6.1.1.2" xref="S2.SS1.p1.8.m6.1.1.2.cmml">a</mi><mn id="S2.SS1.p1.8.m6.1.1.3" xref="S2.SS1.p1.8.m6.1.1.3.cmml">2</mn></msub><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.8.m6.1b"><apply id="S2.SS1.p1.8.m6.1.1.cmml" xref="S2.SS1.p1.8.m6.1.1"><csymbol cd="ambiguous" id="S2.SS1.p1.8.m6.1.1.1.cmml" xref="S2.SS1.p1.8.m6.1.1">subscript</csymbol><ci id="S2.SS1.p1.8.m6.1.1.2.cmml" xref="S2.SS1.p1.8.m6.1.1.2">𝑎</ci><cn type="integer" id="S2.SS1.p1.8.m6.1.1.3.cmml" xref="S2.SS1.p1.8.m6.1.1.3">2</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.8.m6.1c">a_{2}</annotation></semantics></math> hold in the state that results from applying <math id="S2.SS1.p1.9.m7.1" class="ltx_Math" alttext="a_{1}" display="inline"><semantics id="S2.SS1.p1.9.m7.1a"><msub id="S2.SS1.p1.9.m7.1.1" xref="S2.SS1.p1.9.m7.1.1.cmml"><mi id="S2.SS1.p1.9.m7.1.1.2" xref="S2.SS1.p1.9.m7.1.1.2.cmml">a</mi><mn id="S2.SS1.p1.9.m7.1.1.3" xref="S2.SS1.p1.9.m7.1.1.3.cmml">1</mn></msub><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.9.m7.1b"><apply id="S2.SS1.p1.9.m7.1.1.cmml" xref="S2.SS1.p1.9.m7.1.1"><csymbol cd="ambiguous" id="S2.SS1.p1.9.m7.1.1.1.cmml" xref="S2.SS1.p1.9.m7.1.1">subscript</csymbol><ci id="S2.SS1.p1.9.m7.1.1.2.cmml" xref="S2.SS1.p1.9.m7.1.1.2">𝑎</ci><cn type="integer" id="S2.SS1.p1.9.m7.1.1.3.cmml" xref="S2.SS1.p1.9.m7.1.1.3">1</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.9.m7.1c">a_{1}</annotation></semantics></math>, and so on, with the goal conditions all holding in the state that results after applying <math id="S2.SS1.p1.10.m8.1" class="ltx_Math" alttext="a_{N}" display="inline"><semantics id="S2.SS1.p1.10.m8.1a"><msub id="S2.SS1.p1.10.m8.1.1" xref="S2.SS1.p1.10.m8.1.1.cmml"><mi id="S2.SS1.p1.10.m8.1.1.2" xref="S2.SS1.p1.10.m8.1.1.2.cmml">a</mi><mi id="S2.SS1.p1.10.m8.1.1.3" xref="S2.SS1.p1.10.m8.1.1.3.cmml">N</mi></msub><annotation-xml encoding="MathML-Content" id="S2.SS1.p1.10.m8.1b"><apply id="S2.SS1.p1.10.m8.1.1.cmml" xref="S2.SS1.p1.10.m8.1.1"><csymbol cd="ambiguous" id="S2.SS1.p1.10.m8.1.1.1.cmml" xref="S2.SS1.p1.10.m8.1.1">subscript</csymbol><ci id="S2.SS1.p1.10.m8.1.1.2.cmml" xref="S2.SS1.p1.10.m8.1.1.2">𝑎</ci><ci id="S2.SS1.p1.10.m8.1.1.3.cmml" xref="S2.SS1.p1.10.m8.1.1.3">𝑁</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p1.10.m8.1c">a_{N}</annotation></semantics></math>.</p>
+</div>
+</section>
+<section id="S2.SS2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S2.SS2.5.1.1" class="ltx_text">II-B</span> </span><span id="S2.SS2.6.2" class="ltx_text ltx_font_italic">Planning Domain Definition Language (PDDL)</span>
+</h3>
+
+<div id="S2.SS2.p1" class="ltx_para">
+<p id="S2.SS2.p1.8" class="ltx_p">The planning domain definition language (PDDL) serves as a standardized encoding of classical planning problems <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib7" title="" class="ltx_ref">7</a>, <a href="#bib.bib8" title="" class="ltx_ref">8</a>]</cite>.
+The PDDL representation of a planning problem <math id="S2.SS2.p1.1.m1.1" class="ltx_Math" alttext="P" display="inline"><semantics id="S2.SS2.p1.1.m1.1a"><mi id="S2.SS2.p1.1.m1.1.1" xref="S2.SS2.p1.1.m1.1.1.cmml">P</mi><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.1.m1.1b"><ci id="S2.SS2.p1.1.m1.1.1.cmml" xref="S2.SS2.p1.1.m1.1.1">𝑃</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.1.m1.1c">P</annotation></semantics></math> is separated into two files: a domain file and a problem file. The domain PDDL file provides a lifted representation of the underlying rules of the world. It includes a set of predicates that define the state space <math id="S2.SS2.p1.2.m2.1" class="ltx_Math" alttext="\mathcal{S}" display="inline"><semantics id="S2.SS2.p1.2.m2.1a"><mi class="ltx_font_mathcaligraphic" id="S2.SS2.p1.2.m2.1.1" xref="S2.SS2.p1.2.m2.1.1.cmml">𝒮</mi><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.2.m2.1b"><ci id="S2.SS2.p1.2.m2.1.1.cmml" xref="S2.SS2.p1.2.m2.1.1">𝒮</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.2.m2.1c">\mathcal{S}</annotation></semantics></math> and the actions (i.e., <math id="S2.SS2.p1.3.m3.1" class="ltx_Math" alttext="\mathcal{A}" display="inline"><semantics id="S2.SS2.p1.3.m3.1a"><mi class="ltx_font_mathcaligraphic" id="S2.SS2.p1.3.m3.1.1" xref="S2.SS2.p1.3.m3.1.1.cmml">𝒜</mi><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.3.m3.1b"><ci id="S2.SS2.p1.3.m3.1.1.cmml" xref="S2.SS2.p1.3.m3.1.1">𝒜</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.3.m3.1c">\mathcal{A}</annotation></semantics></math>) with their preconditions and effects (i.e., the transition function <math id="S2.SS2.p1.4.m4.1" class="ltx_Math" alttext="f" display="inline"><semantics id="S2.SS2.p1.4.m4.1a"><mi id="S2.SS2.p1.4.m4.1.1" xref="S2.SS2.p1.4.m4.1.1.cmml">f</mi><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.4.m4.1b"><ci id="S2.SS2.p1.4.m4.1.1.cmml" xref="S2.SS2.p1.4.m4.1.1">𝑓</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.4.m4.1c">f</annotation></semantics></math>). The problem PDDL file provides a list of objects to ground the domain, the problem’s initial state <math id="S2.SS2.p1.5.m5.1" class="ltx_Math" alttext="s^{init}" display="inline"><semantics id="S2.SS2.p1.5.m5.1a"><msup id="S2.SS2.p1.5.m5.1.1" xref="S2.SS2.p1.5.m5.1.1.cmml"><mi id="S2.SS2.p1.5.m5.1.1.2" xref="S2.SS2.p1.5.m5.1.1.2.cmml">s</mi><mrow id="S2.SS2.p1.5.m5.1.1.3" xref="S2.SS2.p1.5.m5.1.1.3.cmml"><mi id="S2.SS2.p1.5.m5.1.1.3.2" xref="S2.SS2.p1.5.m5.1.1.3.2.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS2.p1.5.m5.1.1.3.1" xref="S2.SS2.p1.5.m5.1.1.3.1.cmml">​</mo><mi id="S2.SS2.p1.5.m5.1.1.3.3" xref="S2.SS2.p1.5.m5.1.1.3.3.cmml">n</mi><mo lspace="0em" rspace="0em" id="S2.SS2.p1.5.m5.1.1.3.1a" xref="S2.SS2.p1.5.m5.1.1.3.1.cmml">​</mo><mi id="S2.SS2.p1.5.m5.1.1.3.4" xref="S2.SS2.p1.5.m5.1.1.3.4.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS2.p1.5.m5.1.1.3.1b" xref="S2.SS2.p1.5.m5.1.1.3.1.cmml">​</mo><mi id="S2.SS2.p1.5.m5.1.1.3.5" xref="S2.SS2.p1.5.m5.1.1.3.5.cmml">t</mi></mrow></msup><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.5.m5.1b"><apply id="S2.SS2.p1.5.m5.1.1.cmml" xref="S2.SS2.p1.5.m5.1.1"><csymbol cd="ambiguous" id="S2.SS2.p1.5.m5.1.1.1.cmml" xref="S2.SS2.p1.5.m5.1.1">superscript</csymbol><ci id="S2.SS2.p1.5.m5.1.1.2.cmml" xref="S2.SS2.p1.5.m5.1.1.2">𝑠</ci><apply id="S2.SS2.p1.5.m5.1.1.3.cmml" xref="S2.SS2.p1.5.m5.1.1.3"><times id="S2.SS2.p1.5.m5.1.1.3.1.cmml" xref="S2.SS2.p1.5.m5.1.1.3.1"></times><ci id="S2.SS2.p1.5.m5.1.1.3.2.cmml" xref="S2.SS2.p1.5.m5.1.1.3.2">𝑖</ci><ci id="S2.SS2.p1.5.m5.1.1.3.3.cmml" xref="S2.SS2.p1.5.m5.1.1.3.3">𝑛</ci><ci id="S2.SS2.p1.5.m5.1.1.3.4.cmml" xref="S2.SS2.p1.5.m5.1.1.3.4">𝑖</ci><ci id="S2.SS2.p1.5.m5.1.1.3.5.cmml" xref="S2.SS2.p1.5.m5.1.1.3.5">𝑡</ci></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.5.m5.1c">s^{init}</annotation></semantics></math> and goal conditions <math id="S2.SS2.p1.6.m6.1" class="ltx_Math" alttext="\mathcal{S}^{G}" display="inline"><semantics id="S2.SS2.p1.6.m6.1a"><msup id="S2.SS2.p1.6.m6.1.1" xref="S2.SS2.p1.6.m6.1.1.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.SS2.p1.6.m6.1.1.2" xref="S2.SS2.p1.6.m6.1.1.2.cmml">𝒮</mi><mi id="S2.SS2.p1.6.m6.1.1.3" xref="S2.SS2.p1.6.m6.1.1.3.cmml">G</mi></msup><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.6.m6.1b"><apply id="S2.SS2.p1.6.m6.1.1.cmml" xref="S2.SS2.p1.6.m6.1.1"><csymbol cd="ambiguous" id="S2.SS2.p1.6.m6.1.1.1.cmml" xref="S2.SS2.p1.6.m6.1.1">superscript</csymbol><ci id="S2.SS2.p1.6.m6.1.1.2.cmml" xref="S2.SS2.p1.6.m6.1.1.2">𝒮</ci><ci id="S2.SS2.p1.6.m6.1.1.3.cmml" xref="S2.SS2.p1.6.m6.1.1.3">𝐺</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.6.m6.1c">\mathcal{S}^{G}</annotation></semantics></math>. There exists a rich set of symbolic planners that implement efficient search algorithms to solve planning problems formalized in PDDL.
+In this work, we aim to take a natural language prompt which describes the initial state <math id="S2.SS2.p1.7.m7.1" class="ltx_Math" alttext="s^{init}" display="inline"><semantics id="S2.SS2.p1.7.m7.1a"><msup id="S2.SS2.p1.7.m7.1.1" xref="S2.SS2.p1.7.m7.1.1.cmml"><mi id="S2.SS2.p1.7.m7.1.1.2" xref="S2.SS2.p1.7.m7.1.1.2.cmml">s</mi><mrow id="S2.SS2.p1.7.m7.1.1.3" xref="S2.SS2.p1.7.m7.1.1.3.cmml"><mi id="S2.SS2.p1.7.m7.1.1.3.2" xref="S2.SS2.p1.7.m7.1.1.3.2.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS2.p1.7.m7.1.1.3.1" xref="S2.SS2.p1.7.m7.1.1.3.1.cmml">​</mo><mi id="S2.SS2.p1.7.m7.1.1.3.3" xref="S2.SS2.p1.7.m7.1.1.3.3.cmml">n</mi><mo lspace="0em" rspace="0em" id="S2.SS2.p1.7.m7.1.1.3.1a" xref="S2.SS2.p1.7.m7.1.1.3.1.cmml">​</mo><mi id="S2.SS2.p1.7.m7.1.1.3.4" xref="S2.SS2.p1.7.m7.1.1.3.4.cmml">i</mi><mo lspace="0em" rspace="0em" id="S2.SS2.p1.7.m7.1.1.3.1b" xref="S2.SS2.p1.7.m7.1.1.3.1.cmml">​</mo><mi id="S2.SS2.p1.7.m7.1.1.3.5" xref="S2.SS2.p1.7.m7.1.1.3.5.cmml">t</mi></mrow></msup><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.7.m7.1b"><apply id="S2.SS2.p1.7.m7.1.1.cmml" xref="S2.SS2.p1.7.m7.1.1"><csymbol cd="ambiguous" id="S2.SS2.p1.7.m7.1.1.1.cmml" xref="S2.SS2.p1.7.m7.1.1">superscript</csymbol><ci id="S2.SS2.p1.7.m7.1.1.2.cmml" xref="S2.SS2.p1.7.m7.1.1.2">𝑠</ci><apply id="S2.SS2.p1.7.m7.1.1.3.cmml" xref="S2.SS2.p1.7.m7.1.1.3"><times id="S2.SS2.p1.7.m7.1.1.3.1.cmml" xref="S2.SS2.p1.7.m7.1.1.3.1"></times><ci id="S2.SS2.p1.7.m7.1.1.3.2.cmml" xref="S2.SS2.p1.7.m7.1.1.3.2">𝑖</ci><ci id="S2.SS2.p1.7.m7.1.1.3.3.cmml" xref="S2.SS2.p1.7.m7.1.1.3.3">𝑛</ci><ci id="S2.SS2.p1.7.m7.1.1.3.4.cmml" xref="S2.SS2.p1.7.m7.1.1.3.4">𝑖</ci><ci id="S2.SS2.p1.7.m7.1.1.3.5.cmml" xref="S2.SS2.p1.7.m7.1.1.3.5">𝑡</ci></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.7.m7.1c">s^{init}</annotation></semantics></math> and goal conditions <math id="S2.SS2.p1.8.m8.1" class="ltx_Math" alttext="\mathcal{S}^{G}" display="inline"><semantics id="S2.SS2.p1.8.m8.1a"><msup id="S2.SS2.p1.8.m8.1.1" xref="S2.SS2.p1.8.m8.1.1.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.SS2.p1.8.m8.1.1.2" xref="S2.SS2.p1.8.m8.1.1.2.cmml">𝒮</mi><mi id="S2.SS2.p1.8.m8.1.1.3" xref="S2.SS2.p1.8.m8.1.1.3.cmml">G</mi></msup><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.8.m8.1b"><apply id="S2.SS2.p1.8.m8.1.1.cmml" xref="S2.SS2.p1.8.m8.1.1"><csymbol cd="ambiguous" id="S2.SS2.p1.8.m8.1.1.1.cmml" xref="S2.SS2.p1.8.m8.1.1">superscript</csymbol><ci id="S2.SS2.p1.8.m8.1.1.2.cmml" xref="S2.SS2.p1.8.m8.1.1.2">𝒮</ci><ci id="S2.SS2.p1.8.m8.1.1.3.cmml" xref="S2.SS2.p1.8.m8.1.1.3">𝐺</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.8.m8.1c">\mathcal{S}^{G}</annotation></semantics></math>, formulate it in PDDL, and leverage symbolic planners to output correct plans. We assume the domain rules are available (See the assumptions in Section <a href="#S3" title="III Method ‣ LLM+P: Empowering Large Language Models with Optimal Planning Proficiency" class="ltx_ref"><span class="ltx_text ltx_ref_tag">III</span></a>).</p>
+</div>
+</section>
+</section>
+<section id="S3" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">III </span><span id="S3.1.1" class="ltx_text ltx_font_smallcaps">Method</span>
+</h2>
+
+<div id="S3.p1" class="ltx_para">
+<p id="S3.p1.1" class="ltx_p">This section first uses a running example to investigate ways for formulating planning prompts in PDDL and then introduces the <span id="S3.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> method.</p>
+</div>
+<section id="S3.SS1" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S3.SS1.5.1.1" class="ltx_text">III-A</span> </span><span id="S3.SS1.6.2" class="ltx_text ltx_font_italic">Large Language Model as a PDDL Writer</span>
+</h3>
+
+<div id="S3.SS1.p1" class="ltx_para">
+<p id="S3.SS1.p1.1" class="ltx_p">LLMs are bad at planning (or long-horizon reasoning) <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib9" title="" class="ltx_ref">9</a>]</cite> but they are good at describing and translating textual inputs, including re-writing planning prompts in the PDDL format.
+The intuition is that we can view PDDL as a different language than English, so re-writing planning prompts in PDDL is essentially a “machine translation” task that LLMs are known to excel at.
+Here we provide an example of a PDDL problem file written by GPT-4 without any prompt-engineering. As we see, the generated file appears to have the correct PDDL syntax but uses a made-up predicate (empty) and misses the initial condition that <span id="S3.SS1.p1.1.1" class="ltx_text ltx_font_typewriter">b1</span> is on the table.</p>
+</div>
+<div id="S3.SS1.p2" class="ltx_para ltx_noindent">
+<svg id="S3.SS1.p2.pic1" class="ltx_picture" height="146.56" overflow="visible" version="1.1" width="600"><g transform="translate(0,146.56) matrix(1 0 0 -1 0 0)" fill="#000000" stroke="#000000" stroke-width="0.4pt"><g fill-rule="evenodd" fill="#404040" fill-opacity="1.0"><path d="M 0 5.91 L 0 140.65 C 0 143.92 2.64 146.56 5.91 146.56 L 594.09 146.56 C 597.36 146.56 600 143.92 600 140.65 L 600 5.91 C 600 2.64 597.36 0 594.09 0 L 5.91 0 C 2.64 0 0 2.64 0 5.91 Z M 1.97 5.91 L 1.97 122.45 L 598.03 122.45 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill="#F2F2F2" fill-opacity="0"><path d="M 1.97 5.91 L 1.97 122.45 L 598.03 122.45 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 128.35)"><foreignObject width="556.69" height="12.3" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#FFFFFF">
+<span id="S3.SS1.p2.pic1.1.1.1.1.1" class="ltx_inline-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S3.SS1.p2.pic1.1.1.1.1.1.1" class="ltx_p">An Example PDDL Problem File Written by GPT-4</span>
+</span></foreignObject></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 13.78)"><foreignObject width="556.69" height="96.86" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#000000">
+<span id="S3.SS1.p2.pic1.2.2.2.1.1" class="ltx_inline-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S3.SS1.p2.pic1.2.2.2.1.1.1" class="ltx_p"><span id="S3.SS1.p2.pic1.2.2.2.1.1.1.1" class="ltx_text ltx_font_bold">Prompt:</span> Description of Problem (P1) +
+Provide me with the problem PDDL file that describes the planning problem directly without further explanations.</span>
+<span id="S3.SS1.p2.pic1.2.2.2.1.1.2" class="ltx_p"><span id="S3.SS1.p2.pic1.2.2.2.1.1.2.1" class="ltx_text ltx_font_bold">GPT-4 (the generated problem PDDL):</span></span>
+<span id="S3.SS1.p2.pic1.2.2.2.1.1.3" class="ltx_p"><span id="S3.SS1.p2.pic1.2.2.2.1.1.3.1" class="ltx_text ltx_font_typewriter">(:objects b1 b2 b3 b4 b5 - block) 
+<br class="ltx_break"> (:init (on b5 b3) (on b4 b2) (on b2 b1) (on b3 b4) (clear b5) (empty)) 
+<br class="ltx_break"> (:goal (and (on b1 b2) (on b3 b5) (on b4 b1)))</span></span>
+</span></foreignObject></g></g></svg>
+</div>
+</section>
+<section id="S3.SS2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S3.SS2.5.1.1" class="ltx_text">III-B</span> </span><span id="S3.SS2.6.2" class="ltx_text ltx_font_italic">In-Context Learning</span>
+</h3>
+
+<div id="S3.SS2.p1" class="ltx_para">
+<p id="S3.SS2.p1.1" class="ltx_p">LLMs are known to be capable of in-context learning without finetuning their parameters. By in-context learning, we mean LLMs’ ability to perform unseen downstream tasks by simply conditioning on a few input-label pairs (demonstrations) <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib10" title="" class="ltx_ref">10</a>]</cite>.
+Here is a pair of problem descriptions in natural language and in PDDL provided to GPT-4 as context. When the context is included with the prompt from the example above, the resulting PDDL problem file is directly solvable by the planner.</p>
+</div>
+<div id="S3.SS2.p2" class="ltx_para ltx_noindent">
+<svg id="S3.SS2.p2.pic1" class="ltx_picture" height="327.82" overflow="visible" version="1.1" width="600"><g transform="translate(0,327.82) matrix(1 0 0 -1 0 0)" fill="#000000" stroke="#000000" stroke-width="0.4pt"><g fill-rule="evenodd" fill="#404040" fill-opacity="1.0"><path d="M 0 5.91 L 0 321.92 C 0 325.18 2.64 327.82 5.91 327.82 L 594.09 327.82 C 597.36 327.82 600 325.18 600 321.92 L 600 5.91 C 600 2.64 597.36 0 594.09 0 L 5.91 0 C 2.64 0 0 2.64 0 5.91 Z M 1.97 5.91 L 1.97 303.71 L 598.03 303.71 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill="#F2F2F2" fill-opacity="0"><path d="M 1.97 5.91 L 1.97 303.71 L 598.03 303.71 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 309.62)"><foreignObject width="556.69" height="12.3" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#FFFFFF">
+<span id="S3.SS2.p2.pic1.1.1.1.1.1" class="ltx_inline-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S3.SS2.p2.pic1.1.1.1.1.1.1" class="ltx_p">An Example PDDL Problem File Written by GPT-4 with Context</span>
+</span></foreignObject></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 13.78)"><foreignObject width="556.69" height="278.12" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#000000">
+<span id="S3.SS2.p2.pic1.2.2.2.1.1" class="ltx_inline-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.1" class="ltx_p"><span id="S3.SS2.p2.pic1.2.2.2.1.1.1.1" class="ltx_text ltx_font_bold">Context (shaded):</span></span>
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.2" class="ltx_p">
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.2.1" class="ltx_inline-block ltx_parbox ltx_align_middle" style="width:433.6pt;background-color:#1FA0AB;">
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.2.1.1" class="ltx_p">An example planning problem is:
+You have 5 blocks.
+b2 is on top of b5.
+b5 is on top of b1.
+b1 is on top of b4.
+b3 is on top of b2.
+b4 is on the table.
+b3 is clear.
+Your arm is empty.
+Your goal is to move the blocks.
+b4 should be on top of b3. The problem PDDL is:</span>
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.2.1.2" class="ltx_p"><span id="S3.SS2.p2.pic1.2.2.2.1.1.2.1.2.1" class="ltx_text ltx_font_typewriter">(:objects b1 b2 b3 b4 b5)
+<br class="ltx_break"> (:init (arm-empty) (on b1 b4) (on b2 b5) (on b3 b2) 
+<br class="ltx_break">      (on-table b4) (on b5 b1) (clear b3)) 
+<br class="ltx_break"> (:goal (and (on b4 b3))))</span></span>
+</span></span>
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.3" class="ltx_p"><span id="S3.SS2.p2.pic1.2.2.2.1.1.3.1" class="ltx_text ltx_font_bold">Prompt:</span> Description of Problem (P1) + Context +
+Provide me with the problem PDDL file that describes the planning problem directly without further explanations.</span>
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.4" class="ltx_p"><span id="S3.SS2.p2.pic1.2.2.2.1.1.4.1" class="ltx_text ltx_font_bold">GPT-4 (the generated problem PDDL):</span></span>
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.5" class="ltx_p"><span id="S3.SS2.p2.pic1.2.2.2.1.1.5.1" class="ltx_text ltx_font_typewriter">(:objects b1 b2 b3 b4 b5 )
+<br class="ltx_break"> (:init (arm-empty) (on-table b1) (on b2 b1) (on b3 b4) 
+<br class="ltx_break">      (on b4 b2) (on b5 b3) (clear b5))) 
+<br class="ltx_break"> (:goal (and (on b1 b2) (on b3 b5) (on b4 b1)))
+<br class="ltx_break">
+<br class="ltx_break"></span>
+<span id="S3.SS2.p2.pic1.2.2.2.1.1.5.2" class="ltx_text ltx_font_bold">Planner:
+<br class="ltx_break"></span><span id="S3.SS2.p2.pic1.2.2.2.1.1.5.3" class="ltx_text ltx_font_typewriter"> (unstack b5 b3)
+(putdown b5)
+(unstack b3 b4)
+(stack b3 b5)
+
+<br class="ltx_break"> (unstack b4 b2) (putdown b4) (unstack b2 b1) (putdown b2)
+<br class="ltx_break"> (pickup b1) (stack b1 b2) (pickup b4) (stack b4 b1)</span></span>
+</span></foreignObject></g></g></svg>
+</div>
+</section>
+<section id="S3.SS3" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S3.SS3.5.1.1" class="ltx_text">III-C</span> </span><span id="S3.SS3.6.2" class="ltx_text ltx_font_italic">Large Language Model + Classical Planner (<span id="S3.SS3.6.2.1" class="ltx_text ltx_font_smallcaps">LLM+P</span>)</span>
+</h3>
+
+<div id="S3.SS3.p1" class="ltx_para">
+<p id="S3.SS3.p1.2" class="ltx_p">Having introduced the LLM’s ability to encode problems in PDDL and in-context learning, we are ready to introduce the proposed <span id="S3.SS3.p1.2.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> solution (the bottom of Fig. <a href="#S1.F1" title="Figure 1 ‣ I Introduction ‣ LLM+P: Empowering Large Language Models with Optimal Planning Proficiency" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>). In particular, we assume that for each problem domain, a human expert can provide a domain description (i.e. action preconditions and effects) that will be fixed for all problem instances that happen in that domain. While the problem of automatically generating the description is another valuable research question, in this proposed work, we assume that the description is available as a PDDL domain file.
+The <span id="S3.SS3.p1.2.2" class="ltx_text ltx_font_smallcaps">LLM+P</span> method is directly applicable as a natural language interface for giving tasks to robot systems. For instance, assume we want a robot to act as a bartender to make cocktails. It is reasonable to tell it what actions it can take, but leave itself to infer how to make new cocktails most efficiently given a set of ingredients to combine.
+Moreover, we assume the agent is provided with a <em id="S3.SS3.p1.2.3" class="ltx_emph ltx_font_italic">minimal</em> example that demonstrates what an example problem PDDL looks like for a simple problem inside that domain. Next, the agent is provided with a new (potentially quite complicated) problem (<math id="S3.SS3.p1.1.m1.1" class="ltx_Math" alttext="P" display="inline"><semantics id="S3.SS3.p1.1.m1.1a"><mi id="S3.SS3.p1.1.m1.1.1" xref="S3.SS3.p1.1.m1.1.1.cmml">P</mi><annotation-xml encoding="MathML-Content" id="S3.SS3.p1.1.m1.1b"><ci id="S3.SS3.p1.1.m1.1.1.cmml" xref="S3.SS3.p1.1.m1.1.1">𝑃</ci></annotation-xml><annotation encoding="application/x-tex" id="S3.SS3.p1.1.m1.1c">P</annotation></semantics></math>). The LLM then uses the in-context learning to infer the problem PDDL file corresponding to <math id="S3.SS3.p1.2.m2.1" class="ltx_Math" alttext="P" display="inline"><semantics id="S3.SS3.p1.2.m2.1a"><mi id="S3.SS3.p1.2.m2.1.1" xref="S3.SS3.p1.2.m2.1.1.cmml">P</mi><annotation-xml encoding="MathML-Content" id="S3.SS3.p1.2.m2.1b"><ci id="S3.SS3.p1.2.m2.1.1.cmml" xref="S3.SS3.p1.2.m2.1.1">𝑃</ci></annotation-xml><annotation encoding="application/x-tex" id="S3.SS3.p1.2.m2.1c">P</annotation></semantics></math>. Once the problem PDDL file is generated, we feed it into any classical planner, together with the provided domain PDDL file, to generate a PDDL plan <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib11" title="" class="ltx_ref">11</a>]</cite>.
+In the end, the LLM translates the PDDL plan back into the natural language to finish up the <span id="S3.SS3.p1.2.4" class="ltx_text ltx_font_smallcaps">LLM+P</span> pipeline. 
+<br class="ltx_break"><span id="S3.SS3.p1.2.5" class="ltx_text ltx_font_bold" style="color:#BF0040;">To summarize, the assumptions we need for <span id="S3.SS3.p1.2.5.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> are:</span></p>
+<ol id="S3.I1" class="ltx_enumerate">
+<li id="S3.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="S3.I1.i1.p1" class="ltx_para">
+<p id="S3.I1.i1.p1.1" class="ltx_p">A robot knows when to trigger <span id="S3.I1.i1.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> based on its conversation with a human user.</p>
+</div>
+</li>
+<li id="S3.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="S3.I1.i2.p1" class="ltx_para">
+<p id="S3.I1.i2.p1.1" class="ltx_p">A domain PDDL is provided to define the actions that the robot is capable of. This specification is task-agnostic — the entities relevant to the task are specified in the LLM-generated problem PDDL.</p>
+</div>
+</li>
+<li id="S3.I1.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">3.</span> 
+<div id="S3.I1.i3.p1" class="ltx_para">
+<p id="S3.I1.i3.p1.1" class="ltx_p">A simple problem description in natural language and its corresponding problem PDDL file are also provided.</p>
+</div>
+</li>
+</ol>
+</div>
+</section>
+</section>
+<section id="S4" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">IV </span><span id="S4.1.1" class="ltx_text ltx_font_smallcaps">Related Work</span>
+</h2>
+
+<div id="S4.p1" class="ltx_para">
+<p id="S4.p1.1" class="ltx_p">This section first provides a brief overview of classical planning algorithms. Then it summarizes recent advances in using large language models for planning tasks.
+It concludes with a discussion of recent research on augmenting LLMs with external modules.</p>
+</div>
+<section id="S4.SS1" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S4.SS1.5.1.1" class="ltx_text">IV-A</span> </span><span id="S4.SS1.6.2" class="ltx_text ltx_font_italic">Classical Planning</span>
+</h3>
+
+<div id="S4.SS1.p1" class="ltx_para">
+<p id="S4.SS1.p1.1" class="ltx_p">Automated planning (or classical planning) techniques can be used for computing a sequence of actions that achieves a given goal <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib12" title="" class="ltx_ref">12</a>, <a href="#bib.bib13" title="" class="ltx_ref">13</a>, <a href="#bib.bib14" title="" class="ltx_ref">14</a>]</cite>.
+Automated planning algorithms have been widely used in robot systems.
+Shakey is the first robot that was equipped with a planning component, which was constructed using STRIPS <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib15" title="" class="ltx_ref">15</a>]</cite>.
+Some previous general-purpose planning architectures were also demonstrated to be useful for robot planning, such as PRODIGY <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib16" title="" class="ltx_ref">16</a>]</cite> and HTN <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib17" title="" class="ltx_ref">17</a>]</cite>.
+Recent classical planning systems designed for robotics frequently use planning domain description language (PDDL) or answer set programming (ASP) as the underlying action language for the planners <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib18" title="" class="ltx_ref">18</a>, <a href="#bib.bib19" title="" class="ltx_ref">19</a>, <a href="#bib.bib20" title="" class="ltx_ref">20</a>, <a href="#bib.bib21" title="" class="ltx_ref">21</a>]</cite>.
+For example, researchers have used classical planning algorithms for sequencing actions for a mobile robot working on delivery tasks <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib22" title="" class="ltx_ref">22</a>]</cite>, reasoning about safe and efficient urban driving behaviors for autonomous vehicles <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib23" title="" class="ltx_ref">23</a>]</cite>, and planning actions for a team of mobile robots <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib24" title="" class="ltx_ref">24</a>]</cite>.
+Task and motion planning (TAMP) is a hierarchical planning framework that combines classical planning in discrete spaces and robot motion planning in continuous space <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib25" title="" class="ltx_ref">25</a>, <a href="#bib.bib26" title="" class="ltx_ref">26</a>]</cite>.</p>
+</div>
+<div id="S4.SS1.p2" class="ltx_para">
+<p id="S4.SS1.p2.1" class="ltx_p">Most of the above-mentioned planning methods require domain-specific programming languages as the underlying representation of the problems and their solutions.
+<span id="S4.SS1.p2.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span>, on the other hand, takes advantage of LLMs and serves as a natural language interface for robots to solve complex planning tasks.
+The main feature that motivates us to use such classical planning systems is that most of these planners are sound and complete, meaning that they are guaranteed to be logically correct and will output a plan if one exists. Many are also able to find optimal (shortest) plans, at least if given sufficient time.</p>
+</div>
+</section>
+<section id="S4.SS2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S4.SS2.5.1.1" class="ltx_text">IV-B</span> </span><span id="S4.SS2.6.2" class="ltx_text ltx_font_italic">Planning with Large Language Models</span>
+</h3>
+
+<div id="S4.SS2.p1" class="ltx_para">
+<p id="S4.SS2.p1.1" class="ltx_p">Various large language models (LLMs) have been developed in recent years, such as Bert <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib27" title="" class="ltx_ref">27</a>]</cite>, CodeX <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib28" title="" class="ltx_ref">28</a>]</cite>, Opt <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib29" title="" class="ltx_ref">29</a>]</cite>, GPT-3 <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib10" title="" class="ltx_ref">10</a>]</cite>, ChatGPT <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib30" title="" class="ltx_ref">30</a>]</cite>, GPT-4 <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib2" title="" class="ltx_ref">2</a>]</cite>, Llama <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib31" title="" class="ltx_ref">31</a>]</cite>, Llama2 <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib32" title="" class="ltx_ref">32</a>]</cite>, and PaLM <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib33" title="" class="ltx_ref">33</a>]</cite>.
+As LLMs are pretrained with a tremendous amount of offline text data, they can emerge with surprising zero-shot generalization ability, which can be leveraged for robot planning tasks <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib34" title="" class="ltx_ref">34</a>, <a href="#bib.bib35" title="" class="ltx_ref">35</a>, <a href="#bib.bib36" title="" class="ltx_ref">36</a>, <a href="#bib.bib37" title="" class="ltx_ref">37</a>, <a href="#bib.bib38" title="" class="ltx_ref">38</a>, <a href="#bib.bib39" title="" class="ltx_ref">39</a>, <a href="#bib.bib40" title="" class="ltx_ref">40</a>, <a href="#bib.bib41" title="" class="ltx_ref">41</a>, <a href="#bib.bib42" title="" class="ltx_ref">42</a>, <a href="#bib.bib43" title="" class="ltx_ref">43</a>, <a href="#bib.bib44" title="" class="ltx_ref">44</a>, <a href="#bib.bib45" title="" class="ltx_ref">45</a>]</cite>. Several recent methods had successes in extracting task knowledge from LLMs to decompose commands or instructions for robots in natural language.
+For instance, the work of Huang et al. showed that LLMs can be used for task planning in household domains by iteratively augmenting prompts <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib38" title="" class="ltx_ref">38</a>]</cite>.
+SayCan is another approach that enabled robot planning with affordance functions to account for action feasibility, where the service requests are specified in natural language <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib34" title="" class="ltx_ref">34</a>]</cite>.
+Vemprala et al. recently studied how ChatGPT can be applied to generalized robotics domains <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib3" title="" class="ltx_ref">3</a>]</cite>.</p>
+</div>
+<div id="S4.SS2.p2" class="ltx_para">
+<p id="S4.SS2.p2.1" class="ltx_p">However, a major drawback of existing LLMs is their lack of long-horizon reasoning ability for complex tasks (See <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib9" title="" class="ltx_ref">9</a>, <a href="#bib.bib46" title="" class="ltx_ref">46</a>]</cite> and Section 8.2 from <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib2" title="" class="ltx_ref">2</a>]</cite>).
+Specifically, the output they produce when presented with such a task is often incorrect in the sense that following the output plan will not actually solve the task.
+Therefore, in this work, we focus on resolving this issue by leveraging the properties of classical planners.
+Similarly, some recent work also investigates approaches for combining classical planning with LLMs <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib47" title="" class="ltx_ref">47</a>, <a href="#bib.bib48" title="" class="ltx_ref">48</a>, <a href="#bib.bib49" title="" class="ltx_ref">49</a>, <a href="#bib.bib50" title="" class="ltx_ref">50</a>, <a href="#bib.bib51" title="" class="ltx_ref">51</a>, <a href="#bib.bib52" title="" class="ltx_ref">52</a>, <a href="#bib.bib53" title="" class="ltx_ref">53</a>, <a href="#bib.bib54" title="" class="ltx_ref">54</a>, <a href="#bib.bib55" title="" class="ltx_ref">55</a>, <a href="#bib.bib56" title="" class="ltx_ref">56</a>, <a href="#bib.bib57" title="" class="ltx_ref">57</a>]</cite>.
+They either use prompting or fine-tuning to make LLMs capable of solving PDDL planning problems. Improvements to long-horizon planning capabilities have also been made by iteratively querying LLMs, as demonstrated in Minecraft <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib58" title="" class="ltx_ref">58</a>]</cite>.
+In contrast, we do not solely rely on LLM as the problem solver, but are more into taking the advantage of both the planner (i.e., generating accurate and optimal plans) and the LLM itself (i.e., 1-shot generalization for translating natural-language problem descriptions into PDDL).</p>
+</div>
+</section>
+<section id="S4.SS3" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S4.SS3.5.1.1" class="ltx_text">IV-C</span> </span><span id="S4.SS3.6.2" class="ltx_text ltx_font_italic">Augmenting LLMs with External Modules</span>
+</h3>
+
+<div id="S4.SS3.p1" class="ltx_para">
+<p id="S4.SS3.p1.1" class="ltx_p">Recently developed methods have shown that the performance of downstream tasks of LLMs can be improved by combining them with external modules.
+For instance, WebGPT <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib59" title="" class="ltx_ref">59</a>]</cite> is a fine-tuned version of GPT-3 by combining web knowledge to answer open-ended questions.
+Lazaridou et al. studied how search engines like Google can be utilized as external tools for LLMs <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib60" title="" class="ltx_ref">60</a>]</cite>.
+MemPrompt <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib61" title="" class="ltx_ref">61</a>]</cite> presented a human-in-the-loop system where a growing memory of errors and user feedback is served as past experience adding to the prompts for more accurately answering new questions.
+REPLUG <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib62" title="" class="ltx_ref">62</a>]</cite> is another retrieval-augmented language modeling paradigm that treats the language model as a black box and augments it with a tuneable retrieval model. Specifically, people have investigated using calculators for computation <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib63" title="" class="ltx_ref">63</a>, <a href="#bib.bib64" title="" class="ltx_ref">64</a>]</cite>.
+In very recent work related to ours, Schick et al. trained a model called ToolFormer that can decide when and how to call certain tool APIs by in-line augmentation on prompts for LLMs <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib65" title="" class="ltx_ref">65</a>]</cite>.
+In this work, we propose that classical planners can be another particularly useful external module.
+In comparison, <span id="S4.SS3.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span>, does not rely on any fine-tuning or re-training of LLMs. By simply incorporating knowledge from classical planners, <span id="S4.SS3.p1.1.2" class="ltx_text ltx_font_smallcaps">LLM+P</span> incorporates long-horizon reasoning and planning capabilities into existing LLMs.</p>
+</div>
+<div id="S4.SS3.p2" class="ltx_para">
+<p id="S4.SS3.p2.1" class="ltx_p">The authors are informed that a concurrent work <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib66" title="" class="ltx_ref">66</a>]</cite> presents preliminary results of integrating LLMs with PDDL using the SayCan dataset <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib34" title="" class="ltx_ref">34</a>]</cite>. However, the SayCan dataset has a limited scope, as it contains only three predefined actions. Consequently, all model variants evaluated in the original paper achieved a success rate of approximately 90%. Due to the homogeneity of the SayCan dataset, Lyu et al. did not necessitate a rigorous definition of the domain PDDL, which can lead to infeasible plans. As a result, we consider our <span id="S4.SS3.p2.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> method as a more comprehensive investigation into enhancing LLMs with optimal planning proficiency.</p>
+</div>
+</section>
+</section>
+<section id="S5" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">V </span><span id="S5.1.1" class="ltx_text ltx_font_smallcaps">Experiments</span>
+</h2>
+
+<div id="S5.p1" class="ltx_para">
+<p id="S5.p1.1" class="ltx_p">We conduct experiments to answer these questions:</p>
+<ol id="S5.I1" class="ltx_enumerate">
+<li id="S5.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="S5.I1.i1.p1" class="ltx_para">
+<p id="S5.I1.i1.p1.1" class="ltx_p">How well does <span id="S5.I1.i1.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> work? To what extent can state-of-the-art LLMs and LLM-based reasoning methods be directly used for planning? <span id="S5.I1.i1.p1.1.2" class="ltx_text ltx_font_bold" style="color:#BF0040;">(Not at all)</span></p>
+</div>
+</li>
+<li id="S5.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="S5.I1.i2.p1" class="ltx_para">
+<p id="S5.I1.i2.p1.1" class="ltx_p">How well does <span id="S5.I1.i2.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> work compare to <span id="S5.I1.i2.p1.1.2" class="ltx_text ltx_font_smallcaps">LLM-as-P</span>? <span id="S5.I1.i2.p1.1.3" class="ltx_text ltx_font_bold" style="color:#BF0040;">(Much better)</span></p>
+</div>
+</li>
+<li id="S5.I1.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">3.</span> 
+<div id="S5.I1.i3.p1" class="ltx_para">
+<p id="S5.I1.i3.p1.1" class="ltx_p">What role does the context play in the success of <span id="S5.I1.i3.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span>? <span id="S5.I1.i3.p1.1.2" class="ltx_text ltx_font_bold" style="color:#BF0040;">(It’s crucial)</span></p>
+</div>
+</li>
+<li id="S5.I1.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">4.</span> 
+<div id="S5.I1.i4.p1" class="ltx_para">
+<p id="S5.I1.i4.p1.1" class="ltx_p">Can <span id="S5.I1.i4.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> help make service robots more efficient on realistic tasks? <span id="S5.I1.i4.p1.1.2" class="ltx_text ltx_font_bold" style="color:#BF0040;">(Yes)</span></p>
+</div>
+</li>
+</ol>
+</div>
+<section id="S5.SS1" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S5.SS1.5.1.1" class="ltx_text">V-A</span> </span><span id="S5.SS1.6.2" class="ltx_text ltx_font_italic">Benchmark Problems</span>
+</h3>
+
+<div id="S5.SS1.p1" class="ltx_para">
+<p id="S5.SS1.p1.3" class="ltx_p">We present seven robot planning domains borrowed from past International Planning Competitions and 20 automatically generated tasks for each domain <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib67" title="" class="ltx_ref">67</a>]</cite>. Below is a list of the planning domains, along with a brief summary of each.</p>
+<ol id="S5.I2" class="ltx_enumerate">
+<li id="S5.I2.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="S5.I2.i1.p1" class="ltx_para">
+<p id="S5.I2.i1.p1.1" class="ltx_p"><span id="S5.I2.i1.p1.1.1" class="ltx_text ltx_font_smallcaps">Blocksworld</span>: Given a set of piles of blocks on a table, a robot is tasked with rearranging them into a specified target configuration.</p>
+</div>
+</li>
+<li id="S5.I2.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="S5.I2.i2.p1" class="ltx_para">
+<p id="S5.I2.i2.p1.1" class="ltx_p"><span id="S5.I2.i2.p1.1.1" class="ltx_text ltx_font_smallcaps">Barman</span>: A robot bartender is tasked with creating cocktails for a customer’s order, utilizing the available ingredients and containers.</p>
+</div>
+</li>
+<li id="S5.I2.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">3.</span> 
+<div id="S5.I2.i3.p1" class="ltx_para">
+<p id="S5.I2.i3.p1.1" class="ltx_p"><span id="S5.I2.i3.p1.1.1" class="ltx_text ltx_font_smallcaps">Floortile</span>:
+A set of robots are tasked to use paint color patterns on floor tiles. Robots can move around and change colors but cannot step on painted tiles.</p>
+</div>
+</li>
+<li id="S5.I2.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">4.</span> 
+<div id="S5.I2.i4.p1" class="ltx_para">
+<p id="S5.I2.i4.p1.1" class="ltx_p"><span id="S5.I2.i4.p1.1.1" class="ltx_text ltx_font_smallcaps">Grippers</span>: A set of robots with two grippers is given a task to move objects among different rooms.</p>
+</div>
+</li>
+<li id="S5.I2.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">5.</span> 
+<div id="S5.I2.i5.p1" class="ltx_para">
+<p id="S5.I2.i5.p1.1" class="ltx_p"><span id="S5.I2.i5.p1.1.1" class="ltx_text ltx_font_smallcaps">Storage</span>: Given a set of hoists, the goal is to lift and drop crates using the hoists into a depot. Crates are initially stored in different areas and hoists can be moved among storage areas.</p>
+</div>
+</li>
+<li id="S5.I2.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">6.</span> 
+<div id="S5.I2.i6.p1" class="ltx_para">
+<p id="S5.I2.i6.p1.1" class="ltx_p"><span id="S5.I2.i6.p1.1.1" class="ltx_text ltx_font_smallcaps">Termes</span>: A robot is tasked to build complex structures by carrying and placing blocks, and also climbing on them so that it can build towers.</p>
+</div>
+</li>
+<li id="S5.I2.i7" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">7.</span> 
+<div id="S5.I2.i7.p1" class="ltx_para">
+<p id="S5.I2.i7.p1.1" class="ltx_p"><span id="S5.I2.i7.p1.1.1" class="ltx_text ltx_font_smallcaps">Tyreworld</span>: The robot is given a task to replace flat tires by, for example, inflating tires, tightening nuts, and moving tools back to the boot when done, all in the proper order.</p>
+</div>
+</li>
+</ol>
+<p id="S5.SS1.p1.2" class="ltx_p">For each problem <math id="S5.SS1.p1.1.m1.1" class="ltx_Math" alttext="P" display="inline"><semantics id="S5.SS1.p1.1.m1.1a"><mi id="S5.SS1.p1.1.m1.1.1" xref="S5.SS1.p1.1.m1.1.1.cmml">P</mi><annotation-xml encoding="MathML-Content" id="S5.SS1.p1.1.m1.1b"><ci id="S5.SS1.p1.1.m1.1.1.cmml" xref="S5.SS1.p1.1.m1.1.1">𝑃</ci></annotation-xml><annotation encoding="application/x-tex" id="S5.SS1.p1.1.m1.1c">P</annotation></semantics></math>, <math id="S5.SS1.p1.2.m2.1" class="ltx_Math" alttext="P" display="inline"><semantics id="S5.SS1.p1.2.m2.1a"><mi id="S5.SS1.p1.2.m2.1.1" xref="S5.SS1.p1.2.m2.1.1.cmml">P</mi><annotation-xml encoding="MathML-Content" id="S5.SS1.p1.2.m2.1b"><ci id="S5.SS1.p1.2.m2.1.1.cmml" xref="S5.SS1.p1.2.m2.1.1">𝑃</ci></annotation-xml><annotation encoding="application/x-tex" id="S5.SS1.p1.2.m2.1c">P</annotation></semantics></math> comes with a natural language description and a ground-truth problem PDDL file. Each domain also includes an example problem description, a corresponding PDDL file, and a plan description, used as context in various approaches. We assume each problem domain has its own domain PDDL file given by the user or a domain expert prior to addressing any planning problems in that domain. This dataset is made publicly available in our codebase for reproducibility.</p>
+</div>
+</section>
+<section id="S5.SS2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S5.SS2.5.1.1" class="ltx_text">V-B</span> </span><span id="S5.SS2.6.2" class="ltx_text ltx_font_italic">Experiment Setup</span>
+</h3>
+
+<div id="S5.SS2.p1" class="ltx_para">
+<p id="S5.SS2.p1.2" class="ltx_p">We leverage the <span id="S5.SS2.p1.2.1" class="ltx_text ltx_font_smallcaps">gpt-4</span> model provided by OpenAI<span id="footnote2" class="ltx_note ltx_role_footnote"><sup class="ltx_note_mark">2</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">2</sup><span class="ltx_tag ltx_tag_note">2</span>We use the most recent model as of September 2023. <a target="_blank" href="https://platform.openai.com/docs/models/gpt-4" title="" class="ltx_ref ltx_url ltx_font_typewriter">https://platform.openai.com/docs/models/gpt-4</a></span></span></span>
+for all experiments. We set the temperature to <math id="S5.SS2.p1.1.m1.1" class="ltx_Math" alttext="0" display="inline"><semantics id="S5.SS2.p1.1.m1.1a"><mn id="S5.SS2.p1.1.m1.1.1" xref="S5.SS2.p1.1.m1.1.1.cmml">0</mn><annotation-xml encoding="MathML-Content" id="S5.SS2.p1.1.m1.1b"><cn type="integer" id="S5.SS2.p1.1.m1.1.1.cmml" xref="S5.SS2.p1.1.m1.1.1">0</cn></annotation-xml></semantics></math>, and use the top probability response. As a result, the response returned from the LLM is deterministic. Once a text PDDL response is generated, we feed it into the <span id="S5.SS2.p1.2.2" class="ltx_text ltx_font_smallcaps">fast-downward</span> planner<span id="footnote3" class="ltx_note ltx_role_footnote"><sup class="ltx_note_mark">3</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">3</sup><span class="ltx_tag ltx_tag_note">3</span><a target="_blank" href="https://github.com/aibasel/downward/tree/release-22.12.0" title="" class="ltx_ref ltx_url ltx_font_typewriter">https://github.com/aibasel/downward/tree/release-22.12.0</a></span></span></span> and try both aliases <span id="S5.SS2.p1.2.3" class="ltx_text ltx_font_smallcaps">seq-opt-fdss-1</span> (guaranteed optimal) and <span id="S5.SS2.p1.2.4" class="ltx_text ltx_font_smallcaps">lama</span> (not guaranteed optimal) with a maximum search time of <math id="S5.SS2.p1.2.m2.1" class="ltx_Math" alttext="200" display="inline"><semantics id="S5.SS2.p1.2.m2.1a"><mn id="S5.SS2.p1.2.m2.1.1" xref="S5.SS2.p1.2.m2.1.1.cmml">200</mn><annotation-xml encoding="MathML-Content" id="S5.SS2.p1.2.m2.1b"><cn type="integer" id="S5.SS2.p1.2.m2.1.1.cmml" xref="S5.SS2.p1.2.m2.1.1">200</cn></annotation-xml><annotation encoding="application/x-tex" id="S5.SS2.p1.2.m2.1c">200</annotation></semantics></math> seconds. We report the success rate of the optimal alias, and for the domains that time out, we show the success rate of the sub-optimal alias in parentheses. For the baseline methods, we manually count the number of optimal plans, and report the number of correct plans in parentheses (if there are any sub-optimal plans).</p>
+</div>
+<div id="S5.SS2.p2" class="ltx_para">
+<p id="S5.SS2.p2.1" class="ltx_p">We also evaluate a recent LLM-based approach for deliberate reasoning called Tree of Thoughts <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib68" title="" class="ltx_ref">68</a>]</cite>, referred to as <span id="S5.SS2.p2.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P (ToT)</span>. We adapt the breadth-first-search algorithm from the original ToT implementation<span id="footnote4" class="ltx_note ltx_role_footnote"><sup class="ltx_note_mark">4</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">4</sup><span class="ltx_tag ltx_tag_note">4</span><a target="_blank" href="https://github.com/princeton-nlp/tree-of-thought-llm/" title="" class="ltx_ref ltx_url ltx_font_typewriter">https://github.com/princeton-nlp/tree-of-thought-llm/</a></span></span></span> for planning. The LLM is prompted to expand the search tree from allowed actions and evaluate the paths on their likelihood of reaching the goal. The same time limit of <math id="S5.SS2.p2.1.m1.1" class="ltx_Math" alttext="200" display="inline"><semantics id="S5.SS2.p2.1.m1.1a"><mn id="S5.SS2.p2.1.m1.1.1" xref="S5.SS2.p2.1.m1.1.1.cmml">200</mn><annotation-xml encoding="MathML-Content" id="S5.SS2.p2.1.m1.1b"><cn type="integer" id="S5.SS2.p2.1.m1.1.1.cmml" xref="S5.SS2.p2.1.m1.1.1">200</cn></annotation-xml><annotation encoding="application/x-tex" id="S5.SS2.p2.1.m1.1c">200</annotation></semantics></math> seconds is applied.</p>
+</div>
+</section>
+<section id="S5.SS3" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S5.SS3.5.1.1" class="ltx_text">V-C</span> </span><span id="S5.SS3.6.2" class="ltx_text ltx_font_italic">Results and Analysis</span>
+</h3>
+
+<div id="S5.SS3.p1" class="ltx_para">
+<p id="S5.SS3.p1.1" class="ltx_p">The results of applying <span id="S5.SS3.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> and <span id="S5.SS3.p1.1.2" class="ltx_text ltx_font_smallcaps">LLM+P</span> across 7 domains are provided in Table <a href="#S5.T1" title="TABLE I ‣ V-C Results and Analysis ‣ V Experiments ‣ LLM+P: Empowering Large Language Models with Optimal Planning Proficiency" class="ltx_ref"><span class="ltx_text ltx_ref_tag">I</span></a>.</p>
+</div>
+<figure id="S5.T1" class="ltx_table">
+<table id="S5.T1.3" class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr id="S5.T1.3.4.1" class="ltx_tr">
+<th id="S5.T1.3.4.1.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_tt" rowspan="2"><span id="S5.T1.3.4.1.1.1" class="ltx_text" style="font-size:70%;">Domain</span></th>
+<td id="S5.T1.3.4.1.2" class="ltx_td ltx_align_center ltx_border_tt" colspan="5"><span id="S5.T1.3.4.1.2.1" class="ltx_text" style="font-size:70%;">Success Rate %</span></td>
+</tr>
+<tr id="S5.T1.3.3" class="ltx_tr">
+<td id="S5.T1.1.1.1" class="ltx_td ltx_align_right ltx_border_t">
+<span id="S5.T1.1.1.1.1" class="ltx_text" style="font-size:70%;">LLM</span><sup id="S5.T1.1.1.1.2" class="ltx_sup"><span id="S5.T1.1.1.1.2.1" class="ltx_text" style="font-size:70%;">-</span></sup>
+</td>
+<td id="S5.T1.3.3.4" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.3.4.1" class="ltx_text" style="font-size:70%;">LLM</span></td>
+<td id="S5.T1.2.2.2" class="ltx_td ltx_align_right ltx_border_t">
+<span id="S5.T1.2.2.2.1" class="ltx_text" style="font-size:70%;">LLM</span><sup id="S5.T1.2.2.2.2" class="ltx_sup"><span id="S5.T1.2.2.2.2.1" class="ltx_text ltx_font_italic" style="font-size:70%;">ToT</span></sup>
+</td>
+<td id="S5.T1.3.3.3" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.3.3.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">LLM+P<sup id="S5.T1.3.3.3.1.1" class="ltx_sup"><span id="S5.T1.3.3.3.1.1.1" class="ltx_text ltx_font_upright">-</span></sup></span></td>
+<td id="S5.T1.3.3.5" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.3.5.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">LLM+P</span></td>
+</tr>
+<tr id="S5.T1.3.5.2" class="ltx_tr">
+<th id="S5.T1.3.5.2.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t"><span id="S5.T1.3.5.2.1.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">Barman</span></th>
+<td id="S5.T1.3.5.2.2" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.5.2.2.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.5.2.3" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.5.2.3.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.5.2.4" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.5.2.4.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.5.2.5" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.5.2.5.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.5.2.6" class="ltx_td ltx_align_right ltx_border_t"><span id="S5.T1.3.5.2.6.1" class="ltx_text ltx_font_bold" style="font-size:70%;">20 (100)</span></td>
+</tr>
+<tr id="S5.T1.3.6.3" class="ltx_tr">
+<th id="S5.T1.3.6.3.1" class="ltx_td ltx_align_left ltx_th ltx_th_row"><span id="S5.T1.3.6.3.1.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">Blocksworld</span></th>
+<td id="S5.T1.3.6.3.2" class="ltx_td ltx_align_right"><span id="S5.T1.3.6.3.2.1" class="ltx_text" style="font-size:70%;">20</span></td>
+<td id="S5.T1.3.6.3.3" class="ltx_td ltx_align_right"><span id="S5.T1.3.6.3.3.1" class="ltx_text" style="font-size:70%;">15 (30)</span></td>
+<td id="S5.T1.3.6.3.4" class="ltx_td ltx_align_right"><span id="S5.T1.3.6.3.4.1" class="ltx_text" style="font-size:70%;">0 (5)</span></td>
+<td id="S5.T1.3.6.3.5" class="ltx_td ltx_align_right"><span id="S5.T1.3.6.3.5.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.6.3.6" class="ltx_td ltx_align_right"><span id="S5.T1.3.6.3.6.1" class="ltx_text ltx_font_bold" style="font-size:70%;">90</span></td>
+</tr>
+<tr id="S5.T1.3.7.4" class="ltx_tr">
+<th id="S5.T1.3.7.4.1" class="ltx_td ltx_align_left ltx_th ltx_th_row"><span id="S5.T1.3.7.4.1.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">Floortile</span></th>
+<td id="S5.T1.3.7.4.2" class="ltx_td ltx_align_right"><span id="S5.T1.3.7.4.2.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.7.4.3" class="ltx_td ltx_align_right"><span id="S5.T1.3.7.4.3.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.7.4.4" class="ltx_td ltx_align_right"><span id="S5.T1.3.7.4.4.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.7.4.5" class="ltx_td ltx_align_right"><span id="S5.T1.3.7.4.5.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.7.4.6" class="ltx_td ltx_align_right"><span id="S5.T1.3.7.4.6.1" class="ltx_text ltx_font_bold" style="font-size:70%;">0</span></td>
+</tr>
+<tr id="S5.T1.3.8.5" class="ltx_tr">
+<th id="S5.T1.3.8.5.1" class="ltx_td ltx_align_left ltx_th ltx_th_row"><span id="S5.T1.3.8.5.1.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">Grippers</span></th>
+<td id="S5.T1.3.8.5.2" class="ltx_td ltx_align_right"><span id="S5.T1.3.8.5.2.1" class="ltx_text" style="font-size:70%;">25 (60)</span></td>
+<td id="S5.T1.3.8.5.3" class="ltx_td ltx_align_right"><span id="S5.T1.3.8.5.3.1" class="ltx_text" style="font-size:70%;">35 (50)</span></td>
+<td id="S5.T1.3.8.5.4" class="ltx_td ltx_align_right"><span id="S5.T1.3.8.5.4.1" class="ltx_text" style="font-size:70%;">10 (20)</span></td>
+<td id="S5.T1.3.8.5.5" class="ltx_td ltx_align_right"><span id="S5.T1.3.8.5.5.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.8.5.6" class="ltx_td ltx_align_right"><span id="S5.T1.3.8.5.6.1" class="ltx_text ltx_font_bold" style="font-size:70%;">95 (100)</span></td>
+</tr>
+<tr id="S5.T1.3.9.6" class="ltx_tr">
+<th id="S5.T1.3.9.6.1" class="ltx_td ltx_align_left ltx_th ltx_th_row"><span id="S5.T1.3.9.6.1.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">Storage</span></th>
+<td id="S5.T1.3.9.6.2" class="ltx_td ltx_align_right"><span id="S5.T1.3.9.6.2.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.9.6.3" class="ltx_td ltx_align_right"><span id="S5.T1.3.9.6.3.1" class="ltx_text" style="font-size:70%;">0 (25)</span></td>
+<td id="S5.T1.3.9.6.4" class="ltx_td ltx_align_right"><span id="S5.T1.3.9.6.4.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.9.6.5" class="ltx_td ltx_align_right"><span id="S5.T1.3.9.6.5.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.9.6.6" class="ltx_td ltx_align_right"><span id="S5.T1.3.9.6.6.1" class="ltx_text ltx_font_bold" style="font-size:70%;">85</span></td>
+</tr>
+<tr id="S5.T1.3.10.7" class="ltx_tr">
+<th id="S5.T1.3.10.7.1" class="ltx_td ltx_align_left ltx_th ltx_th_row"><span id="S5.T1.3.10.7.1.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">Termes</span></th>
+<td id="S5.T1.3.10.7.2" class="ltx_td ltx_align_right"><span id="S5.T1.3.10.7.2.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.10.7.3" class="ltx_td ltx_align_right"><span id="S5.T1.3.10.7.3.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.10.7.4" class="ltx_td ltx_align_right"><span id="S5.T1.3.10.7.4.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.10.7.5" class="ltx_td ltx_align_right"><span id="S5.T1.3.10.7.5.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.10.7.6" class="ltx_td ltx_align_right"><span id="S5.T1.3.10.7.6.1" class="ltx_text ltx_font_bold" style="font-size:70%;">20</span></td>
+</tr>
+<tr id="S5.T1.3.11.8" class="ltx_tr">
+<th id="S5.T1.3.11.8.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_bb"><span id="S5.T1.3.11.8.1.1" class="ltx_text ltx_font_smallcaps" style="font-size:70%;">Tyreworld</span></th>
+<td id="S5.T1.3.11.8.2" class="ltx_td ltx_align_right ltx_border_bb"><span id="S5.T1.3.11.8.2.1" class="ltx_text" style="font-size:70%;">5</span></td>
+<td id="S5.T1.3.11.8.3" class="ltx_td ltx_align_right ltx_border_bb"><span id="S5.T1.3.11.8.3.1" class="ltx_text" style="font-size:70%;">15</span></td>
+<td id="S5.T1.3.11.8.4" class="ltx_td ltx_align_right ltx_border_bb"><span id="S5.T1.3.11.8.4.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.11.8.5" class="ltx_td ltx_align_right ltx_border_bb"><span id="S5.T1.3.11.8.5.1" class="ltx_text" style="font-size:70%;">0</span></td>
+<td id="S5.T1.3.11.8.6" class="ltx_td ltx_align_right ltx_border_bb"><span id="S5.T1.3.11.8.6.1" class="ltx_text ltx_font_bold" style="font-size:70%;">10 (90)</span></td>
+</tr>
+</tbody>
+</table>
+<figcaption class="ltx_caption ltx_centering" style="font-size:70%;"><span class="ltx_tag ltx_tag_table"><span id="S5.T1.27.4.1" class="ltx_text" style="font-size:129%;">TABLE I</span>: </span><span id="S5.T1.9.3" class="ltx_text" style="font-size:129%;">Success rate % of applying <span id="S5.T1.9.3.1" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> without context (LLM<sup id="S5.T1.9.3.2" class="ltx_sup">-</sup>), <span id="S5.T1.9.3.3" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> (LLM), Tree of Thoughts (LLM<sup id="S5.T1.9.3.4" class="ltx_sup"><span id="S5.T1.9.3.4.1" class="ltx_text ltx_font_italic">ToT</span></sup>), <span id="S5.T1.9.3.5" class="ltx_text ltx_font_smallcaps">LLM+P</span> without context (LLM<sup id="S5.T1.9.3.6" class="ltx_sup">-</sup>), and <span id="S5.T1.9.3.7" class="ltx_text ltx_font_smallcaps">LLM+P</span>. </span></figcaption>
+</figure>
+<figure id="S5.F2" class="ltx_figure">
+<div class="ltx_flex_figure">
+<div class="ltx_flex_cell ltx_flex_size_many">
+<figure id="S5.F2.sf1" class="ltx_figure ltx_figure_panel ltx_align_center"><img src="/html/2304.11477/assets/figures/demo_1.png" id="S5.F2.sf1.g1" class="ltx_graphics ltx_centering ltx_img_square" width="598" height="598" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S5.F2.sf1.2.1.1" class="ltx_text" style="font-size:90%;">(a)</span> </span><span id="S5.F2.sf1.3.2" class="ltx_text" style="font-size:90%;">grasp bottle</span></figcaption>
+</figure>
+</div>
+<div class="ltx_flex_cell ltx_flex_size_many">
+<figure id="S5.F2.sf2" class="ltx_figure ltx_figure_panel ltx_align_center"><img src="/html/2304.11477/assets/figures/demo_2.png" id="S5.F2.sf2.g1" class="ltx_graphics ltx_centering ltx_img_square" width="598" height="598" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S5.F2.sf2.2.1.1" class="ltx_text" style="font-size:90%;">(b)</span> </span><span id="S5.F2.sf2.3.2" class="ltx_text" style="font-size:90%;">free gripper</span></figcaption>
+</figure>
+</div>
+<div class="ltx_flex_cell ltx_flex_size_many">
+<figure id="S5.F2.sf3" class="ltx_figure ltx_figure_panel ltx_align_center"><img src="/html/2304.11477/assets/figures/demo_3.png" id="S5.F2.sf3.g1" class="ltx_graphics ltx_centering ltx_img_square" width="598" height="598" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S5.F2.sf3.2.1.1" class="ltx_text" style="font-size:90%;">(c)</span> </span><span id="S5.F2.sf3.3.2" class="ltx_text" style="font-size:90%;">grasp soup can</span></figcaption>
+</figure>
+</div>
+<div class="ltx_flex_cell ltx_flex_size_many">
+<figure id="S5.F2.sf4" class="ltx_figure ltx_figure_panel ltx_align_center"><img src="/html/2304.11477/assets/figures/demo_4.png" id="S5.F2.sf4.g1" class="ltx_graphics ltx_centering ltx_img_square" width="598" height="598" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S5.F2.sf4.2.1.1" class="ltx_text" style="font-size:90%;">(d)</span> </span><span id="S5.F2.sf4.3.2" class="ltx_text" style="font-size:90%;">place soup can</span></figcaption>
+</figure>
+</div>
+<div class="ltx_flex_cell ltx_flex_size_many">
+<figure id="S5.F2.sf5" class="ltx_figure ltx_figure_panel ltx_align_center"><img src="/html/2304.11477/assets/figures/demo_5.png" id="S5.F2.sf5.g1" class="ltx_graphics ltx_centering ltx_img_square" width="598" height="598" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S5.F2.sf5.2.1.1" class="ltx_text" style="font-size:90%;">(e)</span> </span><span id="S5.F2.sf5.3.2" class="ltx_text" style="font-size:90%;">re-grasp bottle</span></figcaption>
+</figure>
+</div>
+<div class="ltx_flex_cell ltx_flex_size_many">
+<figure id="S5.F2.sf6" class="ltx_figure ltx_figure_panel ltx_align_center"><img src="/html/2304.11477/assets/figures/demo_6.png" id="S5.F2.sf6.g1" class="ltx_graphics ltx_centering ltx_img_square" width="598" height="598" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S5.F2.sf6.2.1.1" class="ltx_text" style="font-size:90%;">(f)</span> </span><span id="S5.F2.sf6.3.2" class="ltx_text" style="font-size:90%;">place bottle</span></figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span id="S5.F2.2.1.1" class="ltx_text" style="font-size:90%;">Figure 2</span>: </span><span id="S5.F2.3.2" class="ltx_text" style="font-size:90%;">Demonstration of the optimal tidy-up plan. The robot starts at the coffee table and 1) picks up the bottle, 2) navigates to a room with the side table and the recycle bin, 3) puts down the bottle, 4) grasps the soup can, 5) puts the soup can in the recycle bin, 6) re-grasps the bottle, 7) navigates to the kitchen, 8) places the bottle in the pantry. </span></figcaption>
+</figure>
+<div id="S5.SS3.p2" class="ltx_para">
+<p id="S5.SS3.p2.1" class="ltx_p"><span id="S5.SS3.p2.1.1" class="ltx_text ltx_font_bold" style="color:#BF0040;">Findings (<span id="S5.SS3.p2.1.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P</span>):</span></p>
+<ol id="S5.I3" class="ltx_enumerate">
+<li id="S5.I3.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="S5.I3.i1.p1" class="ltx_para">
+<p id="S5.I3.i1.p1.1" class="ltx_p">We observe that though <span id="S5.I3.i1.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> provides a plan in natural language for every problem, most of these plans are not feasible. The main reason is that <span id="S5.I3.i1.p1.1.2" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> lacks the ability to reason about preconditions. </p>
+</div>
+</li>
+<li id="S5.I3.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="S5.I3.i2.p1" class="ltx_para">
+<p id="S5.I3.i2.p1.1" class="ltx_p">In most cases, <span id="S5.I3.i2.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> fails in the same way with or without the example plan as context. In particular, in the <span id="S5.I3.i2.p1.1.2" class="ltx_text ltx_font_smallcaps">Blocksworld</span> domain, <span id="S5.I3.i2.p1.1.3" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> cannot keep track of properties like <span id="S5.I3.i2.p1.1.4" class="ltx_text ltx_font_smallcaps">on</span> and <span id="S5.I3.i2.p1.1.5" class="ltx_text ltx_font_smallcaps">clear</span>. In the <span id="S5.I3.i2.p1.1.6" class="ltx_text ltx_font_smallcaps">Barman</span> domain, <span id="S5.I3.i2.p1.1.7" class="ltx_text ltx_font_smallcaps">LLM-as-P</span>’s plans fail to clean shot glasses before using them again.</p>
+</div>
+</li>
+<li id="S5.I3.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">3.</span> 
+<div id="S5.I3.i3.p1" class="ltx_para">
+<p id="S5.I3.i3.p1.1" class="ltx_p">The hardest domains are the ones with complex spatial relationship. The <span id="S5.I3.i3.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> methods (with or without context) completely fail at this type of problems. In the <span id="S5.I3.i3.p1.1.2" class="ltx_text ltx_font_smallcaps">Floortile</span> domain, <span id="S5.I3.i3.p1.1.3" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> generates “move right to tile_0-4 and paint tile_1-2 black” but the robot can only paint neighboring tiles. In <span id="S5.I3.i3.p1.1.4" class="ltx_text ltx_font_smallcaps">Termes</span> and <span id="S5.I3.i3.p1.1.5" class="ltx_text ltx_font_smallcaps">Storage</span>, <span id="S5.I3.i3.p1.1.6" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> ignores the requirement that the robot cannot unload the block/crate at the same position it occupies.</p>
+</div>
+</li>
+<li id="S5.I3.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">4.</span> 
+<div id="S5.I3.i4.p1" class="ltx_para">
+<p id="S5.I3.i4.p1.1" class="ltx_p"><span id="S5.I3.i4.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM-as-P (ToT)</span> calls the LLM at each tree node to provide a list of available actions, and then calls the LLM to evaluate each new path on the tree as a partial plan. We find that the LLM is able to give reasonable rankings on the partial plans, but it often fails to recognize whether the plan reaches the goal. <span id="S5.I3.i4.p1.1.2" class="ltx_text ltx_font_smallcaps">LLM-as-P (ToT)</span> times out in most cases due to the large number of LLM calls, so it is not suitable for solving long-horizon problems.</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="S5.SS3.p3" class="ltx_para">
+<p id="S5.SS3.p3.1" class="ltx_p"><span id="S5.SS3.p3.1.1" class="ltx_text ltx_font_bold" style="color:#BF0040;">Findings (<span id="S5.SS3.p3.1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span>):</span></p>
+<ol id="S5.I4" class="ltx_enumerate">
+<li id="S5.I4.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="S5.I4.i1.p1" class="ltx_para">
+<p id="S5.I4.i1.p1.1" class="ltx_p">The proposed <span id="S5.I4.i1.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> produces an optimal plan for the majority of problems. Most failed cases are due to mis-specified problem files, such as missing one of the initial conditions (e.g. leaving the tiles disconnected in <span id="S5.I4.i1.p1.1.2" class="ltx_text ltx_font_smallcaps">Floortile</span>), causing the planning problem to be unsolvable. </p>
+</div>
+</li>
+<li id="S5.I4.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="S5.I4.i2.p1" class="ltx_para">
+<p id="S5.I4.i2.p1.1" class="ltx_p">Without the context (i.e., an example problem and its corresponding problem PDDL), we observe that LLMs fail to produce correct problem PDDL files. Therefore, the context is important for <span id="S5.I4.i2.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> to work.</p>
+</div>
+</li>
+</ol>
+</div>
+</section>
+<section id="S5.SS4" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection"><span id="S5.SS4.5.1.1" class="ltx_text">V-D</span> </span><span id="S5.SS4.6.2" class="ltx_text ltx_font_italic">Robot Demonstration</span>
+</h3>
+
+<div id="S5.SS4.p1" class="ltx_para">
+<p id="S5.SS4.p1.1" class="ltx_p">We verify that <span id="S5.SS4.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> can efficiently solve realistic service robot problems by deploying it on a real robot tasked with tidying up a home. The user asks the robot to move a mustard bottle from the coffee table to the pantry, and throw away the empty soup can from the side table. Since the side table and the recycle bin are on the way from the coffee table to the pantry, the optimal plan is to take the mustard bottle to the side table, and re-grasp it after throwing away the soup can, with a total cost of 22. Fig. <a href="#S5.F2" title="Figure 2 ‣ V-C Results and Analysis ‣ V Experiments ‣ LLM+P: Empowering Large Language Models with Optimal Planning Proficiency" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a> shows the optimal plan found by <span id="S5.SS4.p1.1.2" class="ltx_text ltx_font_smallcaps">LLM+P</span>. Parts of the prompt and the generated PDDL are shown below. <span id="S5.SS4.p1.1.3" class="ltx_text ltx_font_smallcaps">LLM-as-P</span> outputs a sub-optimal plan which takes the bottle to the pantry first and travels back for the soup can, with a total cost of 31.</p>
+</div>
+<div id="S5.SS4.p2" class="ltx_para ltx_noindent">
+<svg id="S5.SS4.p2.pic1" class="ltx_picture" height="229.58" overflow="visible" version="1.1" width="600"><g transform="translate(0,229.58) matrix(1 0 0 -1 0 0)" fill="#000000" stroke="#000000" stroke-width="0.4pt"><g fill-rule="evenodd" fill="#404040" fill-opacity="1.0"><path d="M 0 5.91 L 0 223.68 C 0 226.94 2.64 229.58 5.91 229.58 L 594.09 229.58 C 597.36 229.58 600 226.94 600 223.68 L 600 5.91 C 600 2.64 597.36 0 594.09 0 L 5.91 0 C 2.64 0 0 2.64 0 5.91 Z M 1.97 5.91 L 1.97 205.47 L 598.03 205.47 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill="#F2F2F2" fill-opacity="0"><path d="M 1.97 5.91 L 1.97 205.47 L 598.03 205.47 L 598.03 5.91 C 598.03 3.73 596.27 1.97 594.09 1.97 L 5.91 1.97 C 3.73 1.97 1.97 3.73 1.97 5.91 Z" style="stroke:none"></path></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 211.38)"><foreignObject width="556.69" height="12.3" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#FFFFFF">
+<span id="S5.SS4.p2.pic1.1.1.1.1.1" class="ltx_inline-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S5.SS4.p2.pic1.1.1.1.1.1.1" class="ltx_p">Tidy-Up Problem PDDL Generated by <span id="S5.SS4.p2.pic1.1.1.1.1.1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span></span>
+</span></foreignObject></g><g fill-opacity="1.0" transform="matrix(1.0 0.0 0.0 1.0 21.65 13.78)"><foreignObject width="556.69" height="179.88" transform="matrix(1 0 0 -1 0 16.6)" overflow="visible" color="#000000">
+<span id="S5.SS4.p2.pic1.2.2.2.1.1" class="ltx_inline-block ltx_minipage ltx_align_bottom" style="width:402.3pt;">
+<span id="S5.SS4.p2.pic1.2.2.2.1.1.1" class="ltx_p"><span id="S5.SS4.p2.pic1.2.2.2.1.1.1.1" class="ltx_text ltx_font_bold">Problem (P):</span> You are a home robot with one gripper.
+The distance between coffee table and side table is 10. The distance between coffee table and pantry is 20…
+You are at the coffee table.
+There is a mustard bottle…
+Your goal is to move objects to their destinations…
+</span>
+<span id="S5.SS4.p2.pic1.2.2.2.1.1.2" class="ltx_p"><span id="S5.SS4.p2.pic1.2.2.2.1.1.2.1" class="ltx_text ltx_font_bold">Problem PDDL generated by <span id="S5.SS4.p2.pic1.2.2.2.1.1.2.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span>:</span></span>
+<span id="S5.SS4.p2.pic1.2.2.2.1.1.3" class="ltx_p"><span id="S5.SS4.p2.pic1.2.2.2.1.1.3.1" class="ltx_text ltx_font_typewriter">(:objects
+coffee-table side-table recycle-bin pantry - location
+mustard-bottle soup-can - object) 
+<br class="ltx_break"> (:init
+(= (total-cost) 0)
+(= (distance coffee-table side-table) 10)
+(= (distance coffee-table pantry) 20)
+...
+(robot-at coffee-table)
+(at mustard-bottle coffee-table)
+(at soup-can side-table)
+(hand-empty)
+) 
+<br class="ltx_break"> (:goal
+(and
+(at mustard-bottle pantry)
+(at soup-can recycle-bin)))
+ (:metric minimize (total-cost))
+)</span></span>
+</span></foreignObject></g></g></svg>
+</div>
+</section>
+</section>
+<section id="S6" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">VI </span><span id="S6.1.1" class="ltx_text ltx_font_smallcaps">Conclusion and Future Work</span>
+</h2>
+
+<div id="S6.p1" class="ltx_para">
+<p id="S6.p1.1" class="ltx_p">In this work, we propose to leverage classical planners to empower large language models with optimal planning capabilities. The key design choice of the proposed <span id="S6.p1.1.1" class="ltx_text ltx_font_smallcaps">LLM+P</span> framework is to focus LLMs on translating the planning problem from natural language to structured PDDL format. Moreover, we show that it is important to also make LLMs aware of a simple (problem, PDDL) pair as a demonstration (or the context) for in-context learning. Some interesting directions to further extend the <span id="S6.p1.1.2" class="ltx_text ltx_font_smallcaps">LLM+P</span> framework include: 1) enabling the LLM to auto-detect when and how to apply <span id="S6.p1.1.3" class="ltx_text ltx_font_smallcaps">LLM+P</span>; and 2) reducing <span id="S6.p1.1.4" class="ltx_text ltx_font_smallcaps">LLM+P</span>’s dependency on information by humans, potentially involving finetuning.</p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</section>
+<section id="bib" class="ltx_bibliography">
+<h2 class="ltx_title ltx_title_bibliography">References</h2>
+
+<ul class="ltx_biblist">
+<li id="bib.bib1" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[1]</span>
+<span class="ltx_bibblock">
+J. Weizenbaum, “Eliza—a computer program for the study of natural language communication between man and machine,” <em id="bib.bib1.1.1" class="ltx_emph ltx_font_italic">Communications of the ACM</em>, vol. 9, no. 1, pp. 36–45, 1966.
+
+</span>
+</li>
+<li id="bib.bib2" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[2]</span>
+<span class="ltx_bibblock">
+OpenAI, “Gpt-4 technical report,” 2023.
+
+</span>
+</li>
+<li id="bib.bib3" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[3]</span>
+<span class="ltx_bibblock">
+S. Vemprala, R. Bonatti, A. Bucker, and A. Kapoor, “Chatgpt for robotics: Design principles and model abilities,” Microsoft, Tech. Rep. MSR-TR-2023-8, February 2023. [Online]. Available: <a target="_blank" href="https://www.microsoft.com/en-us/research/publication/chatgpt-for-robotics-design-principles-and-model-abilities/" title="" class="ltx_ref ltx_url">https://www.microsoft.com/en-us/research/publication/chatgpt-for-robotics-design-principles-and-model-abilities/</a>
+
+</span>
+</li>
+<li id="bib.bib4" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[4]</span>
+<span class="ltx_bibblock">
+K. Mahowald, A. A. Ivanova, I. A. Blank, N. Kanwisher, J. B. Tenenbaum, and E. Fedorenko, “Dissociating language and thought in large language models: a cognitive perspective,” <em id="bib.bib4.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2301.06627</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib5" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[5]</span>
+<span class="ltx_bibblock">
+C. Lee, K. Cho, and W. Kang, “Mixout: Effective regularization to finetune large-scale pretrained language models,” <em id="bib.bib5.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:1909.11299</em>, 2019.
+
+</span>
+</li>
+<li id="bib.bib6" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[6]</span>
+<span class="ltx_bibblock">
+J. Wei, M. Bosma, V. Y. Zhao, K. Guu, A. W. Yu, B. Lester, N. Du, A. M. Dai, and Q. V. Le, “Finetuned language models are zero-shot learners,” <em id="bib.bib6.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2109.01652</em>, 2021.
+
+</span>
+</li>
+<li id="bib.bib7" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[7]</span>
+<span class="ltx_bibblock">
+D. McDermott, M. Ghallab, A. Howe, C. Knoblock, A. Ram, M. Veloso, D. Weld, and D. Wilkins, “Pddl-the planning domain definition language,” 1998.
+
+</span>
+</li>
+<li id="bib.bib8" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[8]</span>
+<span class="ltx_bibblock">
+P. Haslum, N. Lipovetzky, D. Magazzeni, and C. Muise, “An introduction to the planning domain definition language,” <em id="bib.bib8.1.1" class="ltx_emph ltx_font_italic">Synthesis Lectures on Artificial Intelligence and Machine Learning</em>, vol. 13, no. 2, pp. 1–187, 2019.
+
+</span>
+</li>
+<li id="bib.bib9" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[9]</span>
+<span class="ltx_bibblock">
+K. Valmeekam, A. Olmo, S. Sreedharan, and S. Kambhampati, “Large language models still can’t plan (a benchmark for llms on planning and reasoning about change),” <em id="bib.bib9.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2206.10498</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib10" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[10]</span>
+<span class="ltx_bibblock">
+T. Brown, B. Mann, N. Ryder, M. Subbiah, J. D. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, <em id="bib.bib10.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Language models are few-shot learners,” <em id="bib.bib10.2.2" class="ltx_emph ltx_font_italic">Advances in neural information processing systems</em>, vol. 33, pp. 1877–1901, 2020.
+
+</span>
+</li>
+<li id="bib.bib11" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[11]</span>
+<span class="ltx_bibblock">
+M. Helmert, “The fast downward planning system,” <em id="bib.bib11.1.1" class="ltx_emph ltx_font_italic">Journal of Artificial Intelligence Research</em>, vol. 26, pp. 191–246, 2006.
+
+</span>
+</li>
+<li id="bib.bib12" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[12]</span>
+<span class="ltx_bibblock">
+T. Bylander, “The computational complexity of propositional STRIPS planning,” <em id="bib.bib12.1.1" class="ltx_emph ltx_font_italic">Artificial Intelligence</em>, vol. 69, no. 1-2, pp. 165–204, 1994.
+
+</span>
+</li>
+<li id="bib.bib13" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[13]</span>
+<span class="ltx_bibblock">
+J. McCarthy, “Situations, actions, and causal laws,” Stanford University Technical Report, Tech. Rep., 1963.
+
+</span>
+</li>
+<li id="bib.bib14" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[14]</span>
+<span class="ltx_bibblock">
+R. E. Fikes and N. J. Nilsson, “Strips: A new approach to the application of theorem proving to problem solving,” <em id="bib.bib14.1.1" class="ltx_emph ltx_font_italic">Artificial intelligence</em>, vol. 2, no. 3-4, pp. 189–208, 1971.
+
+</span>
+</li>
+<li id="bib.bib15" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[15]</span>
+<span class="ltx_bibblock">
+N. J. Nilsson <em id="bib.bib15.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Shakey the robot,” 1984.
+
+</span>
+</li>
+<li id="bib.bib16" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[16]</span>
+<span class="ltx_bibblock">
+J. Carbonell, O. Etzioni, Y. Gil, R. Joseph, C. Knoblock, S. Minton, and M. Veloso, “Prodigy: An integrated architecture for planning and learning,” <em id="bib.bib16.1.1" class="ltx_emph ltx_font_italic">ACM SIGART Bulletin</em>, vol. 2, no. 4, pp. 51–55, 1991.
+
+</span>
+</li>
+<li id="bib.bib17" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[17]</span>
+<span class="ltx_bibblock">
+D. S. Nau, T.-C. Au, O. Ilghami, U. Kuter, J. W. Murdock, D. Wu, and F. Yaman, “Shop2: An htn planning system,” <em id="bib.bib17.1.1" class="ltx_emph ltx_font_italic">Journal of artificial intelligence research</em>, 2003.
+
+</span>
+</li>
+<li id="bib.bib18" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[18]</span>
+<span class="ltx_bibblock">
+Y.-q. Jiang, S.-q. Zhang, P. Khandelwal, and P. Stone, “Task planning in robotics: an empirical comparison of pddl-and asp-based systems,” <em id="bib.bib18.1.1" class="ltx_emph ltx_font_italic">Frontiers of Information Technology &amp; Electronic Engineering</em>, vol. 20, pp. 363–373, 2019.
+
+</span>
+</li>
+<li id="bib.bib19" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[19]</span>
+<span class="ltx_bibblock">
+G. Brewka, T. Eiter, and M. Truszczyński, “Answer set programming at a glance,” <em id="bib.bib19.1.1" class="ltx_emph ltx_font_italic">Communications of the ACM</em>, vol. 54, no. 12, pp. 92–103, 2011.
+
+</span>
+</li>
+<li id="bib.bib20" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[20]</span>
+<span class="ltx_bibblock">
+V. Lifschitz, “Answer set programming and plan generation,” <em id="bib.bib20.1.1" class="ltx_emph ltx_font_italic">Artificial Intelligence</em>, vol. 138, no. 1-2, pp. 39–54, 2002.
+
+</span>
+</li>
+<li id="bib.bib21" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[21]</span>
+<span class="ltx_bibblock">
+M. Fox and D. Long, “Pddl2. 1: An extension to pddl for expressing temporal planning domains,” <em id="bib.bib21.1.1" class="ltx_emph ltx_font_italic">Journal of artificial intelligence research</em>, vol. 20, pp. 61–124, 2003.
+
+</span>
+</li>
+<li id="bib.bib22" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[22]</span>
+<span class="ltx_bibblock">
+S. Zhang, F. Yang, P. Khandelwal, and P. Stone, “Mobile robot planning using action language bc with an abstraction hierarchy,” in <em id="bib.bib22.1.1" class="ltx_emph ltx_font_italic">International Conference on Logic Programming and Nonmonotonic Reasoning</em>.   Springer, 2015, pp. 502–516.
+
+</span>
+</li>
+<li id="bib.bib23" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[23]</span>
+<span class="ltx_bibblock">
+Y. Ding, X. Zhang, X. Zhan, and S. Zhang, “Task-motion planning for safe and efficient urban driving,” in <em id="bib.bib23.1.1" class="ltx_emph ltx_font_italic">2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2020.
+
+</span>
+</li>
+<li id="bib.bib24" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[24]</span>
+<span class="ltx_bibblock">
+Y. Jiang, H. Yedidsion, S. Zhang, G. Sharon, and P. Stone, “Multi-robot planning with conflicts and synergies,” <em id="bib.bib24.1.1" class="ltx_emph ltx_font_italic">Autonomous Robots</em>, vol. 43, no. 8, pp. 2011–2032, 2019.
+
+</span>
+</li>
+<li id="bib.bib25" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[25]</span>
+<span class="ltx_bibblock">
+F. Lagriffoul, N. T. Dantam, C. Garrett, A. Akbari, S. Srivastava, and L. E. Kavraki, “Platform-independent benchmarks for task and motion planning,” <em id="bib.bib25.1.1" class="ltx_emph ltx_font_italic">IEEE Robotics and Automation Letters</em>, vol. 3, no. 4, pp. 3765–3772, 2018.
+
+</span>
+</li>
+<li id="bib.bib26" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[26]</span>
+<span class="ltx_bibblock">
+L. P. Kaelbling and T. Lozano-Pérez, “Integrated task and motion planning in belief space,” <em id="bib.bib26.1.1" class="ltx_emph ltx_font_italic">The International Journal of Robotics Research</em>, vol. 32, no. 9-10, pp. 1194–1227, 2013.
+
+</span>
+</li>
+<li id="bib.bib27" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[27]</span>
+<span class="ltx_bibblock">
+J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “Bert: Pre-training of deep bidirectional transformers for language understanding,” <em id="bib.bib27.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:1810.04805</em>, 2018.
+
+</span>
+</li>
+<li id="bib.bib28" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[28]</span>
+<span class="ltx_bibblock">
+M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. d. O. Pinto, J. Kaplan, H. Edwards, Y. Burda, N. Joseph, G. Brockman, <em id="bib.bib28.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Evaluating large language models trained on code,” <em id="bib.bib28.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2107.03374</em>, 2021.
+
+</span>
+</li>
+<li id="bib.bib29" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[29]</span>
+<span class="ltx_bibblock">
+S. Zhang, S. Roller, N. Goyal, M. Artetxe, M. Chen, S. Chen, C. Dewan, M. Diab, X. Li, X. V. Lin, <em id="bib.bib29.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Opt: Open pre-trained transformer language models,” <em id="bib.bib29.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2205.01068</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib30" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[30]</span>
+<span class="ltx_bibblock">
+OpenAI, “Chatgpt,” Accessed: 2023-02-08, 2023, cit. on pp. 1, 16. [Online]. Available: <a target="_blank" href="https://openai.com/blog/chatgpt/" title="" class="ltx_ref ltx_url">https://openai.com/blog/chatgpt/</a>
+
+</span>
+</li>
+<li id="bib.bib31" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[31]</span>
+<span class="ltx_bibblock">
+H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B. Rozière, N. Goyal, E. Hambro, F. Azhar, <em id="bib.bib31.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Llama: Open and efficient foundation language models,” <em id="bib.bib31.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2302.13971</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib32" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[32]</span>
+<span class="ltx_bibblock">
+H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, Y. Babaei, N. Bashlykov, S. Batra, P. Bhargava, S. Bhosale, <em id="bib.bib32.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Llama 2: Open foundation and fine-tuned chat models,” <em id="bib.bib32.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2307.09288</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib33" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[33]</span>
+<span class="ltx_bibblock">
+A. Chowdhery, S. Narang, J. Devlin, M. Bosma, G. Mishra, A. Roberts, P. Barham, H. W. Chung, C. Sutton, S. Gehrmann, <em id="bib.bib33.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Palm: Scaling language modeling with pathways,” <em id="bib.bib33.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2204.02311</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib34" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[34]</span>
+<span class="ltx_bibblock">
+M. Ahn, A. Brohan, N. Brown, Y. Chebotar, O. Cortes, B. David, C. Finn, K. Gopalakrishnan, K. Hausman, A. Herzog, <em id="bib.bib34.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Do as i can, not as i say: Grounding language in robotic affordances,” <em id="bib.bib34.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2204.01691</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib35" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[35]</span>
+<span class="ltx_bibblock">
+Y. Ding, X. Zhang, C. Paxton, and S. Zhang, “Task and motion planning with large language models for object rearrangement,” <em id="bib.bib35.1.1" class="ltx_emph ltx_font_italic">2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib36" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[36]</span>
+<span class="ltx_bibblock">
+D. Driess, F. Xia, M. S. Sajjadi, C. Lynch, A. Chowdhery, B. Ichter, A. Wahid, J. Tompson, Q. Vuong, T. Yu, <em id="bib.bib36.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Palm-e: An embodied multimodal language model,” <em id="bib.bib36.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2303.03378</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib37" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[37]</span>
+<span class="ltx_bibblock">
+W. Huang, F. Xia, T. Xiao, H. Chan, J. Liang, P. Florence, A. Zeng, J. Tompson, I. Mordatch, Y. Chebotar, <em id="bib.bib37.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Inner monologue: Embodied reasoning through planning with language models,” <em id="bib.bib37.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2207.05608</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib38" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[38]</span>
+<span class="ltx_bibblock">
+W. Huang, P. Abbeel, D. Pathak, and I. Mordatch, “Language models as zero-shot planners: Extracting actionable knowledge for embodied agents,” in <em id="bib.bib38.1.1" class="ltx_emph ltx_font_italic">International Conference on Machine Learning</em>.   PMLR, 2022, pp. 9118–9147.
+
+</span>
+</li>
+<li id="bib.bib39" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[39]</span>
+<span class="ltx_bibblock">
+Y. Kant, A. Ramachandran, S. Yenamandra, I. Gilitschenski, D. Batra, A. Szot, and H. Agrawal, “Housekeep: Tidying virtual households using commonsense reasoning,” in <em id="bib.bib39.1.1" class="ltx_emph ltx_font_italic">Computer Vision–ECCV 2022: 17th European Conference, Tel Aviv, Israel, October 23–27, 2022, Proceedings, Part XXXIX</em>.   Springer, 2022, pp. 355–373.
+
+</span>
+</li>
+<li id="bib.bib40" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[40]</span>
+<span class="ltx_bibblock">
+I. Singh, V. Blukis, A. Mousavian, A. Goyal, D. Xu, J. Tremblay, D. Fox, J. Thomason, and A. Garg, “Progprompt: Generating situated robot task plans using large language models,” <em id="bib.bib40.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2209.11302</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib41" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[41]</span>
+<span class="ltx_bibblock">
+K. Lin, C. Agia, T. Migimatsu, M. Pavone, and J. Bohg, “Text2motion: From natural language instructions to feasible plans,” <em id="bib.bib41.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2303.12153</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib42" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[42]</span>
+<span class="ltx_bibblock">
+Y. Yang, J.-R. Gaglione, C. Neary, and U. Topcu, “Automaton-based representations of task knowledge from generative language models,” <em id="bib.bib42.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2212.01944</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib43" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[43]</span>
+<span class="ltx_bibblock">
+Y. Ding, X. Zhang, S. Amiri, N. Cao, H. Yang, A. Kaminski, C. Esselink, and S. Zhang, “Integrating action knowledge and llms for task planning and situation handling in open worlds,” <em id="bib.bib43.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2305.17590</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib44" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[44]</span>
+<span class="ltx_bibblock">
+A. Z. Ren, A. Dixit, A. Bodrova, S. Singh, S. Tu, N. Brown, P. Xu, L. Takayama, F. Xia, J. Varley, <em id="bib.bib44.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Robots that ask for help: Uncertainty alignment for large language model planners,” <em id="bib.bib44.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2307.01928</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib45" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[45]</span>
+<span class="ltx_bibblock">
+Y. Chen, J. Arkin, Y. Zhang, N. Roy, and C. Fan, “Autotamp: Autoregressive task and motion planning with llms as translators and checkers,” <em id="bib.bib45.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2306.06531</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib46" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[46]</span>
+<span class="ltx_bibblock">
+K. Valmeekam, S. Sreedharan, M. Marquez, A. Olmo, and S. Kambhampati, “On the planning abilities of large language models (a critical investigation with a proposed benchmark),” <em id="bib.bib46.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2302.06706</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib47" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[47]</span>
+<span class="ltx_bibblock">
+T. Silver, V. Hariprasad, R. S. Shuttleworth, N. Kumar, T. Lozano-Pérez, and L. P. Kaelbling, “PDDL planning with pretrained large language models,” in <em id="bib.bib47.1.1" class="ltx_emph ltx_font_italic">NeurIPS 2022 Foundation Models for Decision Making Workshop</em>, 2022. [Online]. Available: <a target="_blank" href="https://openreview.net/forum?id=1QMMUB4zfl" title="" class="ltx_ref ltx_url">https://openreview.net/forum?id=1QMMUB4zfl</a>
+
+</span>
+</li>
+<li id="bib.bib48" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[48]</span>
+<span class="ltx_bibblock">
+V. Pallagani, B. Muppasani, K. Murugesan, F. Rossi, L. Horesh, B. Srivastava, F. Fabiano, and A. Loreggia, “Plansformer: Generating symbolic plans using transformers,” <em id="bib.bib48.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2212.08681</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib49" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[49]</span>
+<span class="ltx_bibblock">
+D. Arora and S. Kambhampati, “Learning and leveraging verifiers to improve planning capabilities of pre-trained language models,” <em id="bib.bib49.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2305.17077</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib50" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[50]</span>
+<span class="ltx_bibblock">
+L. Guan, K. Valmeekam, S. Sreedharan, and S. Kambhampati, “Leveraging pre-trained large language models to construct and utilize world models for model-based task planning,” <em id="bib.bib50.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2305.14909</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib51" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[51]</span>
+<span class="ltx_bibblock">
+T. Silver, S. Dan, K. Srinivas, J. B. Tenenbaum, L. P. Kaelbling, and M. Katz, “Generalized planning in pddl domains with pretrained large language models,” <em id="bib.bib51.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2305.11014</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib52" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[52]</span>
+<span class="ltx_bibblock">
+V. Pallagani, B. Muppasani, K. Murugesan, F. Rossi, B. Srivastava, L. Horesh, F. Fabiano, and A. Loreggia, “Understanding the capabilities of large language models for automated planning,” <em id="bib.bib52.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2305.16151</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib53" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[53]</span>
+<span class="ltx_bibblock">
+K. Valmeekam, M. Marquez, S. Sreedharan, and S. Kambhampati, “On the planning abilities of large language models–a critical investigation,” <em id="bib.bib53.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2305.15771</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib54" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[54]</span>
+<span class="ltx_bibblock">
+Y. Xie, C. Yu, T. Zhu, J. Bai, Z. Gong, and H. Soh, “Translating natural language to planning goals with large-language models,” <em id="bib.bib54.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2302.05128</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib55" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[55]</span>
+<span class="ltx_bibblock">
+R. Hazra, P. Z. D. Martires, and L. De Raedt, “Saycanpay: Heuristic planning with large language models using learnable domain knowledge,” <em id="bib.bib55.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2308.12682</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib56" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[56]</span>
+<span class="ltx_bibblock">
+K. Rana, J. Haviland, S. Garg, J. Abou-Chakra, I. Reid, and N. Suenderhauf, “Sayplan: Grounding large language models using 3d scene graphs for scalable task planning,” <em id="bib.bib56.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2307.06135</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib57" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[57]</span>
+<span class="ltx_bibblock">
+Z. Zhou, J. Song, K. Yao, Z. Shu, and L. Ma, “Isr-llm: Iterative self-refined large language model for long-horizon sequential task planning,” <em id="bib.bib57.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2308.13724</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib58" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[58]</span>
+<span class="ltx_bibblock">
+Z. Wang, S. Cai, A. Liu, X. Ma, and Y. Liang, “Describe, explain, plan and select: Interactive planning with large language models enables open-world multi-task agents,” <em id="bib.bib58.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2302.01560</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib59" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[59]</span>
+<span class="ltx_bibblock">
+R. Nakano, J. Hilton, S. Balaji, J. Wu, L. Ouyang, C. Kim, C. Hesse, S. Jain, V. Kosaraju, W. Saunders, <em id="bib.bib59.1.1" class="ltx_emph ltx_font_italic">et al.</em>, “Webgpt: Browser-assisted question-answering with human feedback,” <em id="bib.bib59.2.2" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2112.09332</em>, 2021.
+
+</span>
+</li>
+<li id="bib.bib60" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[60]</span>
+<span class="ltx_bibblock">
+A. Lazaridou, E. Gribovskaya, W. Stokowiec, and N. Grigorev, “Internet-augmented language models through few-shot prompting for open-domain question answering,” <em id="bib.bib60.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2203.05115</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib61" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[61]</span>
+<span class="ltx_bibblock">
+A. Madaan, N. Tandon, P. Clark, and Y. Yang, “Memory-assisted prompt editing to improve gpt-3 after deployment,” 2023.
+
+</span>
+</li>
+<li id="bib.bib62" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[62]</span>
+<span class="ltx_bibblock">
+W. Shi, S. Min, M. Yasunaga, M. Seo, R. James, M. Lewis, L. Zettlemoyer, and W.-t. Yih, “Replug: Retrieval-augmented black-box language models,” <em id="bib.bib62.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2301.12652</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib63" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[63]</span>
+<span class="ltx_bibblock">
+W. Chen, X. Ma, X. Wang, and W. W. Cohen, “Program of thoughts prompting: Disentangling computation from reasoning for numerical reasoning tasks,” <em id="bib.bib63.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2211.12588</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib64" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[64]</span>
+<span class="ltx_bibblock">
+L. Gao, A. Madaan, S. Zhou, U. Alon, P. Liu, Y. Yang, J. Callan, and G. Neubig, “Pal: Program-aided language models,” <em id="bib.bib64.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2211.10435</em>, 2022.
+
+</span>
+</li>
+<li id="bib.bib65" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[65]</span>
+<span class="ltx_bibblock">
+T. Schick, J. Dwivedi-Yu, R. Dessì, R. Raileanu, M. Lomeli, L. Zettlemoyer, N. Cancedda, and T. Scialom, “Toolformer: Language models can teach themselves to use tools,” <em id="bib.bib65.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2302.04761</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib66" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[66]</span>
+<span class="ltx_bibblock">
+Q. Lyu, S. Havaldar, A. Stein, L. Zhang, D. Rao, E. Wong, M. Apidianaki, and C. Callison-Burch, “Faithful chain-of-thought reasoning,” <em id="bib.bib66.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2301.13379</em>, 2023.
+
+</span>
+</li>
+<li id="bib.bib67" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[67]</span>
+<span class="ltx_bibblock">
+J. Seipp, Á. Torralba, and J. Hoffmann, “PDDL generators,” <a target="_blank" href="https://doi.org/10.5281/zenodo.6382173" title="" class="ltx_ref ltx_url">https://doi.org/10.5281/zenodo.6382173</a>, 2022.
+
+</span>
+</li>
+<li id="bib.bib68" class="ltx_bibitem">
+<span class="ltx_tag ltx_tag_bibitem">[68]</span>
+<span class="ltx_bibblock">
+S. Yao, D. Yu, J. Zhao, I. Shafran, T. L. Griffiths, Y. Cao, and K. Narasimhan, “Tree of thoughts: Deliberate problem solving with large language models,” <em id="bib.bib68.1.1" class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2305.10601</em>, 2023.
+
+</span>
+</li>
+</ul>
+</section>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</article>
+</div>
+<div class="ar5iv-footer"><a href="/html/2304.11476" class="ar5iv-nav-button ar5iv-nav-button-prev">◄</a>
+    <a class="ar5iv-home-button" href="/"><img height="40" alt="ar5iv homepage" src="/assets/ar5iv.png"></a>
+    <a href="/feeling_lucky" class="ar5iv-text-button">Feeling<br>lucky?</a>
+    <a href="/land_of_honey_and_milk" rel="nofollow" aria-hidden="true" tabindex="-1"></a>
+    <a href="/log/2304.11477" class="ar5iv-text-button ar5iv-severity-warning">Conversion<br>report</a>
+    <a class="ar5iv-text-button" target="_blank" href="https://github.com/dginev/ar5iv/issues/new?template=improve-article--arxiv-id-.md&title=Improve+article+2304.11477">Report<br>an issue</a>
+    <a href="https://arxiv.org/abs/2304.11477" class="ar5iv-text-button arxiv-ui-theme">View&nbsp;original<br>on&nbsp;arXiv</a><a href="/html/2304.11478" class="ar5iv-nav-button ar5iv-nav-button-next">►</a>
+</div><footer class="ltx_page_footer">
+<a class="ar5iv-toggle-color-scheme" href="javascript:toggleColorScheme()" title="Toggle ar5iv color scheme"><span class="color-scheme-icon"></span></a>
+<a class="ar5iv-footer-button" href="https://arxiv.org/help/license" target="_blank">Copyright</a>
+<a class="ar5iv-footer-button" href="https://arxiv.org/help/policies/privacy_policy" target="_blank">Privacy Policy</a>
+
+<div class="ltx_page_logo">Generated  on Thu Feb 29 12:28:51 2024 by <a target="_blank" href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+</div></footer>
+</div>
+
+    <script>
+      var canMathML = typeof(MathMLElement) == "function";
+      if (!canMathML) {
+        var body = document.querySelector("body");
+        body.firstElementChild.setAttribute('style', 'opacity: 0;');
+        var loading = document.createElement("div");
+        loading.setAttribute("id", "mathjax-loading-spinner");
+        var message = document.createElement("div");
+        message.setAttribute("id", "mathjax-loading-message");
+        message.innerText = "Typesetting Equations...";
+        body.prepend(loading);
+        body.prepend(message);
+
+        var el = document.createElement("script");
+        el.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
+        document.querySelector("head").appendChild(el);
+
+        window.MathJax = {
+          startup: {
+            pageReady: () => {
+              return MathJax.startup.defaultPageReady().then(() => {
+                body.removeChild(loading);
+                body.removeChild(message);
+                body.firstElementChild.removeAttribute('style');
+              }); } } };
+      }
+    </script>
+    <script>
+    // Auxiliary function, building the preview feature when
+    // an inline citation is clicked
+    function clicked_cite(e) {
+      e.preventDefault();
+      let cite = this.closest('.ltx_cite');
+      let next = cite.nextSibling;
+      if (next && next.nodeType == Node.ELEMENT_NODE && next.getAttribute('class') == "ar5iv-bibitem-preview") {
+        next.remove();
+        return; }
+      // Before adding a preview modal,
+      // cleanup older previews, in case they're still open
+      document.querySelectorAll('span.ar5iv-bibitem-preview').forEach(function(node) {
+        node.remove();
+      })
+
+      // Create the preview
+      preview = document.createElement('span');
+      preview.setAttribute('class','ar5iv-bibitem-preview');
+      let target = document.getElementById(this.getAttribute('href').slice(1));
+      target.childNodes.forEach(function (child) {
+        preview.append(child.cloneNode(true));
+      });
+      let close_x = document.createElement('button');
+      close_x.setAttribute("aria-label","Close modal for bibliography item preview");
+      close_x.textContent = "×";
+      close_x.setAttribute('class', 'ar5iv-button-close-preview');
+      close_x.setAttribute('onclick','this.parentNode.remove()');
+      preview.append(close_x);
+      preview.querySelectorAll('.ltx_tag_bibitem').forEach(function(node) {
+        node.remove();
+      });
+      cite.parentNode.insertBefore(preview, cite.nextSibling);
+      return;
+    }
+    // Global Document initialization:
+    // - assign the preview feature to all inline citation links
+    document.querySelectorAll(".ltx_cite .ltx_ref").forEach(function (link) {
+      link.addEventListener("click", clicked_cite);
+    });
+    </script>
+    </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "results_summary_path": "experiments/symbolicai_validation/iter_1/results_summary.json",
+  "router_rows": 315,
+  "bridge_rows": 105,
+  "drift_rows": 1080,
+  "environment": {
+    "python": "Python 3.12.13"
+  }
+}

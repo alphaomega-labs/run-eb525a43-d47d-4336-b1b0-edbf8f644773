@@ -1,0 +1,2132 @@
+{
+  "source_count": 61,
+  "generated_from": "knowledge/refs.jsonl",
+  "records": [
+    {
+      "id": "src_0baffed4a75c",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "source_type": "paper",
+      "citation": "Yao, Shunyu; Zhao, Jeffrey; Yu, Dian; Du, Nan; Shafran, Izhak; Narasimhan, Karthik; Cao, Yuan (2022). ReAct: Synergizing Reasoning and Acting in Language Models. https://arxiv.org/abs/2210.03629",
+      "venue": "arXiv",
+      "year": 2022,
+      "authors": [
+        "Yao, Shunyu",
+        "Zhao, Jeffrey",
+        "Yu, Dian",
+        "Du, Nan",
+        "Shafran, Izhak",
+        "Narasimhan, Karthik"
+      ],
+      "summary": "Abstract page for arXiv paper 2210.03629: ReAct: Synergizing Reasoning and Acting in Language Models",
+      "contributions": [
+        "we present \\model , a general paradigm to combine reasoning and acting with language models for solving diverse language reasoning and decision making tasks (Figure 1 )."
+      ],
+      "claims": [
+        "we present \\model , a general paradigm to combine reasoning and acting with language models for solving diverse language reasoning and decision making tasks (Figure 1 )."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "we present \\model , a general paradigm to combine reasoning and acting with language models for solving diverse language reasoning and decision making tasks (Figure 1 )."
+        }
+      ]
+    },
+    {
+      "id": "src_b7887b2b5ae2",
+      "title": "PAL: Program-aided Language Models",
+      "url": "https://arxiv.org/abs/2211.10435",
+      "source_type": "paper",
+      "citation": "Gao, Luyu; Madaan, Aman; Zhou, Shuyan; Alon, Uri; Liu, Pengfei; Yang, Yiming; Callan, Jamie; Neubig, Graham (2022). PAL: Program-aided Language Models. https://arxiv.org/abs/2211.10435",
+      "venue": "arXiv",
+      "year": 2022,
+      "authors": [
+        "Gao, Luyu",
+        "Madaan, Aman",
+        "Zhou, Shuyan",
+        "Alon, Uri",
+        "Liu, Pengfei",
+        "Yang, Yiming"
+      ],
+      "summary": "Abstract page for arXiv paper 2211.10435: PAL: Program-aided Language Models",
+      "contributions": [
+        "we present Program-Aided Language models ( PaL ): a novel approach that uses the LLM to read natural language problems and generate programs as the intermediate reasoning steps, but offloads the solution step to a runtime such as a Python interpreter."
+      ],
+      "claims": [
+        "we present Program-Aided Language models ( PaL ): a novel approach that uses the LLM to read natural language problems and generate programs as the intermediate reasoning steps, but offloads the solution step to a runtime such as a Python interpreter."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "we present Program-Aided Language models ( PaL ): a novel approach that uses the LLM to read natural language problems and generate programs as the intermediate reasoning steps, but offloads the solution step to a runtim..."
+        }
+      ]
+    },
+    {
+      "id": "src_e2afe39a9d1b",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "source_type": "paper",
+      "citation": "Schick, Timo; Dwivedi-Yu, Jane; Dess\u00ec, Roberto; Raileanu, Roberta; Lomeli, Maria; Zettlemoyer, Luke; Cancedda, Nicola; Scialom, Thomas (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. https://arxiv.org/abs/2302.04761",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Schick, Timo",
+        "Dwivedi-Yu, Jane",
+        "Dess\u00ec, Roberto",
+        "Raileanu, Roberta",
+        "Lomeli, Maria",
+        "Zettlemoyer, Luke"
+      ],
+      "summary": "Abstract page for arXiv paper 2302.04761: Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "contributions": [
+        "We introduce Toolformer , a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction."
+      ],
+      "claims": [
+        "We introduce Toolformer , a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "We introduce Toolformer , a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction."
+        }
+      ]
+    },
+    {
+      "id": "src_57a6127f412a",
+      "title": "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
+      "url": "https://arxiv.org/abs/2303.17580",
+      "source_type": "paper",
+      "citation": "Shen, Yongliang; Song, Kaitao; Tan, Xu; Li, Dongsheng; Lu, Weiming; Zhuang, Yueting (2023). HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face. https://arxiv.org/abs/2303.17580",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Shen, Yongliang",
+        "Song, Kaitao",
+        "Tan, Xu",
+        "Li, Dongsheng",
+        "Lu, Weiming",
+        "Zhuang, Yueting"
+      ],
+      "summary": "Abstract page for arXiv paper 2303.17580: HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
+      "contributions": [
+        "we present HuggingGPT, an LLM-powered agent that leverages LLMs (e."
+      ],
+      "claims": [
+        "we present HuggingGPT, an LLM-powered agent that leverages LLMs (e."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "we present HuggingGPT, an LLM-powered agent that leverages LLMs (e."
+        }
+      ]
+    },
+    {
+      "id": "src_fab8a7e15294",
+      "title": "LLM+P: Empowering Large Language Models with Optimal Planning Proficiency",
+      "url": "https://arxiv.org/abs/2304.11477",
+      "source_type": "paper",
+      "citation": "Liu, Bo; Jiang, Yuqian; Zhang, Xiaohan; Liu, Qiang; Zhang, Shiqi; Biswas, Joydeep; Stone, Peter (2023). LLM+P: Empowering Large Language Models with Optimal Planning Proficiency. https://arxiv.org/abs/2304.11477",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Liu, Bo",
+        "Jiang, Yuqian",
+        "Zhang, Xiaohan",
+        "Liu, Qiang",
+        "Zhang, Shiqi",
+        "Biswas, Joydeep"
+      ],
+      "summary": "Large language models (LLMs) have demonstrated remarkable zero-shot generalization abilities: state-of-the-art chatbots can provide plausible answers to many common questions that arise in daily life. However, so far, LLMs cannot reliably solve long-horizon planning problems. By contrast, classical planners, once a pro...",
+      "contributions": [
+        "Large language models (LLMs) have demonstrated remarkable zero-shot generalization abilities: state-of-the-art chatbots can provide plausible answers to many common questions that arise in daily life. However, so far, LLMs cannot reliably solve long-horizon planning problems. By contrast, classical planners, once a pro..."
+      ],
+      "claims": [
+        "Large language models (LLMs) have demonstrated remarkable zero-shot generalization abilities: state-of-the-art chatbots can provide plausible answers to many common questions that arise in daily life. However, so far, LLMs cannot reliably solve long-horizon planning problems. By contrast, classical planners, once a pro..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large language models (LLMs) have demonstrated remarkable zero-shot generalization abilities: state-of-the-art chatbots can provide plausible answers to many common questions that arise in daily life. However, so far, LL..."
+        }
+      ]
+    },
+    {
+      "id": "src_d2c123e2329d",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "url": "https://arxiv.org/abs/2305.10601",
+      "source_type": "paper",
+      "citation": "Yao, Shunyu; Yu, Dian; Zhao, Jeffrey; Shafran, Izhak; Griffiths, Thomas L.; Cao, Yuan; Narasimhan, Karthik (2023). Tree of Thoughts: Deliberate Problem Solving with Large Language Models. https://arxiv.org/abs/2305.10601",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Yao, Shunyu",
+        "Yu, Dian",
+        "Zhao, Jeffrey",
+        "Shafran, Izhak",
+        "Griffiths, Thomas L.",
+        "Cao, Yuan"
+      ],
+      "summary": "Abstract page for arXiv paper 2305.10601: Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "contributions": [
+        "we propose three new problems that challenge existing LM inference methods even with the state-of-the-art language model, GPT-4 [ 23 ] : Game of 24, Creative Writing, and Crosswords (Table 1 )."
+      ],
+      "claims": [
+        "we propose three new problems that challenge existing LM inference methods even with the state-of-the-art language model, GPT-4 [ 23 ] : Game of 24, Creative Writing, and Crosswords (Table 1 )."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "we propose three new problems that challenge existing LM inference methods even with the state-of-the-art language model, GPT-4 [ 23 ] : Game of 24, Creative Writing, and Crosswords (Table 1 )."
+        }
+      ]
+    },
+    {
+      "id": "src_11400d800724",
+      "title": "Gorilla: Large Language Model Connected with Massive APIs",
+      "url": "https://arxiv.org/abs/2305.15334",
+      "source_type": "paper",
+      "citation": "Patil, Shishir G.; Zhang, Tianjun; Wang, Xin; Gonzalez, Joseph E. (2023). Gorilla: Large Language Model Connected with Massive APIs. https://arxiv.org/abs/2305.15334",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Patil, Shishir G.",
+        "Zhang, Tianjun",
+        "Wang, Xin",
+        "Gonzalez, Joseph E."
+      ],
+      "summary": "Large Language Models (LLMs) have seen an impressive wave of advances recently, with models now excelling in a variety of tasks, such as mathematical reasoning and program synthesis. However, their potential to effectively use tools via API calls remains unfulfilled. This is a challenging task even for today's state-of...",
+      "contributions": [
+        "Large Language Models (LLMs) have seen an impressive wave of advances recently, with models now excelling in a variety of tasks, such as mathematical reasoning and program synthesis. However, their potential to effectively use tools via API calls remains unfulfilled. This is a challenging task even for today's state-of..."
+      ],
+      "claims": [
+        "Large Language Models (LLMs) have seen an impressive wave of advances recently, with models now excelling in a variety of tasks, such as mathematical reasoning and program synthesis. However, their potential to effectively use tools via API calls remains unfulfilled. This is a challenging task even for today's state-of..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large Language Models (LLMs) have seen an impressive wave of advances recently, with models now excelling in a variety of tasks, such as mathematical reasoning and program synthesis. However, their potential to effective..."
+        }
+      ]
+    },
+    {
+      "id": "src_1977ace3e0de",
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "url": "https://arxiv.org/abs/2305.16291",
+      "source_type": "paper",
+      "citation": "Wang, Guanzhi; Xie, Yuqi; Jiang, Yunfan; Mandlekar, Ajay; Xiao, Chaowei; Zhu, Yuke; Fan, Linxi; Anandkumar, Anima (2023). Voyager: An Open-Ended Embodied Agent with Large Language Models. https://arxiv.org/abs/2305.16291",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Wang, Guanzhi",
+        "Xie, Yuqi",
+        "Jiang, Yunfan",
+        "Mandlekar, Ajay",
+        "Xiao, Chaowei",
+        "Zhu, Yuke"
+      ],
+      "summary": "Abstract page for arXiv paper 2305.16291: Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "contributions": [
+        "We introduce Voyager , the first LLM-powered embodied lifelong learning agent in Minecraft that continuously explores the world, acquires diverse skills, and makes novel discoveries without human intervention."
+      ],
+      "claims": [
+        "We introduce Voyager , the first LLM-powered embodied lifelong learning agent in Minecraft that continuously explores the world, acquires diverse skills, and makes novel discoveries without human intervention."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "We introduce Voyager , the first LLM-powered embodied lifelong learning agent in Minecraft that continuously explores the world, acquires diverse skills, and makes novel discoveries without human intervention."
+        }
+      ]
+    },
+    {
+      "id": "src_1bb96f4eca55",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "url": "https://arxiv.org/abs/2308.03688",
+      "source_type": "paper",
+      "citation": "Liu, Xiao; Yu, Hao; Zhang, Hanchen; Xu, Yifan; Lei, Xuanyu; Lai, Hanyu; Gu, Yu; Ding, Hangliang; Men, Kaiwen; Yang, Kejuan; Zhang, Shudan; Deng, Xiang; Zeng, Aohan; Du, Zhengxiao; Zhang, Chenhui; Shen, Sheng; Zhang, Tianjun; Su, Yu; Sun, Hu...",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Liu, Xiao",
+        "Yu, Hao",
+        "Zhang, Hanchen",
+        "Xu, Yifan",
+        "Lei, Xuanyu",
+        "Lai, Hanyu"
+      ],
+      "summary": "The potential of Large Language Model (LLM) as agents has been widely acknowledged recently. Thus, there is an urgent need to quantitatively \\textit{evaluate LLMs as agents} on challenging tasks in interactive environments. We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to...",
+      "contributions": [
+        "The potential of Large Language Model (LLM) as agents has been widely acknowledged recently. Thus, there is an urgent need to quantitatively \\textit{evaluate LLMs as agents} on challenging tasks in interactive environments. We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to..."
+      ],
+      "claims": [
+        "The potential of Large Language Model (LLM) as agents has been widely acknowledged recently. Thus, there is an urgent need to quantitatively \\textit{evaluate LLMs as agents} on challenging tasks in interactive environments. We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "The potential of Large Language Model (LLM) as agents has been widely acknowledged recently. Thus, there is an urgent need to quantitatively \\textit{evaluate LLMs as agents} on challenging tasks in interactive environmen..."
+        }
+      ]
+    },
+    {
+      "id": "src_7be0501cb1dc",
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "url": "https://arxiv.org/abs/2308.08155",
+      "source_type": "paper",
+      "citation": "Wu, Qingyun; Bansal, Gagan; Zhang, Jieyu; Wu, Yiran; Li, Beibin; Zhu, Erkang; Jiang, Li; Zhang, Xiaoyun; Zhang, Shaokun; Liu, Jiale; Awadallah, Ahmed Hassan; White, Ryen W; Burger, Doug; Wang, Chi (2023). AutoGen: Enabling Next-Gen LLM Appl...",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Wu, Qingyun",
+        "Bansal, Gagan",
+        "Zhang, Jieyu",
+        "Wu, Yiran",
+        "Li, Beibin",
+        "Zhu, Erkang"
+      ],
+      "summary": "Abstract page for arXiv paper 2308.08155: AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "contributions": [
+        "we present AutoGen , a generalized multi-agent conversation framework (Figure 1 ), based on the following new concepts."
+      ],
+      "claims": [
+        "we present AutoGen , a generalized multi-agent conversation framework (Figure 1 ), based on the following new concepts."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "we present AutoGen , a generalized multi-agent conversation framework (Figure 1 ), based on the following new concepts."
+        }
+      ]
+    },
+    {
+      "id": "src_3f9105492cf9",
+      "title": "Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+      "url": "https://arxiv.org/abs/2308.09687",
+      "source_type": "paper",
+      "citation": "Besta, Maciej; Blach, Nils; Kubicek, Ales; Gerstenberger, Robert; Podstawski, Michal; Gianinazzi, Lukas; Gajda, Joanna; Lehmann, Tomasz; Niewiadomski, Hubert; Nyczyk, Piotr; Hoefler, Torsten (2023). Graph of Thoughts: Solving Elaborate Prob...",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Besta, Maciej",
+        "Blach, Nils",
+        "Kubicek, Ales",
+        "Gerstenberger, Robert",
+        "Podstawski, Michal",
+        "Gianinazzi, Lukas"
+      ],
+      "summary": "Abstract page for arXiv paper 2308.09687: Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+      "contributions": [
+        "We introduce Graph of Thoughts (GoT): a framework that advances prompting capabilities in large language models (LLMs) beyond those offered by paradigms such as Chain-of-Thought or Tree of Thoughts (ToT)."
+      ],
+      "claims": [
+        "We introduce Graph of Thoughts (GoT): a framework that advances prompting capabilities in large language models (LLMs) beyond those offered by paradigms such as Chain-of-Thought or Tree of Thoughts (ToT)."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "We introduce Graph of Thoughts (GoT): a framework that advances prompting capabilities in large language models (LLMs) beyond those offered by paradigms such as Chain-of-Thought or Tree of Thoughts (ToT)."
+        }
+      ]
+    },
+    {
+      "id": "src_23021c8a5f6c",
+      "title": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+      "url": "https://arxiv.org/abs/2310.03714",
+      "source_type": "paper",
+      "citation": "Khattab, Omar; Singhvi, Arnav; Maheshwari, Paridhi; Zhang, Zhiyuan; Santhanam, Keshav; Vardhamanan, Sri; Haq, Saiful; Sharma, Ashutosh; Joshi, Thomas T.; Moazam, Hanna; Miller, Heather; Zaharia, Matei; Potts, Christopher (2023). DSPy: Compi...",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Khattab, Omar",
+        "Singhvi, Arnav",
+        "Maheshwari, Paridhi",
+        "Zhang, Zhiyuan",
+        "Santhanam, Keshav",
+        "Vardhamanan, Sri"
+      ],
+      "summary": "Abstract page for arXiv paper 2310.03714: DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+      "contributions": [
+        "we introduce DSPy, a programming model that abstracts LM pipelines as text transformation graphs , i."
+      ],
+      "claims": [
+        "we introduce DSPy, a programming model that abstracts LM pipelines as text transformation graphs , i."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "we introduce DSPy, a programming model that abstracts LM pipelines as text transformation graphs , i."
+        }
+      ]
+    },
+    {
+      "id": "src_a8ab719bfa87",
+      "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models",
+      "url": "https://arxiv.org/abs/2310.04406",
+      "source_type": "paper",
+      "citation": "Zhou, Andy; Yan, Kai; Shlapentokh-Rothman, Michal; Wang, Haohan; Wang, Yu-Xiong (2023). Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models. https://arxiv.org/abs/2310.04406",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Zhou, Andy",
+        "Yan, Kai",
+        "Shlapentokh-Rothman, Michal",
+        "Wang, Haohan",
+        "Wang, Yu-Xiong"
+      ],
+      "summary": "While language models (LMs) have shown potential across a range of decision-making tasks, their reliance on simple acting processes limits their broad deployment as autonomous agents. In this paper, we introduce Language Agent Tree Search (LATS) -- the first general framework that synergizes the capabilities of LMs in...",
+      "contributions": [
+        "While language models (LMs) have shown potential across a range of decision-making tasks, their reliance on simple acting processes limits their broad deployment as autonomous agents. In this paper, we introduce Language Agent Tree Search (LATS) -- the first general framework that synergizes the capabilities of LMs in..."
+      ],
+      "claims": [
+        "While language models (LMs) have shown potential across a range of decision-making tasks, their reliance on simple acting processes limits their broad deployment as autonomous agents. In this paper, we introduce Language Agent Tree Search (LATS) -- the first general framework that synergizes the capabilities of LMs in..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "While language models (LMs) have shown potential across a range of decision-making tasks, their reliance on simple acting processes limits their broad deployment as autonomous agents. In this paper, we introduce Language..."
+        }
+      ]
+    },
+    {
+      "id": "src_e0cb42ccf284",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "source_type": "paper",
+      "citation": "Jimenez, Carlos E.; Yang, John; Wettig, Alexander; Yao, Shunyu; Pei, Kexin; Press, Ofir; Narasimhan, Karthik (2023). SWE-bench: Can Language Models Resolve Real-World GitHub Issues?. https://arxiv.org/abs/2310.06770",
+      "venue": "arXiv",
+      "year": 2023,
+      "authors": [
+        "Jimenez, Carlos E.",
+        "Yang, John",
+        "Wettig, Alexander",
+        "Yao, Shunyu",
+        "Pei, Kexin",
+        "Press, Ofir"
+      ],
+      "summary": "Language models have outpaced our ability to evaluate them effectively, but for their future development it is essential to study the frontier of their capabilities. We find real-world software engineering to be a rich, sustainable, and challenging testbed for evaluating the next generation of language models. To this...",
+      "contributions": [
+        "Language models have outpaced our ability to evaluate them effectively, but for their future development it is essential to study the frontier of their capabilities. We find real-world software engineering to be a rich, sustainable, and challenging testbed for evaluating the next generation of language models. To this..."
+      ],
+      "claims": [
+        "Language models have outpaced our ability to evaluate them effectively, but for their future development it is essential to study the frontier of their capabilities. We find real-world software engineering to be a rich, sustainable, and challenging testbed for evaluating the next generation of language models. To this..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Language models have outpaced our ability to evaluate them effectively, but for their future development it is essential to study the frontier of their capabilities. We find real-world software engineering to be a rich,..."
+        }
+      ]
+    },
+    {
+      "id": "src_82d98f4e68f9",
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "url": "https://arxiv.org/abs/2401.07324",
+      "source_type": "paper",
+      "citation": "Weizhou Shen; Chenliang Li; Hongzhan Chen; Ming Yan; Xiaojun Quan; Hehong Chen; Ji Zhang; Fei Huang (2024). Small LLMs Are Weak Tool Learners: A Multi-LLM Agent. https://arxiv.org/abs/2401.07324",
+      "year": 2024,
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen"
+      ],
+      "summary": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion. The challenge of tool use demands that LLMs not only understand user queries and generate answers acc...",
+      "contributions": [
+        "To overcome these challenges, we propose a novel approach that decomposes the aforementioned capabilities into a planner, caller, and summarizer.",
+        "To effectively train this framework, we introduce a two-stage training paradigm."
+      ],
+      "limitations": [
+        "The challenge of tool use demands that LLMs not only understand user queries and generate answers accurately but also excel in task planning, tool invocation, and result summarization.",
+        "While traditional works focus on training a single LLM with all these capabilities, performance limitations become apparent, particularly with smaller models.",
+        "To overcome these challenges, we propose a novel approach that decomposes the aforementioned capabilities into a planner, caller, and summarizer."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To overcome these challenges, we propose a novel approach that decomposes the aforementioned capabilities into a planner, caller, and summarizer."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Evaluation across various tool-use benchmarks illustrates that our proposed multi-LLM framework surpasses the traditional single-LLM approach, highlighting its efficacy and advantages in tool learning."
+        }
+      ]
+    },
+    {
+      "id": "src_b2199aad751f",
+      "title": "SymbolicAI: A framework for logic-based approaches combining generative models and solvers",
+      "url": "https://arxiv.org/abs/2402.00854",
+      "source_type": "paper",
+      "citation": "Marius-Constantin Dinu; Claudiu Leoveanu-Condrei; Markus Holzleitner; Werner Zellinger; Sepp Hochreiter (2024). SymbolicAI: A framework for logic-based approaches combining generative models and solvers. https://arxiv.org/abs/2402.00854",
+      "year": 2024,
+      "authors": [
+        "Marius-Constantin Dinu",
+        "Claudiu Leoveanu-Condrei",
+        "Markus Holzleitner",
+        "Werner Zellinger",
+        "Sepp Hochreiter"
+      ],
+      "summary": "Introduces SymbolicAI as a modular neuro-symbolic framework and VERTEX trajectory cross-similarity score for multi-step workflow evaluation.",
+      "assumptions": [
+        "LLMs can operate as semantic parsers for natural and formal instructions.",
+        "Trajectory-level node distribution comparisons can evaluate workflow quality."
+      ],
+      "contributions": [
+        "Defines SymbolicAI operations for compositional multi-modal workflows.",
+        "Introduces VERTEX score for trajectory-aware quality evaluation.",
+        "Presents benchmark workflows and links framework and benchmark code."
+      ],
+      "claims": [
+        "Solver-augmented compositional workflows can improve explainability and task alignment."
+      ],
+      "conclusions": [
+        "Symbolic and generative components can be unified in practical computational graphs."
+      ],
+      "limitations": [
+        "Chunked stream processing can lose shared context across chunks."
+      ],
+      "future_work": [
+        "Extend benchmark tasks and solver integrations across broader domains."
+      ],
+      "key_equations": [
+        "\\mathcal{D}(\\mathbb{P}_{gen},\\mathbb{P}_{ref})"
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "equation",
+          "locator": "Section 6",
+          "content": "\\mathcal{D}(\\mathbb{P}_{gen},\\mathbb{P}_{ref})"
+        }
+      ]
+    },
+    {
+      "id": "src_a12ff844ce1b",
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "url": "https://arxiv.org/abs/2402.01030",
+      "source_type": "paper",
+      "citation": "Wang, Xingyao; Chen, Yangyi; Yuan, Lifan; Zhang, Yizhe; Li, Yunzhu; Peng, Hao; Ji, Heng (2024). Executable Code Actions Elicit Better LLM Agents. https://arxiv.org/abs/2402.01030",
+      "venue": "arXiv",
+      "year": 2024,
+      "authors": [
+        "Wang, Xingyao",
+        "Chen, Yangyi",
+        "Yuan, Lifan",
+        "Zhang, Yizhe",
+        "Li, Yunzhu",
+        "Peng, Hao"
+      ],
+      "summary": "Abstract page for arXiv paper 2402.01030: Executable Code Actions Elicit Better LLM Agents",
+      "contributions": [
+        "We present results in Tab."
+      ],
+      "claims": [
+        "We present results in Tab."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract/full-text",
+          "content": "We present results in Tab."
+        }
+      ]
+    },
+    {
+      "id": "src_01fdaa0fb2ad",
+      "title": "TravelPlanner: A Benchmark for Real-World Planning with Language Agents",
+      "url": "https://arxiv.org/abs/2402.01622",
+      "source_type": "paper",
+      "citation": "Jian Xie; Kai Zhang; Jiangjie Chen; Tinghui Zhu; Renze Lou; Yuandong Tian; Yanghua Xiao; Yu Su (2024). TravelPlanner: A Benchmark for Real-World Planning with Language Agents. https://arxiv.org/abs/2402.01622",
+      "year": 2024,
+      "authors": [
+        "Jian Xie",
+        "Kai Zhang",
+        "Jiangjie Chen",
+        "Tinghui Zhu",
+        "Renze Lou",
+        "Yuandong Tian"
+      ],
+      "summary": "Planning has been part of the core pursuit for artificial intelligence since its conception, but earlier AI agents mostly focused on constrained settings because many of the cognitive substrates necessary for human-level planning have been lacking. Recently, language agents powered by large language models (LLMs) have...",
+      "contributions": [
+        "To advance this investigation, we propose TravelPlanner, a new planning benchmark that focuses on travel planning, a common real-world planning scenario."
+      ],
+      "claims": [
+        "Recently, language agents powered by large language models (LLMs) have shown interesting capabilities such as tool use and reasoning.",
+        "Comprehensive evaluations show that the current language agents are not yet capable of handling such complex planning tasks-even GPT-4 only achieves a success rate of 0.6%."
+      ],
+      "conclusions": [
+        "Recently, language agents powered by large language models (LLMs) have shown interesting capabilities such as tool use and reasoning.",
+        "Comprehensive evaluations show that the current language agents are not yet capable of handling such complex planning tasks-even GPT-4 only achieves a success rate of 0.6%."
+      ],
+      "limitations": [
+        "However, we note that the mere possibility for language agents to tackle such a complex problem is in itself non-trivial progress."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To advance this investigation, we propose TravelPlanner, a new planning benchmark that focuses on travel planning, a common real-world planning scenario."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "To advance this investigation, we propose TravelPlanner, a new planning benchmark that focuses on travel planning, a common real-world planning scenario."
+        }
+      ]
+    },
+    {
+      "id": "src_2f97a367b96e",
+      "title": "Self-Discover: Large Language Models Self-Compose Reasoning Structures",
+      "url": "https://arxiv.org/abs/2402.03620",
+      "source_type": "paper",
+      "citation": "Pei Zhou; Jay Pujara; Xiang Ren; Xinyun Chen; Heng-Tze Cheng; Quoc V. Le; Ed H.; Denny Zhou; Swaroop Mishra; Huaixiu Zheng (2024). Self-Discover: Large Language Models Self-Compose Reasoning Structures. https://arxiv.org/abs/2402.03620",
+      "year": 2024,
+      "authors": [
+        "Pei Zhou",
+        "Jay Pujara",
+        "Xiang Ren",
+        "Xinyun Chen",
+        "Heng-Tze Cheng",
+        "Quoc V. Le"
+      ],
+      "summary": "We introduce SELF-DISCOVER, a general framework for LLMs to self-discover the task-intrinsic reasoning structures to tackle complex reasoning problems that are challenging for typical prompting methods. Core to the framework is a self-discovery process where LLMs select multiple atomic reasoning modules such as critica...",
+      "contributions": [
+        "We introduce SELF-DISCOVER, a general framework for LLMs to self-discover the task-intrinsic reasoning structures to tackle complex reasoning problems that are challenging for typical prompting methods."
+      ],
+      "claims": [
+        "SELF-DISCOVER substantially improves GPT-4 and PaLM 2's performance on challenging reasoning benchmarks such as BigBench-Hard, grounded agent reasoning, and MATH, by as much as 32% compared to Chain of Thought (CoT).",
+        "Furthermore, SELF-DISCOVER outperforms inference-intensive methods such as CoT-Self-Consistency by more than 20%, while requiring 10-40x fewer inference compute.",
+        "Finally, we show that the self-discovered reasoning structures are universally applicable across model families: from PaLM 2-L to GPT-4, and from GPT-4 to Llama2, and share commonalities with human reasoning patterns."
+      ],
+      "conclusions": [
+        "SELF-DISCOVER substantially improves GPT-4 and PaLM 2's performance on challenging reasoning benchmarks such as BigBench-Hard, grounded agent reasoning, and MATH, by as much as 32% compared to Chain of Thought (CoT).",
+        "Furthermore, SELF-DISCOVER outperforms inference-intensive methods such as CoT-Self-Consistency by more than 20%, while requiring 10-40x fewer inference compute."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "We introduce SELF-DISCOVER, a general framework for LLMs to self-discover the task-intrinsic reasoning structures to tackle complex reasoning problems that are challenging for typical prompting methods."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "SELF-DISCOVER substantially improves GPT-4 and PaLM 2's performance on challenging reasoning benchmarks such as BigBench-Hard, grounded agent reasoning, and MATH, by as much as 32% compared to Chain of Thought (CoT)."
+        }
+      ]
+    },
+    {
+      "id": "src_9288c207bf56",
+      "title": "Data Interpreter: An LLM Agent For Data Science",
+      "url": "https://arxiv.org/abs/2402.18679",
+      "source_type": "paper",
+      "citation": "Hong, Sirui; Lin, Yizhang; Liu, Bang; Liu, Bangbang; Wu, Binhao; Zhang, Ceyao; Wei, Chenxing; Li, Danyang; Chen, Jiaqi; Zhang, Jiayi; Wang, Jinlin; Zhang, Li; Zhang, Lingyao; Yang, Min; Zhuge, Mingchen; Guo, Taicheng; Zhou, Tuo; Tao, Wei; T...",
+      "venue": "arXiv",
+      "year": 2024,
+      "authors": [
+        "Hong, Sirui",
+        "Lin, Yizhang",
+        "Liu, Bang",
+        "Liu, Bangbang",
+        "Wu, Binhao",
+        "Zhang, Ceyao"
+      ],
+      "summary": "Large Language Model (LLM)-based agents have shown effectiveness across many applications. However, their use in data science scenarios requiring solving long-term interconnected tasks, dynamic data adjustments and domain expertise remains challenging. Previous approaches primarily focus on individual tasks, making it...",
+      "contributions": [
+        "Large Language Model (LLM)-based agents have shown effectiveness across many applications. However, their use in data science scenarios requiring solving long-term interconnected tasks, dynamic data adjustments and domain expertise remains challenging. Previous approaches primarily focus on individual tasks, making it..."
+      ],
+      "claims": [
+        "Large Language Model (LLM)-based agents have shown effectiveness across many applications. However, their use in data science scenarios requiring solving long-term interconnected tasks, dynamic data adjustments and domain expertise remains challenging. Previous approaches primarily focus on individual tasks, making it..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large Language Model (LLM)-based agents have shown effectiveness across many applications. However, their use in data science scenarios requiring solving long-term interconnected tasks, dynamic data adjustments and domai..."
+        }
+      ]
+    },
+    {
+      "id": "src_4483461cffa2",
+      "title": "m&amp;m's: A Benchmark to Evaluate Tool-Use for multi-step multi-modal Tasks",
+      "url": "https://arxiv.org/abs/2403.11085",
+      "source_type": "paper",
+      "citation": "Zixian Ma; Weikai Huang; Jieyu Zhang; Tanmay Gupta; Ranjay Krishna (2024). m&amp;m's: A Benchmark to Evaluate Tool-Use for multi-step multi-modal Tasks. https://arxiv.org/abs/2403.11085",
+      "year": 2024,
+      "authors": [
+        "Zixian Ma",
+        "Weikai Huang",
+        "Jieyu Zhang",
+        "Tanmay Gupta",
+        "Ranjay Krishna"
+      ],
+      "summary": "Real-world multi-modal problems are rarely solved by a single machine learning model, and often require multi-step computational plans that involve stitching several models. Tool-augmented LLMs hold tremendous promise for automating the generation of such computational plans.",
+      "contributions": [
+        "To answer these questions and more, we introduce m&amp;m's: a benchmark containing 4K+ multi-step multi-modal tasks involving 33 tools that include multi-modal models, (free) public APIs, and image processing modules."
+      ],
+      "claims": [
+        "Does feedback improve planning?"
+      ],
+      "conclusions": [
+        "Does feedback improve planning?"
+      ],
+      "limitations": [
+        "However, the lack of standardized benchmarks for evaluating LLMs as planners for multi-step multi-modal tasks has prevented a systematic study of planner design decisions."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To answer these questions and more, we introduce m&amp;m's: a benchmark containing 4K+ multi-step multi-modal tasks involving 33 tools that include multi-modal models, (free) public APIs, and image processing modules."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "However, the lack of standardized benchmarks for evaluating LLMs as planners for multi-step multi-modal tasks has prevented a systematic study of planner design decisions."
+        }
+      ]
+    },
+    {
+      "id": "src_139ff817eb0e",
+      "title": "MedAgentBench: A Realistic Virtual EHR Environment to Benchmark Medical LLM Agents",
+      "url": "https://arxiv.org/abs/2501.14654",
+      "source_type": "paper",
+      "citation": "Yixing Jiang; Kameron Collin Black; Gloria Geng; Daniel J. Park; Zou, James; Andrew Y. Ng; Jonathan Chen (2025). MedAgentBench: A Realistic Virtual EHR Environment to Benchmark Medical LLM Agents. https://arxiv.org/abs/2501.14654",
+      "year": 2025,
+      "authors": [
+        "Yixing Jiang",
+        "Kameron Collin Black",
+        "Gloria Geng",
+        "Daniel J. Park",
+        "Zou, James",
+        "Andrew Y. Ng"
+      ],
+      "summary": "Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents thereby surpassing their traditional role as chatbots. These agents can leverage their planning and tool utilization capabilities to address tasks specified at a high level.",
+      "contributions": [
+        "To address this gap, we introduce MedAgentBench, a broad evaluation suite designed to assess the agent capabilities of large language models within medical records contexts."
+      ],
+      "claims": [
+        "Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents thereby surpassing their traditional role as chatbots.",
+        "However, there is still substantial space for improvement which gives the community a next direction to optimize.",
+        "MedAgentBench establishes this and is publicly available at https://github.com/stanfordmlgroup/MedAgentBench , offering a valuable framework for model developers to track progress and drive continuous improvements in the agent capabilities of large language models within the medical domain."
+      ],
+      "conclusions": [
+        "Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents thereby surpassing their traditional role as chatbots.",
+        "However, there is still substantial space for improvement which gives the community a next direction to optimize."
+      ],
+      "limitations": [
+        "However, a standardized dataset to benchmark the agent capabilities of LLMs in medical applications is currently lacking, making the evaluation of LLMs on complex tasks in interactive healthcare environments challenging.",
+        "However, there is still substantial space for improvement which gives the community a next direction to optimize."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To address this gap, we introduce MedAgentBench, a broad evaluation suite designed to assess the agent capabilities of large language models within medical records contexts."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "However, a standardized dataset to benchmark the agent capabilities of LLMs in medical applications is currently lacking, making the evaluation of LLMs on complex tasks in interactive healthcare environments challenging."
+        }
+      ]
+    },
+    {
+      "id": "src_932349758ddc",
+      "title": "Advancing Reasoning in Large Language Models: Promising Methods and Approaches",
+      "url": "https://arxiv.org/abs/2502.03671",
+      "source_type": "paper",
+      "citation": "Avinash Patil; Jadon, Aryan (2025). Advancing Reasoning in Large Language Models: Promising Methods and Approaches. https://arxiv.org/abs/2502.03671",
+      "year": 2025,
+      "authors": [
+        "Avinash Patil",
+        "Jadon, Aryan"
+      ],
+      "summary": "Large Language Models (LLMs) have succeeded remarkably in various natural language processing (NLP) tasks, yet their reasoning capabilities remain a fundamental challenge. While LLMs exhibit impressive fluency and factual recall, their ability to perform complex reasoning-spanning logical deduction, mathematical proble...",
+      "contributions": [
+        "Large Language Models (LLMs) have succeeded remarkably in various natural language processing (NLP) tasks, yet their reasoning capabilities remain a fundamental challenge."
+      ],
+      "limitations": [
+        "Large Language Models (LLMs) have succeeded remarkably in various natural language processing (NLP) tasks, yet their reasoning capabilities remain a fundamental challenge.",
+        "Additionally, we explore evaluation frameworks used to assess reasoning in LLMs and highlight open challenges, such as hallucinations, robustness, and reasoning generalization across diverse tasks."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large Language Models (LLMs) have succeeded remarkably in various natural language processing (NLP) tasks, yet their reasoning capabilities remain a fundamental challenge."
+        }
+      ]
+    },
+    {
+      "id": "src_865b0aa37ef4",
+      "title": "Logical Reasoning in Large Language Models: A Survey",
+      "url": "https://arxiv.org/abs/2502.09100",
+      "source_type": "paper",
+      "citation": "Hanmeng Liu; Zhizhang Fu; Mengru Ding; Ruoxi Ning; Chaoli Zhang; Xiaozhang Liu; Yue Zhang (2025). Logical Reasoning in Large Language Models: A Survey. https://arxiv.org/abs/2502.09100",
+      "year": 2025,
+      "authors": [
+        "Hanmeng Liu",
+        "Zhizhang Fu",
+        "Mengru Ding",
+        "Ruoxi Ning",
+        "Chaoli Zhang",
+        "Xiaozhang Liu"
+      ],
+      "summary": "With the emergence of advanced reasoning models like OpenAI o3 and DeepSeek-R1, large language models (LLMs) have demonstrated remarkable reasoning capabilities. However, their ability to perform rigorous logical reasoning remains an open question.",
+      "contributions": [
+        "With the emergence of advanced reasoning models like OpenAI o3 and DeepSeek-R1, large language models (LLMs) have demonstrated remarkable reasoning capabilities."
+      ],
+      "claims": [
+        "With the emergence of advanced reasoning models like OpenAI o3 and DeepSeek-R1, large language models (LLMs) have demonstrated remarkable reasoning capabilities."
+      ],
+      "conclusions": [
+        "With the emergence of advanced reasoning models like OpenAI o3 and DeepSeek-R1, large language models (LLMs) have demonstrated remarkable reasoning capabilities."
+      ],
+      "limitations": [
+        "However, their ability to perform rigorous logical reasoning remains an open question."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "With the emergence of advanced reasoning models like OpenAI o3 and DeepSeek-R1, large language models (LLMs) have demonstrated remarkable reasoning capabilities."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "It outlines the scope of logical reasoning in LLMs, its theoretical foundations, and the benchmarks used to evaluate reasoning proficiency."
+        }
+      ]
+    },
+    {
+      "id": "src_28680141c40f",
+      "title": "Large Language Models-Aided Program Debloating",
+      "url": "https://arxiv.org/abs/2503.08969",
+      "source_type": "paper",
+      "citation": "Bo Lin; Shangwen Wang; Yihao Qin; Liqian Chen; Xiaoguang Mao (2025). Large Language Models-Aided Program Debloating. https://arxiv.org/abs/2503.08969",
+      "year": 2025,
+      "authors": [
+        "Bo Lin",
+        "Shangwen Wang",
+        "Yihao Qin",
+        "Liqian Chen",
+        "Xiaoguang Mao"
+      ],
+      "summary": "As software grows in complexity to accommodate diverse features and platforms, software bloating has emerged as a significant challenge, adversely affecting performance and security. However, existing approaches inadequately address the dual objectives of debloating: maintaining functionality by preserving essential fe...",
+      "contributions": [
+        "To address these limitations, we propose LEADER, a program debloating framework enhanced by Large Language Models (LLMs), which leverages their semantic understanding, generative capabilities, and decision-making strengths."
+      ],
+      "claims": [
+        "Extensive evaluations on widely used benchmarks demonstrate the efficacy of LEADER.",
+        "These results demonstrate that LEADER surpasses the state-of-the-art tool CovA in functionality and security."
+      ],
+      "conclusions": [
+        "Extensive evaluations on widely used benchmarks demonstrate the efficacy of LEADER.",
+        "These results demonstrate that LEADER surpasses the state-of-the-art tool CovA in functionality and security."
+      ],
+      "limitations": [
+        "As software grows in complexity to accommodate diverse features and platforms, software bloating has emerged as a significant challenge, adversely affecting performance and security.",
+        "However, existing approaches inadequately address the dual objectives of debloating: maintaining functionality by preserving essential features and enhancing security by reducing security issues.",
+        "However, these approaches frequently overfit provided inputs, leading to functionality loss and potential security vulnerabilities."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To address these limitations, we propose LEADER, a program debloating framework enhanced by Large Language Models (LLMs), which leverages their semantic understanding, generative capabilities, and decision-making strengt..."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Extensive evaluations on widely used benchmarks demonstrate the efficacy of LEADER."
+        }
+      ]
+    },
+    {
+      "id": "src_2dddcffecec1",
+      "title": "Survey on Evaluation of LLM-based Agents",
+      "url": "https://arxiv.org/abs/2503.16416",
+      "source_type": "paper",
+      "citation": "Asaf Yehudai; Lilach Eden; Alan Li; Guy Uziel; Yilun Zhao; Roy Bar-Haim; Arman Cohan; Michal Shmueli-Scheuer (2025). Survey on Evaluation of LLM-based Agents. https://arxiv.org/abs/2503.16416",
+      "year": 2025,
+      "authors": [
+        "Asaf Yehudai",
+        "Lilach Eden",
+        "Alan Li",
+        "Guy Uziel",
+        "Yilun Zhao",
+        "Roy Bar-Haim"
+      ],
+      "summary": "The emergence of LLM-based agents represents a paradigm shift in AI, enabling autonomous systems to plan, reason, use tools, and maintain memory while interacting with dynamic environments. This paper provides the first comprehensive survey of evaluation methodologies for these increasingly capable agents.",
+      "contributions": [
+        "This paper provides the first comprehensive survey of evaluation methodologies for these increasingly capable agents."
+      ],
+      "limitations": [
+        "This survey maps the rapidly evolving landscape of agent evaluation, reveals the emerging trends in the field, identifies current limitations, and proposes directions for future research."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "This paper provides the first comprehensive survey of evaluation methodologies for these increasingly capable agents."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "We systematically analyze evaluation benchmarks and frameworks across four critical dimensions: (1) fundamental agent capabilities, including planning, tool use, self-reflection, and memory; (2) application-specific benc..."
+        }
+      ]
+    },
+    {
+      "id": "src_4a4f020dcb77",
+      "title": "OR-Toolformer: Modeling and Solving Operations Research Problems with Tool Augmented Large Language Models",
+      "url": "https://arxiv.org/abs/2510.01253",
+      "source_type": "paper",
+      "citation": "Jindong Zhang; Jialong Zhou; Chuang Liu (2025). OR-Toolformer: Modeling and Solving Operations Research Problems with Tool Augmented Large Language Models. https://arxiv.org/abs/2510.01253",
+      "year": 2025,
+      "authors": [
+        "Jindong Zhang",
+        "Jialong Zhou",
+        "Chuang Liu"
+      ],
+      "summary": "Large language models (LLMs) demonstrate strong mathematical reasoning, but reliance on closed-source APIs for OR tasks raises privacy concerns, and training open-source models from scratch incurs high compute costs. We introduce OR-Toolformer, which fine-tunes Llama-3.1-8B-Instruct with a semi-automatic data synthesis...",
+      "contributions": [
+        "We introduce OR-Toolformer, which fine-tunes Llama-3.1-8B-Instruct with a semi-automatic data synthesis pipeline that generates diverse OR problem-answer pairs and augments the model with external solvers to produce API calls."
+      ],
+      "claims": [
+        "Large language models (LLMs) demonstrate strong mathematical reasoning, but reliance on closed-source APIs for OR tasks raises privacy concerns, and training open-source models from scratch incurs high compute costs.",
+        "In zero-shot evaluation on two unseen OR problem types, it attains 54% average accuracy, a 21 percentage-point improvement over the strongest baseline."
+      ],
+      "conclusions": [
+        "Large language models (LLMs) demonstrate strong mathematical reasoning, but reliance on closed-source APIs for OR tasks raises privacy concerns, and training open-source models from scratch incurs high compute costs.",
+        "In zero-shot evaluation on two unseen OR problem types, it attains 54% average accuracy, a 21 percentage-point improvement over the strongest baseline."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "We introduce OR-Toolformer, which fine-tunes Llama-3.1-8B-Instruct with a semi-automatic data synthesis pipeline that generates diverse OR problem-answer pairs and augments the model with external solvers to produce API..."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "On three of four standard benchmarks, OR-Toolformer achieves up to 80.1% execution accuracy, exceeding size-matched baselines by over 4.3%."
+        }
+      ]
+    },
+    {
+      "id": "src_a2e0d276b567",
+      "title": "The Role of Foundation Models in Neuro-Symbolic Learning and Reasoning",
+      "url": "https://doi.org/10.1007/978-3-031-71167-1_5",
+      "source_type": "paper",
+      "citation": "Daniel Cunnington; Mark Law; Jorge M. Lobo; Alessandra Russo (2024). The Role of Foundation Models in Neuro-Symbolic Learning and Reasoning. https://doi.org/10.1007/978-3-031-71167-1_5",
+      "year": 2024,
+      "authors": [
+        "Daniel Cunnington",
+        "Mark Law",
+        "Jorge M. Lobo",
+        "Alessandra Russo"
+      ],
+      "summary": "The Role of Foundation Models in Neuro-Symbolic Learning and Reasoning studies LLM reasoning/agent workflows.",
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "content": "The Role of Foundation Models in Neuro-Symbolic Learning and Reasoning studies LLM reasoning/agent workflows."
+        }
+      ]
+    },
+    {
+      "id": "src_a9aaad226309",
+      "title": "From language to action: a review of large language models as autonomous agents and tool users",
+      "url": "https://doi.org/10.1007/s10462-025-11471-9",
+      "source_type": "paper",
+      "citation": "Sadia Sultana Chowa; Riasad Alvi; S M Asif Ur Rahman; Md Abdur Rahman; Mohaimenul Azam Khan Raiaan; Md Rafiqul Islam; Mukhtar Hussain; Sami Azam (2026). From language to action: a review of large language models as autonomous agents and too...",
+      "year": 2026,
+      "authors": [
+        "Sadia Sultana Chowa",
+        "Riasad Alvi",
+        "S M Asif Ur Rahman",
+        "Md Abdur Rahman",
+        "Mohaimenul Azam Khan Raiaan",
+        "Md Rafiqul Islam"
+      ],
+      "summary": "The pursuit of human-level artificial intelligence (AI) has significantly advanced the development of autonomous agents and Large Language Models (LLMs). LLMs are now widely utilized as decision-making agents for their ability to interpret instructions, manage sequential tasks, and adapt through feedback.",
+      "contributions": [
+        "The pursuit of human-level artificial intelligence (AI) has significantly advanced the development of autonomous agents and Large Language Models (LLMs)."
+      ],
+      "claims": [
+        "In conducting this review, we have identified critical findings on verifiable reasoning of LLMs, the capacity for self-improvement, and the personalization of LLM-based agents."
+      ],
+      "conclusions": [
+        "In conducting this review, we have identified critical findings on verifiable reasoning of LLMs, the capacity for self-improvement, and the personalization of LLM-based agents."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "The pursuit of human-level artificial intelligence (AI) has significantly advanced the development of autonomous agents and Large Language Models (LLMs)."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Furthermore, we have evaluated current benchmarks and assessment protocols and provided an analysis of 68 publicly available datasets to assess the performance of LLM-based agents in various tasks."
+        }
+      ]
+    },
+    {
+      "id": "src_182f1f480a7d",
+      "title": "When large language models meet personalization: perspectives of challenges and opportunities",
+      "url": "https://doi.org/10.1007/s11280-024-01276-1",
+      "source_type": "paper",
+      "citation": "Jing Chen; Zheng Liu; Xu Huang; Chenwang Wu; Qi Liu; Gangwei Jiang; Yuanhao Pu; Yuxuan Lei; Xiaolong Chen; Xingmei Wang; Kai Zheng; Defu Lian; Enhong Chen (2024). When large language models meet personalization: perspectives of challenges a...",
+      "year": 2024,
+      "authors": [
+        "Jing Chen",
+        "Zheng Liu",
+        "Xu Huang",
+        "Chenwang Wu",
+        "Qi Liu",
+        "Gangwei Jiang"
+      ],
+      "summary": "Abstract The advent of large language models marks a revolutionary breakthrough in artificial intelligence. With the unprecedented scale of training and model parameters, the capability of large language models has been dramatically improved, leading to human-like performances in understanding, language synthesizing, c...",
+      "contributions": [
+        "Abstract The advent of large language models marks a revolutionary breakthrough in artificial intelligence."
+      ],
+      "claims": [
+        "With the unprecedented scale of training and model parameters, the capability of large language models has been dramatically improved, leading to human-like performances in understanding, language synthesizing, common-sense reasoning, etc."
+      ],
+      "conclusions": [
+        "With the unprecedented scale of training and model parameters, the capability of large language models has been dramatically improved, leading to human-like performances in understanding, language synthesizing, common-sense reasoning, etc."
+      ],
+      "limitations": [
+        "Therefore, we consider it to be right the time to review the challenges in personalization and the opportunities to address them with large language models.",
+        "In particular, we dedicate this perspective paper to the discussion of the following aspects: the development and challenges for the existing personalization system, the newly emerged capabilities of large language models, and the potential ways of making use of large language models for personalization."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Abstract The advent of large language models marks a revolutionary breakthrough in artificial intelligence."
+        }
+      ]
+    },
+    {
+      "id": "src_a572df70e757",
+      "title": "LLM-Based Agents for Tool Learning: A Survey",
+      "url": "https://doi.org/10.1007/s41019-025-00296-9",
+      "source_type": "paper",
+      "citation": "Weikai Xu; Chengrui Huang; Shen Gao; Shuo Shang (2025). LLM-Based Agents for Tool Learning: A Survey. https://doi.org/10.1007/s41019-025-00296-9",
+      "year": 2025,
+      "authors": [
+        "Weikai Xu",
+        "Chengrui Huang",
+        "Shen Gao",
+        "Shuo Shang"
+      ],
+      "summary": "Abstract Human beings capable of making and using tools can accomplish tasks far beyond their innate abilities, and this paradigm of integration with tools may not be limited to humans themselves. Recently, the large language model (LLM) has demonstrated immense potential across various fields with its unique planning...",
+      "contributions": [
+        "To this end, we present a systematic investigation and comprehensive review of tool-learning agents in this paper.",
+        "Following that, we introduce the tool planning methods and organize these works by whether they rely on the model\u2019s inherent reasoning capabilities for planning or utilize external reasoning tools.",
+        "Next, we introduce several application scenarios for the LLM-based tool learning methods."
+      ],
+      "claims": [
+        "Recently, the large language model (LLM) has demonstrated immense potential across various fields with its unique planning and reasoning abilities."
+      ],
+      "conclusions": [
+        "Recently, the large language model (LLM) has demonstrated immense potential across various fields with its unique planning and reasoning abilities."
+      ],
+      "limitations": [
+        "However, there are still many challenges beyond its capabilities due to deficiencies in its training data and inherent illusions."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To this end, we present a systematic investigation and comprehensive review of tool-learning agents in this paper."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "In addition, we compile current open-source benchmarks and evaluation metrics, focusing on their scale, composition, calculation methods, and assessment dimensions."
+        }
+      ]
+    },
+    {
+      "id": "src_d15b7c36e760",
+      "title": "Unleashing the potential of prompt engineering for large language models",
+      "url": "https://doi.org/10.1016/j.patter.2025.101260",
+      "source_type": "paper",
+      "citation": "B.\u2010C. CHEN; Zhaofeng Zhang; Nicolas Langren\u00e9; Shengxin Zhu (2025). Unleashing the potential of prompt engineering for large language models. https://doi.org/10.1016/j.patter.2025.101260",
+      "year": 2025,
+      "authors": [
+        "B.\u2010C. CHEN",
+        "Zhaofeng Zhang",
+        "Nicolas Langren\u00e9",
+        "Shengxin Zhu"
+      ],
+      "summary": "This review explores the role of prompt engineering in unleashing the capabilities of large language models (LLMs). Prompt engineering is the process of structuring inputs, and it has emerged as a crucial technique for maximizing the utility and accuracy of these models.",
+      "contributions": [
+        "Both foundational and advanced prompt engineering methodologies-including techniques such as self-consistency, chain of thought, and generated knowledge, which can significantly enhance the performance of models-are explored in this paper."
+      ],
+      "claims": [
+        "Strategies for minimizing these risks and improving the robustness of models are thoroughly reviewed."
+      ],
+      "conclusions": [
+        "Strategies for minimizing these risks and improving the robustness of models are thoroughly reviewed."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Both foundational and advanced prompt engineering methodologies-including techniques such as self-consistency, chain of thought, and generated knowledge, which can significantly enhance the performance of models-are expl..."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Prompt methods are evaluated with subjective and objective metrics, ensuring a robust analysis of their efficacy."
+        }
+      ]
+    },
+    {
+      "id": "src_9f86e6e12c0c",
+      "title": "Using LLMs to bridge the gap between consumers and Blockchain on a Agro-food traceability platform: an architectural proposal",
+      "url": "https://doi.org/10.1016/j.procs.2025.02.126",
+      "source_type": "paper",
+      "citation": "Diogo Santos; F.A.M.M. Gon\u00e7alves; G.C. Reis; Miguel Borges Santos; Miguel Saraiva; Pedro Filipe Nunes Dur\u00e3es; Marisa Maximiano; Ricardo Gomes; V\u00edtor T\u00e1vora; Orlando Rem\u00e9dios (2025). Using LLMs to bridge the gap between consumers and Blockch...",
+      "year": 2025,
+      "authors": [
+        "Diogo Santos",
+        "F.A.M.M. Gon\u00e7alves",
+        "G.C. Reis",
+        "Miguel Borges Santos",
+        "Miguel Saraiva",
+        "Pedro Filipe Nunes Dur\u00e3es"
+      ],
+      "summary": "This paper explores architectural options for enhancing farm-to-fork traceability in the agro-food industry through the integration of blockchain, Web technologies, and Large Language Models (LLMs). Our primary objective is to propose an innovative architectural approach that addresses the challenges of implementing co...",
+      "contributions": [
+        "This paper explores architectural options for enhancing farm-to-fork traceability in the agro-food industry through the integration of blockchain, Web technologies, and Large Language Models (LLMs)."
+      ],
+      "claims": [
+        "Our primary objective is to propose an innovative architectural approach that addresses the challenges of implementing comprehensive traceability systems while improving consumer engagement."
+      ],
+      "conclusions": [
+        "Our primary objective is to propose an innovative architectural approach that addresses the challenges of implementing comprehensive traceability systems while improving consumer engagement."
+      ],
+      "limitations": [
+        "Our primary objective is to propose an innovative architectural approach that addresses the challenges of implementing comprehensive traceability systems while improving consumer engagement."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "This paper explores architectural options for enhancing farm-to-fork traceability in the agro-food industry through the integration of blockchain, Web technologies, and Large Language Models (LLMs)."
+        }
+      ]
+    },
+    {
+      "id": "src_288cc512741e",
+      "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "url": "https://doi.org/10.1038/s41586-025-09422-z",
+      "source_type": "paper",
+      "citation": "Daya Guo; Dejian Yang; Haowei Zhang; Junxiao Song; Peiyi Wang; Qihao Zhu; Runxin Xu; Ruoyu Zhang; Shirong Ma; Xiao Bi; Xiaokang Zhang; Xingkai Yu; Yu Wu; Zhenhua Wu; Zhibin Gou; Zhihong Shao; Zhuoshu Li; Ziyi Gao; Aixin Liu; Bing Xue; Bingx...",
+      "year": 2025,
+      "authors": [
+        "Daya Guo",
+        "Dejian Yang",
+        "Haowei Zhang",
+        "Junxiao Song",
+        "Peiyi Wang",
+        "Qihao Zhu"
+      ],
+      "summary": "General reasoning represents a long-standing and formidable challenge in artificial intelligence (AI). Recent breakthroughs, exemplified by large language models (LLMs)<sup>1,2</sup> and chain-of-thought (CoT) prompting<sup>3</sup>, have achieved considerable success on foundational reasoning tasks.",
+      "contributions": [
+        "General reasoning represents a long-standing and formidable challenge in artificial intelligence (AI)."
+      ],
+      "claims": [
+        "Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labelled reasoning trajectories."
+      ],
+      "conclusions": [
+        "Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labelled reasoning trajectories."
+      ],
+      "limitations": [
+        "General reasoning represents a long-standing and formidable challenge in artificial intelligence (AI).",
+        "However, this success is heavily contingent on extensive human-annotated demonstrations and the capabilities of models are still insufficient for more complex problems."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "General reasoning represents a long-standing and formidable challenge in artificial intelligence (AI)."
+        }
+      ]
+    },
+    {
+      "id": "src_840da66ba21c",
+      "title": "Evaluation of LLMs accuracy and consistency in the registered dietitian exam through prompt engineering and knowledge retrieval",
+      "url": "https://doi.org/10.1038/s41598-024-85003-w",
+      "source_type": "paper",
+      "citation": "Iman Azimi; Meng Qi; Wang Li; Amir M. Rahmani; Youlin Li (2025). Evaluation of LLMs accuracy and consistency in the registered dietitian exam through prompt engineering and knowledge retrieval. https://doi.org/10.1038/s41598-024-85003-w",
+      "year": 2025,
+      "authors": [
+        "Iman Azimi",
+        "Meng Qi",
+        "Wang Li",
+        "Amir M. Rahmani",
+        "Youlin Li"
+      ],
+      "summary": "Large language models (LLMs) are fundamentally transforming human-facing applications in the health and well-being domains: boosting patient engagement, accelerating clinical decision-making, and facilitating medical education. Although state-of-the-art LLMs have shown superior performance in several conversational app...",
+      "contributions": [
+        "In this paper, we propose to employ the Registered Dietitian (RD) exam to conduct a standard and comprehensive evaluation of state-of-the-art LLMs, GPT-4o, Claude 3.5 Sonnet, and Gemini 1.5 Pro, assessing both accuracy and consistency in nutrition queries."
+      ],
+      "claims": [
+        "Although state-of-the-art LLMs have shown superior performance in several conversational applications, evaluations within nutrition and diet applications are still insufficient.",
+        "GPT-4o with CoT-SC prompting outperformed the other approaches, whereas Gemini 1.5 Pro with ZS recorded the highest consistency.",
+        "For GPT-4o and Claude 3.5, CoT improved the accuracy, and CoT-SC improved both accuracy and consistency."
+      ],
+      "conclusions": [
+        "Although state-of-the-art LLMs have shown superior performance in several conversational applications, evaluations within nutrition and diet applications are still insufficient.",
+        "GPT-4o with CoT-SC prompting outperformed the other approaches, whereas Gemini 1.5 Pro with ZS recorded the highest consistency."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "In this paper, we propose to employ the Registered Dietitian (RD) exam to conduct a standard and comprehensive evaluation of state-of-the-art LLMs, GPT-4o, Claude 3.5 Sonnet, and Gemini 1.5 Pro, assessing both accuracy a..."
+        }
+      ]
+    },
+    {
+      "id": "src_888b1eb13315",
+      "title": "SurgeryLLM: a retrieval-augmented generation large language model framework for surgical decision support and workflow enhancement",
+      "url": "https://doi.org/10.1038/s41746-024-01391-3",
+      "source_type": "paper",
+      "citation": "Chin Siang Ong; Nicholas T. Obey; Yanan Zheng; Arman Cohan; Eric B. Schneider (2024). SurgeryLLM: a retrieval-augmented generation large language model framework for surgical decision support and workflow enhancement. https://doi.org/10.103...",
+      "year": 2024,
+      "authors": [
+        "Chin Siang Ong",
+        "Nicholas T. Obey",
+        "Yanan Zheng",
+        "Arman Cohan",
+        "Eric B. Schneider"
+      ],
+      "summary": "SurgeryLLM, a large language model framework using Retrieval Augmented Generation demonstrably incorporated domain-specific knowledge from current evidence-based surgical guidelines when presented with patient-specific data. The successful incorporation of guideline-based information represents a substantial step towar...",
+      "contributions": [
+        "SurgeryLLM, a large language model framework using Retrieval Augmented Generation demonstrably incorporated domain-specific knowledge from current evidence-based surgical guidelines when presented with patient-specific data."
+      ],
+      "claims": [
+        "The successful incorporation of guideline-based information represents a substantial step toward enabling greater surgeon efficiency, improving patient safety, and optimizing surgical outcomes."
+      ],
+      "conclusions": [
+        "The successful incorporation of guideline-based information represents a substantial step toward enabling greater surgeon efficiency, improving patient safety, and optimizing surgical outcomes."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "SurgeryLLM, a large language model framework using Retrieval Augmented Generation demonstrably incorporated domain-specific knowledge from current evidence-based surgical guidelines when presented with patient-specific d..."
+        }
+      ]
+    },
+    {
+      "id": "src_653d8bcfbc2e",
+      "title": "Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness",
+      "url": "https://doi.org/10.1038/s41746-025-01519-z",
+      "source_type": "paper",
+      "citation": "Yu He Ke; Liyuan Jin; Kabilan Elangovan; Hairil Rizal Abdullah; Nan Liu; Alex Tiong Heng Sia; Chai Rick Soh; Joshua Yi Min Tung; Jasmine Chiat Ling Ong; Chang\u2010Fu Kuo; Shaochun Wu; Vesela Kovacheva; Daniel Shu Wei Ting (2025). Retrieval augm...",
+      "year": 2025,
+      "authors": [
+        "Yu He Ke",
+        "Liyuan Jin",
+        "Kabilan Elangovan",
+        "Hairil Rizal Abdullah",
+        "Nan Liu",
+        "Alex Tiong Heng Sia"
+      ],
+      "summary": "Large Language Models (LLMs) hold promise for medical applications but often lack domain-specific expertise. Retrieval Augmented Generation (RAG) enables customization by integrating specialized knowledge.",
+      "contributions": [
+        "Large Language Models (LLMs) hold promise for medical applications but often lack domain-specific expertise."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large Language Models (LLMs) hold promise for medical applications but often lack domain-specific expertise."
+        }
+      ]
+    },
+    {
+      "id": "src_d695132510c4",
+      "title": "ChemGraph as an agentic framework for computational chemistry workflows",
+      "url": "https://doi.org/10.1038/s42004-025-01776-9",
+      "source_type": "paper",
+      "citation": "Thang D. Pham; Aditya Tanikanti; Murat Ke\u00e7eli (2026). ChemGraph as an agentic framework for computational chemistry workflows. https://doi.org/10.1038/s42004-025-01776-9",
+      "year": 2026,
+      "authors": [
+        "Thang D. Pham",
+        "Aditya Tanikanti",
+        "Murat Ke\u00e7eli"
+      ],
+      "summary": "Atomistic simulations are essential in chemistry and materials science but remain challenging to run due to the expert knowledge required for the setup, execution, and validation stages of these calculations. We present ChemGraph, an agentic framework powered by artificial intelligence and state-of-the-art simulation t...",
+      "contributions": [
+        "We present ChemGraph, an agentic framework powered by artificial intelligence and state-of-the-art simulation tools to streamline and automate computational chemistry and materials science workflows."
+      ],
+      "claims": [
+        "We evaluate ChemGraph across 13 benchmark tasks and demonstrate that smaller LLMs (GPT-4o-mini, Claude-3.5-haiku, Qwen-2.5-14B) perform well on simple workflows, while more complex tasks benefit from using larger models.",
+        "Importantly, we show that decomposing complex tasks into smaller subtasks through a multi-agent framework enables GPT-4o to reach perfect accuracy and smaller LLMs to match or exceed single-agent GPT-4o's performance in these benchmarks."
+      ],
+      "conclusions": [
+        "We evaluate ChemGraph across 13 benchmark tasks and demonstrate that smaller LLMs (GPT-4o-mini, Claude-3.5-haiku, Qwen-2.5-14B) perform well on simple workflows, while more complex tasks benefit from using larger models.",
+        "Importantly, we show that decomposing complex tasks into smaller subtasks through a multi-agent framework enables GPT-4o to reach perfect accuracy and smaller LLMs to match or exceed single-agent GPT-4o's performance in these benchmarks."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "We present ChemGraph, an agentic framework powered by artificial intelligence and state-of-the-art simulation tools to streamline and automate computational chemistry and materials science workflows."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "We evaluate ChemGraph across 13 benchmark tasks and demonstrate that smaller LLMs (GPT-4o-mini, Claude-3.5-haiku, Qwen-2.5-14B) perform well on simple workflows, while more complex tasks benefit from using larger models."
+        }
+      ]
+    },
+    {
+      "id": "src_5636f52395f6",
+      "title": "MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents",
+      "url": "https://doi.org/10.1056/aidbp2500144",
+      "source_type": "paper",
+      "citation": "Yixing Jiang; Kameron Collin Black; Gloria Geng; Dae-Gyun Park; James Zou; Andrew Y. Ng; Jonathan H. Chen (2025). MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents. https://doi.org/10.1056/aidbp2500144",
+      "year": 2025,
+      "authors": [
+        "Yixing Jiang",
+        "Kameron Collin Black",
+        "Gloria Geng",
+        "Dae-Gyun Park",
+        "James Zou",
+        "Andrew Y. Ng"
+      ],
+      "summary": "BACKGROUND Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents, thereby surpassing their traditional role as chatbots.These agents can leverage their planning and tool utilization capabilities to address tasks specified at a high level.This su...",
+      "contributions": [
+        "METHODSTo address this gap in the deployment of agentic artificial intelligence (AI) in health care, we introduce MedAgentBench, a broad evaluation suite designed to assess the agent capabilities of LLMs within medical records contexts.MedAgentBench encompasses 300 patient-specific clinically derived tasks from 10 cate..."
+      ],
+      "claims": [
+        "BACKGROUND Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents, thereby surpassing their traditional role as chatbots.These agents can leverage their planning and tool utilization capabilities to address tasks specified at a high level.This su...",
+        "RESULTSMedAgentBench presents an unsaturated agent-oriented benchmark at which current state-of-the-art LLMs exhibit some ability to succeed.The best model (Claude 3.5 Sonnet v2) achieves a success rate of 69.67%.However, there is still substantial room for improvement, which gives the community a clear direction for f..."
+      ],
+      "conclusions": [
+        "BACKGROUND Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents, thereby surpassing their traditional role as chatbots.These agents can leverage their planning and tool utilization capabilities to address tasks specified at a high level.This su...",
+        "RESULTSMedAgentBench presents an unsaturated agent-oriented benchmark at which current state-of-the-art LLMs exhibit some ability to succeed.The best model (Claude 3.5 Sonnet v2) achieves a success rate of 69.67%.However, there is still substantial room for improvement, which gives the community a clear direction for f..."
+      ],
+      "limitations": [
+        "BACKGROUND Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents, thereby surpassing their traditional role as chatbots.These agents can leverage their planning and tool utilization capabilities to address tasks specified at a high level.This su...",
+        "RESULTSMedAgentBench presents an unsaturated agent-oriented benchmark at which current state-of-the-art LLMs exhibit some ability to succeed.The best model (Claude 3.5 Sonnet v2) achieves a success rate of 69.67%.However, there is still substantial room for improvement, which gives the community a clear direction for f..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "METHODSTo address this gap in the deployment of agentic artificial intelligence (AI) in health care, we introduce MedAgentBench, a broad evaluation suite designed to assess the agent capabilities of LLMs within medical r..."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "BACKGROUND Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents, thereby surpassing their traditional role as chatbots.These agents can leverage..."
+        }
+      ]
+    },
+    {
+      "id": "src_d784c0f0951e",
+      "title": "Improving large language model applications in biomedicine with retrieval-augmented generation: a systematic review, meta-analysis, and clinical development guidelines",
+      "url": "https://doi.org/10.1093/jamia/ocaf008",
+      "source_type": "paper",
+      "citation": "Siru Liu; Allison B. McCoy; Adam Wright (2025). Improving large language model applications in biomedicine with retrieval-augmented generation: a systematic review, meta-analysis, and clinical development guidelines. https://doi.org/10.1093...",
+      "year": 2025,
+      "authors": [
+        "Siru Liu",
+        "Allison B. McCoy",
+        "Adam Wright"
+      ],
+      "summary": "Overall, RAG implementation showed a 1.35 odds ratio increase in performance compared to baseline LLMs. Future research should focus on (1) system-level enhancement: the combination of RAG and agent, (2) knowledge-level enhancement: deep integration of knowledge into LLM, and (3) integration-level enhancement: integrat...",
+      "contributions": [
+        "Overall, RAG implementation showed a 1.35 odds ratio increase in performance compared to baseline LLMs."
+      ],
+      "claims": [
+        "Overall, RAG implementation showed a 1.35 odds ratio increase in performance compared to baseline LLMs."
+      ],
+      "conclusions": [
+        "Overall, RAG implementation showed a 1.35 odds ratio increase in performance compared to baseline LLMs."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Overall, RAG implementation showed a 1.35 odds ratio increase in performance compared to baseline LLMs."
+        }
+      ]
+    },
+    {
+      "id": "src_5a2ba9a512a5",
+      "title": "Biomni: A General-Purpose Biomedical AI Agent",
+      "url": "https://doi.org/10.1101/2025.05.30.656746",
+      "source_type": "paper",
+      "citation": "Kexin Huang; Serena Zhang; Hanchen Wang; Yuanhao Qu; Yingzhou Lu; Yusuf Roohani; Ryan J. Li; Lin Qiu; G. L. Li; Junze Zhang; Di Yin; Shruti Marwaha; Jennefer N. Carter; Xin\u2010Fu Zhou; Matthew T. Wheeler; Jonathan A. Bernstein; Mengdi Wang; Pe...",
+      "year": 2025,
+      "authors": [
+        "Kexin Huang",
+        "Serena Zhang",
+        "Hanchen Wang",
+        "Yuanhao Qu",
+        "Yingzhou Lu",
+        "Yusuf Roohani"
+      ],
+      "summary": "Biomedical research underpins progress in our understanding of human health and disease, drug discovery, and clinical care. However, with the growth of complex lab experiments, large datasets, many analytical tools, and expansive literature, biomedical research is increasingly constrained by repetitive and fragmented w...",
+      "contributions": [
+        "Here, we introduce Biomni, a general-purpose biomedical AI agent designed to autonomously execute a wide spectrum of research tasks across diverse biomedical subfields."
+      ],
+      "claims": [
+        "Systematic benchmarking demonstrates that Biomni achieves strong generalization across heterogeneous biomedical tasks - including causal gene prioritization, drug repurposing, rare disease diagnosis, microbiome analysis, and molecular cloning - without any task-specific prompt tuning.",
+        "Real-world case studies further showcase Biomni's ability to interpret complex, multi-modal biomedical datasets and autonomously generate experimentally testable protocols."
+      ],
+      "conclusions": [
+        "Systematic benchmarking demonstrates that Biomni achieves strong generalization across heterogeneous biomedical tasks - including causal gene prioritization, drug repurposing, rare disease diagnosis, microbiome analysis, and molecular cloning - without any task-specific prompt tuning.",
+        "Real-world case studies further showcase Biomni's ability to interpret complex, multi-modal biomedical datasets and autonomously generate experimentally testable protocols."
+      ],
+      "limitations": [
+        "However, with the growth of complex lab experiments, large datasets, many analytical tools, and expansive literature, biomedical research is increasingly constrained by repetitive and fragmented workflows that slow discovery and limit innovation, underscoring the need for a fundamentally new way to scale scientific exp..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Here, we introduce Biomni, a general-purpose biomedical AI agent designed to autonomously execute a wide spectrum of research tasks across diverse biomedical subfields."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "However, with the growth of complex lab experiments, large datasets, many analytical tools, and expansive literature, biomedical research is increasingly constrained by repetitive and fragmented workflows that slow disco..."
+        }
+      ]
+    },
+    {
+      "id": "src_745c8e50b70a",
+      "title": "Retrieval-Generation Synergy Augmented Large Language Models",
+      "url": "https://doi.org/10.1109/icassp48485.2024.10448015",
+      "source_type": "paper",
+      "citation": "Zhangyin Feng; Xiaocheng Feng; Dezhi Zhao; Maojin Yang; Bing Qin (2024). Retrieval-Generation Synergy Augmented Large Language Models. https://doi.org/10.1109/icassp48485.2024.10448015",
+      "year": 2024,
+      "authors": [
+        "Zhangyin Feng",
+        "Xiaocheng Feng",
+        "Dezhi Zhao",
+        "Maojin Yang",
+        "Bing Qin"
+      ],
+      "summary": "Large language models augmented with task-relevant documents have demonstrated impressive performance on knowledge-intensive tasks. However, regarding how to obtain effective documents, the existing methods are mainly divided into two categories.",
+      "contributions": [
+        "We propose an iterative retrieval-generation collaborative framework."
+      ],
+      "claims": [
+        "Large language models augmented with task-relevant documents have demonstrated impressive performance on knowledge-intensive tasks.",
+        "Empirical results show that our method significantly improves the reasoning ability of large language models and outperforms previous baselines."
+      ],
+      "conclusions": [
+        "Large language models augmented with task-relevant documents have demonstrated impressive performance on knowledge-intensive tasks.",
+        "Empirical results show that our method significantly improves the reasoning ability of large language models and outperforms previous baselines."
+      ],
+      "limitations": [
+        "However, regarding how to obtain effective documents, the existing methods are mainly divided into two categories."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "We propose an iterative retrieval-generation collaborative framework."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "We conduct experiments on four question answering datasets, including single-hop QA and multi-hop QA tasks."
+        }
+      ]
+    },
+    {
+      "id": "src_c147ee3973f1",
+      "title": "Large Language Models-Aided Program Debloating",
+      "url": "https://doi.org/10.1109/tse.2025.3594673",
+      "source_type": "paper",
+      "citation": "Bo Lin; Shangwen Wang; Yihao Qin; Liqian Chen; Xiaoguang Mao (2025). Large Language Models-Aided Program Debloating. https://doi.org/10.1109/tse.2025.3594673",
+      "year": 2025,
+      "authors": [
+        "Bo Lin",
+        "Shangwen Wang",
+        "Yihao Qin",
+        "Liqian Chen",
+        "Xiaoguang Mao"
+      ],
+      "summary": "As software grows in complexity to accommodate diverse features and platforms, software bloating has emerged as a significant challenge, adversely affecting performance and security. However, existing approaches inadequately address the dual objectives of debloating: maintaining functionality by preserving essential fe...",
+      "contributions": [
+        "To address these limitations, we propose <monospace xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">LEADER</monospace>, a program debloating framework enhanced by Large Language Models (LLMs), which leverages their semantic understanding, generative capabilities, and decision-m..."
+      ],
+      "claims": [
+        "Extensive evaluations on widely used benchmarks demonstrate the efficacy of <monospace xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">LEADER</monospace>.",
+        "These results demonstrate that <monospace xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">LEADER</monospace> surpasses the state-of-the-art tool CovA in functionality and security."
+      ],
+      "conclusions": [
+        "Extensive evaluations on widely used benchmarks demonstrate the efficacy of <monospace xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">LEADER</monospace>.",
+        "These results demonstrate that <monospace xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">LEADER</monospace> surpasses the state-of-the-art tool CovA in functionality and security."
+      ],
+      "limitations": [
+        "As software grows in complexity to accommodate diverse features and platforms, software bloating has emerged as a significant challenge, adversely affecting performance and security.",
+        "However, existing approaches inadequately address the dual objectives of debloating: maintaining functionality by preserving essential features and enhancing security by reducing security issues.",
+        "However, these approaches frequently overfit provided inputs, leading to functionality loss and potential security vulnerabilities."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To address these limitations, we propose <monospace xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">LEADER</monospace>, a program debloating framework enhanced by Large Language..."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Extensive evaluations on widely used benchmarks demonstrate the efficacy of <monospace xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">LEADER</monospace>."
+        }
+      ]
+    },
+    {
+      "id": "src_2cf28785637a",
+      "title": "Using an LLM to Help With Code Understanding",
+      "url": "https://doi.org/10.1145/3597503.3639187",
+      "source_type": "paper",
+      "citation": "Daye Nam; Andrew Macvean; Vincent J. Hellendoorn; Bogdan Vasilescu; Brad A. Myers (2024). Using an LLM to Help With Code Understanding. https://doi.org/10.1145/3597503.3639187",
+      "year": 2024,
+      "authors": [
+        "Daye Nam",
+        "Andrew Macvean",
+        "Vincent J. Hellendoorn",
+        "Bogdan Vasilescu",
+        "Brad A. Myers"
+      ],
+      "summary": "Understanding code is challenging, especially when working in new and complex development environments. Code comments and documentation can help, but are typically scarce or hard to navigate.",
+      "contributions": [
+        "Understanding code is challenging, especially when working in new and complex development environments."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Understanding code is challenging, especially when working in new and complex development environments."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "We evaluate this system in a user study with 32 participants, which confirms that using our plugin can aid task completion more than web search."
+        }
+      ]
+    },
+    {
+      "id": "src_6b49268441f3",
+      "title": "Talking about Large Language Models",
+      "url": "https://doi.org/10.1145/3624724",
+      "source_type": "paper",
+      "citation": "Murray Shanahan (2024). Talking about Large Language Models. https://doi.org/10.1145/3624724",
+      "year": 2024,
+      "authors": [
+        "Murray Shanahan"
+      ],
+      "summary": "Interacting with a contemporary LLM-based conversational agent can create an illusion of being in the presence of a thinking creature. Yet, in their very nature, such systems are fundamentally not like us.",
+      "contributions": [
+        "Interacting with a contemporary LLM-based conversational agent can create an illusion of being in the presence of a thinking creature."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Interacting with a contemporary LLM-based conversational agent can create an illusion of being in the presence of a thinking creature."
+        }
+      ]
+    },
+    {
+      "id": "src_7276cb3f4e25",
+      "title": "Demystifying LLM-Based Software Engineering Agents",
+      "url": "https://doi.org/10.1145/3715754",
+      "source_type": "paper",
+      "citation": "Chunqiu Steven Xia; Yinlin Deng; S.M. Dunn; Lingming Zhang (2025). Demystifying LLM-Based Software Engineering Agents. https://doi.org/10.1145/3715754",
+      "year": 2025,
+      "authors": [
+        "Chunqiu Steven Xia",
+        "Yinlin Deng",
+        "S.M. Dunn",
+        "Lingming Zhang"
+      ],
+      "summary": "Recent advancements in large language models (LLMs) have significantly advanced the automation of software development tasks, including code synthesis, program repair, and test generation. More recently, researchers and industry practitioners have developed various autonomous LLM agents to perform end-to-end software d...",
+      "contributions": [
+        "Recent advancements in large language models (LLMs) have significantly advanced the automation of software development tasks, including code synthesis, program repair, and test generation."
+      ],
+      "claims": [
+        "Our results on the popular SWE-bench Lite benchmark show that surprisingly the simplistic Agentless is able to achieve both the highest performance (32.00%, 96 correct fixes) and low cost ($0.70) compared with all existing open-source software agents at the time of paper submission!",
+        "In fact, Agentless has already been adopted by OpenAI as the go-to approach to showcase the real-world coding performance of both GPT-4o and the new o1 models; more recently, Agentless has also been used by DeepSeek to evaluate their newest DeepSeek V3 and R1 models."
+      ],
+      "conclusions": [
+        "Our results on the popular SWE-bench Lite benchmark show that surprisingly the simplistic Agentless is able to achieve both the highest performance (32.00%, 96 correct fixes) and low cost ($0.70) compared with all existing open-source software agents at the time of paper submission!",
+        "In fact, Agentless has already been adopted by OpenAI as the go-to approach to showcase the real-world coding performance of both GPT-4o and the new o1 models; more recently, Agentless has also been used by DeepSeek to evaluate their newest DeepSeek V3 and R1 models."
+      ],
+      "limitations": [
+        "However, the complexity of these agent-based approaches, together with the limited abilities of current LLMs, raises the following question: Do we really have to employ complex autonomous software agents?"
+      ],
+      "future_work": [
+        "We hope Agentless will help reset the baseline, starting point, and horizon for autonomous software agents, and inspire future work along this crucial direction."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Recent advancements in large language models (LLMs) have significantly advanced the automation of software development tasks, including code synthesis, program repair, and test generation."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Our results on the popular SWE-bench Lite benchmark show that surprisingly the simplistic Agentless is able to achieve both the highest performance (32.00%, 96 correct fixes) and low cost ($0.70) compared with all existi..."
+        }
+      ]
+    },
+    {
+      "id": "src_bf6ff4aab9fe",
+      "title": "Retrieval augmented generation for large language models in healthcare: A systematic review",
+      "url": "https://doi.org/10.1371/journal.pdig.0000877",
+      "source_type": "paper",
+      "citation": "Lameck Mbangula Amugongo; Pietro Mascheroni; Steven E. Brooks; Stefan Doering; Jan Seidel (2025). Retrieval augmented generation for large language models in healthcare: A systematic review. https://doi.org/10.1371/journal.pdig.0000877",
+      "year": 2025,
+      "authors": [
+        "Lameck Mbangula Amugongo",
+        "Pietro Mascheroni",
+        "Steven E. Brooks",
+        "Stefan Doering",
+        "Jan Seidel"
+      ],
+      "summary": "Large Language Models (LLMs) have demonstrated promising capabilities to solve complex tasks in critical sectors such as healthcare. However, LLMs are limited by their training data which is often outdated, the tendency to generate inaccurate (\"hallucinated\") content and a lack of transparency in the content they gener...",
+      "contributions": [
+        "Large Language Models (LLMs) have demonstrated promising capabilities to solve complex tasks in critical sectors such as healthcare."
+      ],
+      "claims": [
+        "Large Language Models (LLMs) have demonstrated promising capabilities to solve complex tasks in critical sectors such as healthcare.",
+        "Our synthesis shows that 78.9% of studies used English datasets and 21.1% of the datasets are in Chinese."
+      ],
+      "conclusions": [
+        "Large Language Models (LLMs) have demonstrated promising capabilities to solve complex tasks in critical sectors such as healthcare.",
+        "Our synthesis shows that 78.9% of studies used English datasets and 21.1% of the datasets are in Chinese."
+      ],
+      "limitations": [
+        "However, LLMs are limited by their training data which is often outdated, the tendency to generate inaccurate (\"hallucinated\") content and a lack of transparency in the content they generate.",
+        "To address these limitations, retrieval augmented generation (RAG) grounds the responses of LLMs by exposing them to external knowledge sources.",
+        "However, in the healthcare domain there is currently a lack of systematic understanding of which datasets, RAG methodologies and evaluation frameworks are available."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large Language Models (LLMs) have demonstrated promising capabilities to solve complex tasks in critical sectors such as healthcare."
+        }
+      ]
+    },
+    {
+      "id": "src_5e2fa6bd5e8f",
+      "title": "Retrieval-Augmented Generation Approach: Document Question Answering using Large Language Model",
+      "url": "https://doi.org/10.14569/ijacsa.2024.0150379",
+      "source_type": "paper",
+      "citation": "Kurnia Muludi; Kaira Milani Fitria; Joko Triloka; Sutedi Sutedi (2024). Retrieval-Augmented Generation Approach: Document Question Answering using Large Language Model. https://doi.org/10.14569/ijacsa.2024.0150379",
+      "year": 2024,
+      "authors": [
+        "Kurnia Muludi",
+        "Kaira Milani Fitria",
+        "Joko Triloka",
+        "Sutedi Sutedi"
+      ],
+      "summary": "This study introduces the Retrieval Augmented Generation (RAG) method to improve Question-Answering (QA) systems by addressing document processing in Natural Language Processing problems. It represents the latest breakthrough in applying RAG to document question and answer applications, overcoming previous QA system ob...",
+      "contributions": [
+        "This study introduces the Retrieval Augmented Generation (RAG) method to improve Question-Answering (QA) systems by addressing document processing in Natural Language Processing problems."
+      ],
+      "claims": [
+        "This study introduces the Retrieval Augmented Generation (RAG) method to improve Question-Answering (QA) systems by addressing document processing in Natural Language Processing problems.",
+        "Results highlight RAG's superiority: achieving a precision of 0.74 in Recall-Oriented Understudy for Gisting Evaluation (ROUGE) testing, outperforming others at 0.5; obtaining an F1 score of 0.88 in BERTScore, surpassing other QA apps at 0.81; attaining a precision of 0.28 in Bilingual Evaluation Understudy (BLEU) test..."
+      ],
+      "conclusions": [
+        "This study introduces the Retrieval Augmented Generation (RAG) method to improve Question-Answering (QA) systems by addressing document processing in Natural Language Processing problems.",
+        "Results highlight RAG's superiority: achieving a precision of 0.74 in Recall-Oriented Understudy for Gisting Evaluation (ROUGE) testing, outperforming others at 0.5; obtaining an F1 score of 0.88 in BERTScore, surpassing other QA apps at 0.81; attaining a precision of 0.28 in Bilingual Evaluation Understudy (BLEU) test..."
+      ],
+      "limitations": [
+        "RAG combines search techniques in vector store and text generation mechanism developed by Large Language Models, offering a time-efficient alternative to manual reading limitations."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "This study introduces the Retrieval Augmented Generation (RAG) method to improve Question-Answering (QA) systems by addressing document processing in Natural Language Processing problems."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "The research evaluates RAG's that use Generative Pre-trained Transformer 3.5 or GPT-3.5-turbo from the ChatGPT model and its impact on document data processing, comparing it with other applications."
+        }
+      ]
+    },
+    {
+      "id": "src_8b0217b0cbdb",
+      "title": "Enhancing Chain of Thought Prompting in Large Language Models via Reasoning Patterns",
+      "url": "https://doi.org/10.1609/aaai.v39i24.34793",
+      "source_type": "paper",
+      "citation": "Yufeng Zhang; Xuepeng Wang; Lingxiang Wu; Jinqiao Wang (2025). Enhancing Chain of Thought Prompting in Large Language Models via Reasoning Patterns. https://doi.org/10.1609/aaai.v39i24.34793",
+      "year": 2025,
+      "authors": [
+        "Yufeng Zhang",
+        "Xuepeng Wang",
+        "Lingxiang Wu",
+        "Jinqiao Wang"
+      ],
+      "summary": "Chain of Thought (CoT) prompting can encourage language models to engage in multi-step logical reasoning. The quality of the provided demonstrations significantly influences the success of downstream inference tasks.",
+      "contributions": [
+        "In this paper, we propose leveraging reasoning patterns to enhance CoT prompting effectiveness."
+      ],
+      "claims": [
+        "Extensive experiments demonstrate that our method is more robust and consistently leads to improvements across various reasoning tasks."
+      ],
+      "conclusions": [
+        "Extensive experiments demonstrate that our method is more robust and consistently leads to improvements across various reasoning tasks."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "In this paper, we propose leveraging reasoning patterns to enhance CoT prompting effectiveness."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Extensive experiments demonstrate that our method is more robust and consistently leads to improvements across various reasoning tasks."
+        }
+      ]
+    },
+    {
+      "id": "src_db5eb4358891",
+      "title": "NeSyCoCo: A Neuro-Symbolic Concept Composer for Compositional Generalization",
+      "url": "https://doi.org/10.1609/aaai.v39i4.32439",
+      "source_type": "paper",
+      "citation": "Danial Kamali; Elham J. Barezi; Parisa Kordjamshidi (2025). NeSyCoCo: A Neuro-Symbolic Concept Composer for Compositional Generalization. https://doi.org/10.1609/aaai.v39i4.32439",
+      "year": 2025,
+      "authors": [
+        "Danial Kamali",
+        "Elham J. Barezi",
+        "Parisa Kordjamshidi"
+      ],
+      "summary": "Compositional generalization is crucial for artificial intelligence agents to solve complex vision-language reasoning tasks. Neuro-symbolic approaches have demonstrated promise in capturing compositional structures, but they face critical challenges: (a) reliance on predefined predicates for symbolic representations th...",
+      "contributions": [
+        "To address these issues, we propose NeSyCoCo, a neuro-symbolic framework that leverages large language models (LLMs) to generate symbolic representations and map them to differentiable neural computations."
+      ],
+      "claims": [
+        "Neuro-symbolic approaches have demonstrated promise in capturing compositional structures, but they face critical challenges: (a) reliance on predefined predicates for symbolic representations that limit adaptability, (b) difficulty in extracting predicates from raw data, and (c) using non-differentiable operations for...",
+        "Our framework achieves state-of-the-art results on the ReaSCAN and CLEVR-CoGenT compositional generalization benchmarks and demonstrates robust performance with novel concepts in the CLEVR-SYN benchmark."
+      ],
+      "conclusions": [
+        "Neuro-symbolic approaches have demonstrated promise in capturing compositional structures, but they face critical challenges: (a) reliance on predefined predicates for symbolic representations that limit adaptability, (b) difficulty in extracting predicates from raw data, and (c) using non-differentiable operations for...",
+        "Our framework achieves state-of-the-art results on the ReaSCAN and CLEVR-CoGenT compositional generalization benchmarks and demonstrates robust performance with novel concepts in the CLEVR-SYN benchmark."
+      ],
+      "limitations": [
+        "Neuro-symbolic approaches have demonstrated promise in capturing compositional structures, but they face critical challenges: (a) reliance on predefined predicates for symbolic representations that limit adaptability, (b) difficulty in extracting predicates from raw data, and (c) using non-differentiable operations for..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "To address these issues, we propose NeSyCoCo, a neuro-symbolic framework that leverages large language models (LLMs) to generate symbolic representations and map them to differentiable neural computations."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Our framework achieves state-of-the-art results on the ReaSCAN and CLEVR-CoGenT compositional generalization benchmarks and demonstrates robust performance with novel concepts in the CLEVR-SYN benchmark."
+        }
+      ]
+    },
+    {
+      "id": "src_b757186159f8",
+      "title": "Verification and Refinement of Natural Language Explanations through LLM-Symbolic Theorem Proving",
+      "url": "https://doi.org/10.18653/v1/2024.emnlp-main.172",
+      "source_type": "paper",
+      "citation": "\u4fe1\u4e4b \u548c\u6cc9; Marco Valentino; Louise A. Dennis; Andr\u00e9 Freitas (2024). Verification and Refinement of Natural Language Explanations through LLM-Symbolic Theorem Proving. https://doi.org/10.18653/v1/2024.emnlp-main.172",
+      "year": 2024,
+      "authors": [
+        "\u4fe1\u4e4b \u548c\u6cc9",
+        "Marco Valentino",
+        "Louise A. Dennis",
+        "Andr\u00e9 Freitas"
+      ],
+      "summary": "Natural language explanations represent a proxy for evaluating explanation-based and multi-step Natural Language Inference (NLI) models.However, assessing the validity of explanations for NLI is challenging as it typically involves the crowd-sourcing of apposite datasets, a process that is time-consuming and prone to l...",
+      "contributions": [
+        "Natural language explanations represent a proxy for evaluating explanation-based and multi-step Natural Language Inference (NLI) models.However, assessing the validity of explanations for NLI is challenging as it typically involves the crowd-sourcing of apposite datasets, a process that is time-consuming and prone to l..."
+      ],
+      "claims": [
+        "Natural language explanations represent a proxy for evaluating explanation-based and multi-step Natural Language Inference (NLI) models.However, assessing the validity of explanations for NLI is challenging as it typically involves the crowd-sourcing of apposite datasets, a process that is time-consuming and prone to l..."
+      ],
+      "conclusions": [
+        "Natural language explanations represent a proxy for evaluating explanation-based and multi-step Natural Language Inference (NLI) models.However, assessing the validity of explanations for NLI is challenging as it typically involves the crowd-sourcing of apposite datasets, a process that is time-consuming and prone to l..."
+      ],
+      "limitations": [
+        "Natural language explanations represent a proxy for evaluating explanation-based and multi-step Natural Language Inference (NLI) models.However, assessing the validity of explanations for NLI is challenging as it typically involves the crowd-sourcing of apposite datasets, a process that is time-consuming and prone to l..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Natural language explanations represent a proxy for evaluating explanation-based and multi-step Natural Language Inference (NLI) models.However, assessing the validity of explanations for NLI is challenging as it typical..."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Natural language explanations represent a proxy for evaluating explanation-based and multi-step Natural Language Inference (NLI) models.However, assessing the validity of explanations for NLI is challenging as it typical..."
+        }
+      ]
+    },
+    {
+      "id": "src_6702ca722658",
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "url": "https://doi.org/10.18653/v1/2024.emnlp-main.929",
+      "source_type": "paper",
+      "citation": "Weizhou Shen; Chenliang Li; Hongzhan Chen; Ming Yan; Xiaojun Quan; Hehong Chen; Ji Zhang; Fei Huang (2024). Small LLMs Are Weak Tool Learners: A Multi-LLM Agent. https://doi.org/10.18653/v1/2024.emnlp-main.929",
+      "year": 2024,
+      "authors": [
+        "Weizhou Shen",
+        "Chenliang Li",
+        "Hongzhan Chen",
+        "Ming Yan",
+        "Xiaojun Quan",
+        "Hehong Chen"
+      ],
+      "summary": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion.The challenge of tool use demands that LLMs not only understand user queries and generate answers accu...",
+      "contributions": [
+        "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion.The challenge of tool use demands that LLMs not only understand user queries and generate answers accu..."
+      ],
+      "limitations": [
+        "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion.The challenge of tool use demands that LLMs not only understand user queries and generate answers accu..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion.Th..."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Large Language Model (LLM) agents significantly extend the capabilities of standalone LLMs, empowering them to interact with external tools (e.g., APIs, functions) and complete various tasks in a self-directed fashion.Th..."
+        }
+      ]
+    },
+    {
+      "id": "src_5b90080b5321",
+      "title": "Prompt Engineering in Clinical Practice: Tutorial for Clinicians",
+      "url": "https://doi.org/10.2196/72644",
+      "source_type": "paper",
+      "citation": "Jialin Liu; Changyu Wang; Changyu Wang; Siru Liu (2025). Prompt Engineering in Clinical Practice: Tutorial for Clinicians. https://doi.org/10.2196/72644",
+      "year": 2025,
+      "authors": [
+        "Jialin Liu",
+        "Changyu Wang",
+        "Changyu Wang",
+        "Siru Liu"
+      ],
+      "summary": "Large language models (LLMs), such as OpenAI's GPT series and Google's PaLM, are transforming health care by improving clinical decision-making, enhancing patient communication, and simplifying administrative tasks. However, their performance relies heavily on prompt design, as small changes in wording or structure can...",
+      "contributions": [
+        "Large language models (LLMs), such as OpenAI's GPT series and Google's PaLM, are transforming health care by improving clinical decision-making, enhancing patient communication, and simplifying administrative tasks."
+      ],
+      "claims": [
+        "Large language models (LLMs), such as OpenAI's GPT series and Google's PaLM, are transforming health care by improving clinical decision-making, enhancing patient communication, and simplifying administrative tasks.",
+        "This framework helps clinicians leverage LLMs to improve decision-making, streamline documentation, and enhance patient communication while maintaining ethical standards and ensuring patient safety."
+      ],
+      "conclusions": [
+        "Large language models (LLMs), such as OpenAI's GPT series and Google's PaLM, are transforming health care by improving clinical decision-making, enhancing patient communication, and simplifying administrative tasks.",
+        "This framework helps clinicians leverage LLMs to improve decision-making, streamline documentation, and enhance patient communication while maintaining ethical standards and ensuring patient safety."
+      ],
+      "limitations": [
+        "However, their performance relies heavily on prompt design, as small changes in wording or structure can greatly impact output quality.",
+        "This presents challenges for clinicians who are not experts in natural language processing (NLP)."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "Large language models (LLMs), such as OpenAI's GPT series and Google's PaLM, are transforming health care by improving clinical decision-making, enhancing patient communication, and simplifying administrative tasks."
+        }
+      ]
+    },
+    {
+      "id": "src_69018508daf9",
+      "title": "Neuro-Symbolic Artificial Intelligence: Towards Improving the Reasoning Abilities of Large Language Models",
+      "url": "https://doi.org/10.24963/ijcai.2025/1195",
+      "source_type": "paper",
+      "citation": "Xin Yang; Jie-Jing Shao; Lan-Zhe Guo; B. Zhang; Zhi Zhou; Lin-Han Jia; Wang-Zhou Dai; Yu-Feng Li (2025). Neuro-Symbolic Artificial Intelligence: Towards Improving the Reasoning Abilities of Large Language Models. https://doi.org/10.24963/ij...",
+      "year": 2025,
+      "authors": [
+        "Xin Yang",
+        "Jie-Jing Shao",
+        "Lan-Zhe Guo",
+        "B. Zhang",
+        "Zhi Zhou",
+        "Lin-Han Jia"
+      ],
+      "summary": "Large Language Models (LLMs) have shown promising results across various tasks, yet their reasoning capabilities remain a fundamental challenge. Developing AI systems with strong reasoning capabilities is regarded as a crucial milestone in the pursuit of Artificial General Intelligence (AGI) and has garnered considerab...",
+      "contributions": [
+        "This paper comprehensively reviews recent developments in neuro-symbolic approaches for enhancing LLM reasoning."
+      ],
+      "claims": [
+        "Large Language Models (LLMs) have shown promising results across various tasks, yet their reasoning capabilities remain a fundamental challenge.",
+        "Then, we discuss neuro-symbolic methods for improving the reasoning capabilities of LLMs from three perspectives: Symbolic-&gt;LLM, LLM-&gt;Symbolic, and LLM+Symbolic."
+      ],
+      "conclusions": [
+        "Large Language Models (LLMs) have shown promising results across various tasks, yet their reasoning capabilities remain a fundamental challenge.",
+        "Then, we discuss neuro-symbolic methods for improving the reasoning capabilities of LLMs from three perspectives: Symbolic-&gt;LLM, LLM-&gt;Symbolic, and LLM+Symbolic."
+      ],
+      "limitations": [
+        "Large Language Models (LLMs) have shown promising results across various tasks, yet their reasoning capabilities remain a fundamental challenge.",
+        "Finally, we discuss several key challenges and promising future directions."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "This paper comprehensively reviews recent developments in neuro-symbolic approaches for enhancing LLM reasoning."
+        }
+      ]
+    },
+    {
+      "id": "src_c8044018d572",
+      "title": "A Survey of Large Language Models: Evolution, Architectures, Adaptation, Benchmarking, Applications, Challenges, and Societal Implications",
+      "url": "https://doi.org/10.3390/electronics14183580",
+      "source_type": "paper",
+      "citation": "Seyed Mahmoud Sajjadi Mohammadabadi; Burak Cem Kara; Can Ey\u00fcpo\u011flu; Can Uzay; Mehmet Serkan Tosun; Oktay Karaku\u015f (2025). A Survey of Large Language Models: Evolution, Architectures, Adaptation, Benchmarking, Applications, Challenges, and Soc...",
+      "year": 2025,
+      "authors": [
+        "Seyed Mahmoud Sajjadi Mohammadabadi",
+        "Burak Cem Kara",
+        "Can Ey\u00fcpo\u011flu",
+        "Can Uzay",
+        "Mehmet Serkan Tosun",
+        "Oktay Karaku\u015f"
+      ],
+      "summary": "This survey provides an in-depth review of large language models (LLMs), highlighting the significant paradigm shift they represent in artificial intelligence. Our purpose is to consolidate state-of-the-art advances in LLM design, training, adaptation, evaluation, and application for both researchers and practitioners.",
+      "contributions": [
+        "This survey provides an in-depth review of large language models (LLMs), highlighting the significant paradigm shift they represent in artificial intelligence."
+      ],
+      "limitations": [
+        "Ultimately, we conclude that overcoming these complex technical, economic, and social challenges necessitates collaborative advancements in adaptation, evaluation, infrastructure, and governance."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "This survey provides an in-depth review of large language models (LLMs), highlighting the significant paradigm shift they represent in artificial intelligence."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "The methodology involves a thorough survey of real-world LLM applications across the scientific, engineering, healthcare, and creative sectors, coupled with a review of current benchmarks."
+        }
+      ]
+    },
+    {
+      "id": "src_5836e3a1777e",
+      "title": "JorGPT: Instructor-Aided Grading of Programming Assignments with Large Language Models (LLMs)",
+      "url": "https://doi.org/10.3390/fi17060265",
+      "source_type": "paper",
+      "citation": "Jorge Cisneros-Gonz\u00e1lez; Natalia Gordo-Herrera; Iv\u00e1n Barcia-Santos; Javier S\u00e1nchez-Soriano (2025). JorGPT: Instructor-Aided Grading of Programming Assignments with Large Language Models (LLMs). https://doi.org/10.3390/fi17060265",
+      "year": 2025,
+      "authors": [
+        "Jorge Cisneros-Gonz\u00e1lez",
+        "Natalia Gordo-Herrera",
+        "Iv\u00e1n Barcia-Santos",
+        "Javier S\u00e1nchez-Soriano"
+      ],
+      "summary": "This paper explores the application of large language models (LLMs) to automate the evaluation of programming assignments in an undergraduate \u201cIntroduction to Programming\u201d course. This study addresses the challenges of manual grading, including time constraints and potential inconsistencies, by proposing a system that...",
+      "contributions": [
+        "This paper explores the application of large language models (LLMs) to automate the evaluation of programming assignments in an undergraduate \u201cIntroduction to Programming\u201d course."
+      ],
+      "claims": [
+        "Specifically, the reduced model using statistically significant variables demonstrates a high explanatory power, with an adjusted R2 of 0.9156 and a Mean Absolute Error of 0.4579, indicating that LLMs can effectively replicate human grading.",
+        "The findings suggest that LLMs can automate grading when paired with human oversight, drastically reducing the instructor workload, transforming a task estimated to take more than 300 h of manual work into less than 15 min of automated processing and improving the efficiency and consistency of assessment in computer sc..."
+      ],
+      "conclusions": [
+        "Specifically, the reduced model using statistically significant variables demonstrates a high explanatory power, with an adjusted R2 of 0.9156 and a Mean Absolute Error of 0.4579, indicating that LLMs can effectively replicate human grading.",
+        "The findings suggest that LLMs can automate grading when paired with human oversight, drastically reducing the instructor workload, transforming a task estimated to take more than 300 h of manual work into less than 15 min of automated processing and improving the efficiency and consistency of assessment in computer sc..."
+      ],
+      "limitations": [
+        "This study addresses the challenges of manual grading, including time constraints and potential inconsistencies, by proposing a system that integrates several LLMs to streamline the assessment process."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "This paper explores the application of large language models (LLMs) to automate the evaluation of programming assignments in an undergraduate \u201cIntroduction to Programming\u201d course."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "A comparative analysis, using LLMs from OpenAI, Google, DeepSeek and ALIBABA to evaluate student code submissions, revealed a strong correlation between LLM-generated grades and those assigned by human instructors."
+        }
+      ]
+    },
+    {
+      "id": "src_cd0174c2a064",
+      "title": "Can Open Large Language Models Catch Vulnerabilities?",
+      "url": "https://doi.org/10.4230/oasics.icpec.2025.4",
+      "source_type": "paper",
+      "citation": "DeepSeek-AI; Daya Guo; Dejian Yang; Haowei Zhang; Junxiao Song; Ruoyu Zhang; Runxin Xu; Qihao Zhu; Shirong Ma; Peiyi Wang; Xiao Bi; Xiaokang Zhang; Xingkai Yu; Yu Wu; Zhenhua Wu; Zhibin Gou; Zhihong Shao; Zhuoshu Li; Ziyi Gao; Aixin Liu; Bi...",
+      "year": 2025,
+      "authors": [
+        "DeepSeek-AI",
+        "Daya Guo",
+        "Dejian Yang",
+        "Haowei Zhang",
+        "Junxiao Song",
+        "Ruoyu Zhang"
+      ],
+      "summary": "As Large Language Models (LLMs) become increasingly integrated into secure software development workflows, a critical question remains unanswered: can these models not only detect insecure code but also reliably classify vulnerabilities according to standardized taxonomies? In this work, we conduct a systematic evaluat...",
+      "contributions": [
+        "As Large Language Models (LLMs) become increasingly integrated into secure software development workflows, a critical question remains unanswered: can these models not only detect insecure code but also reliably classify vulnerabilities according to standardized taxonomies?"
+      ],
+      "limitations": [
+        "Moreover, we analyze model-specific biases and common failure modes, shedding light on the limitations of current LLMs in performing fine-grained security reasoning.These insights are especially relevant in educational contexts, where LLMs are being adopted as learning aids despite their limitations.",
+        "Our results expose key challenges that must be addressed before LLMs can be reliably deployed in security-sensitive environments."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "As Large Language Models (LLMs) become increasingly integrated into secure software development workflows, a critical question remains unanswered: can these models not only detect insecure code but also reliably classify..."
+        }
+      ]
+    },
+    {
+      "id": "src_02cef4ce5d4a",
+      "title": "The Potential Application of Large Language Models in Pharmaceutical Supply Chain Management",
+      "url": "https://doi.org/10.5863/1551-6776-29.2.200",
+      "source_type": "paper",
+      "citation": "David Aguero; Scott D. Nelson (2024). The Potential Application of Large Language Models in Pharmaceutical Supply Chain Management. https://doi.org/10.5863/1551-6776-29.2.200",
+      "year": 2024,
+      "authors": [
+        "David Aguero",
+        "Scott D. Nelson"
+      ],
+      "summary": "The pharmaceutical supply chain is growing increasingly intricate, with various challenges arising in drug inventory management, procurement, distribution, and dispensing processes. Issues such as shortage mitigation, inconsistency in regulatory compliance, cost control, cold-chain storage, adaptation to technologic ad...",
+      "contributions": [
+        "The pharmaceutical supply chain is growing increasingly intricate, with various challenges arising in drug inventory management, procurement, distribution, and dispensing processes."
+      ],
+      "claims": [
+        "Issues such as shortage mitigation, inconsistency in regulatory compliance, cost control, cold-chain storage, adaptation to technologic advances, and secure information sharing all pose significant difficulties to pharmaceutical supply chain management.1 Consequently, this adds immense pressure on health system pharmac...",
+        "LLMs can theoretically be used to help improve supply chain resilience by simulating disruption scenarios to help generate and improve risk-management plans.",
+        "One possible way to overcome these challenges is by using an application programing interface (API) to improve the prompt."
+      ],
+      "conclusions": [
+        "Issues such as shortage mitigation, inconsistency in regulatory compliance, cost control, cold-chain storage, adaptation to technologic advances, and secure information sharing all pose significant difficulties to pharmaceutical supply chain management.1 Consequently, this adds immense pressure on health system pharmac...",
+        "LLMs can theoretically be used to help improve supply chain resilience by simulating disruption scenarios to help generate and improve risk-management plans."
+      ],
+      "limitations": [
+        "The pharmaceutical supply chain is growing increasingly intricate, with various challenges arising in drug inventory management, procurement, distribution, and dispensing processes.",
+        "Issues such as shortage mitigation, inconsistency in regulatory compliance, cost control, cold-chain storage, adaptation to technologic advances, and secure information sharing all pose significant difficulties to pharmaceutical supply chain management.1 Consequently, this adds immense pressure on health system pharmac...",
+        "Efficient operations use business intelligence to drive informed decisions regarding sourcing, pricing, and patient care, which can be facilitated either by internal teams or through vendor-provided solutions.3 While this approach does mitigate several problems, it rarely results in holistic problem resolution\u2014like a c..."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "claim",
+          "locator": "abstract",
+          "content": "The pharmaceutical supply chain is growing increasingly intricate, with various challenges arising in drug inventory management, procurement, distribution, and dispensing processes."
+        },
+        {
+          "atom_type": "procedure",
+          "locator": "abstract",
+          "content": "Issues such as shortage mitigation, inconsistency in regulatory compliance, cost control, cold-chain storage, adaptation to technologic advances, and secure information sharing all pose significant difficulties to pharma..."
+        }
+      ]
+    },
+    {
+      "id": "src_2d30e7648342",
+      "title": "ExtensityAI/benchmark",
+      "url": "https://github.com/ExtensityAI/benchmark",
+      "source_type": "code",
+      "citation": "https://github.com/ExtensityAI/benchmark",
+      "year": 2026,
+      "authors": [
+        "ExtensityAI"
+      ],
+      "summary": "Benchmark harness for SymbolicAI workflow evaluation with task flags and config artifacts.",
+      "assumptions": [
+        "Configured models/apis are available."
+      ],
+      "contributions": [
+        "Provides benchmark task execution scripts and config flow."
+      ],
+      "limitations": [
+        "Results vary with model provider/version choices."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "procedure",
+          "locator": "README usage",
+          "content": "Run test.py with task flags to execute benchmark suite."
+        }
+      ]
+    },
+    {
+      "id": "src_182ca0e3292b",
+      "title": "ExtensityAI/symbolicai",
+      "url": "https://github.com/ExtensityAI/symbolicai",
+      "source_type": "code",
+      "citation": "https://github.com/ExtensityAI/symbolicai",
+      "year": 2026,
+      "authors": [
+        "ExtensityAI"
+      ],
+      "summary": "Reference implementation of SymbolicAI primitives/contracts/engines with docs, tests, and packaging manifests.",
+      "assumptions": [
+        "Configured model backends are available."
+      ],
+      "contributions": [
+        "Provides runnable framework implementation and examples."
+      ],
+      "limitations": [
+        "External model/API dependencies impact reproducibility."
+      ],
+      "evidence_atoms": [
+        {
+          "atom_type": "procedure",
+          "locator": "README",
+          "content": "Install and configure engines before running examples/tests."
+        }
+      ]
+    },
+    {
+      "title": "Authoritative corpus persisted in workspace canonical artifacts",
+      "url": "phase_outputs/knowledge_acquisition.json",
+      "source_type": "other",
+      "citation": "phase_outputs/knowledge_acquisition.json",
+      "summary": "The full authoritative source list (60 records, one per canonical URL) is persisted in phase_outputs/knowledge_acquisition.json and mirrored in knowledge/refs.jsonl and knowledge/source_index.json."
+    }
+  ]
+}
